@@ -1,6 +1,9 @@
 // Public side of the website: works gallery, contact details and enquiry form.
 const $ = id => document.getElementById(id);
-const JOBS = ["Building construction", "Dismantling", "Wall cutting", "Saw cutting", "Chipping", "Interior design", "JCB works", "Earthwork", "Civil works", "Internal electrical", "Architectural layouts"];
+const JOBS = ["Building construction", "Interior design", "Civil works", "Dismantling", "JCB works", "Wall cutting", "Waterproofing", "Internal electrical",
+  "Architectural layouts", "3D house designs", "Permissions and soil testing", "Earthwork", "Tipper hire", "Saw cutting", "Core cutting", "Chipping", "Strengthening", "Rebar fixing",
+  "Steel works", "Plumbing", "Solar and AC", "CCTV and fire safety", "Tiles and granite", "Windows and doors", "Roads and paving", "Sumps and septic tanks", "Borewells and gardens"];
+const FIRST = 8; // services shown in the enquiry form before "Show all services"
 const site = { contact: {}, works: [] };
 
 // Talks to the server. The preview copy replaces this with its own version.
@@ -86,11 +89,15 @@ async function loadSite() {
 $("chips").replaceChildren(...JOBS.map((j, i) => el("label", {}, el("input", { type: "checkbox", id: "job" + i, value: j }), el("span", {}, j))));
 const fields = [...$("form").querySelectorAll("input,textarea")];
 try {
-  const old = JSON.parse(sessionStorage.getItem("enquiry2") || "{}");
+  const old = JSON.parse(sessionStorage.getItem("enquiry3") || "{}");
   for (const f of fields) if (f.id in old) f.type === "checkbox" ? f.checked = old[f.id] : f.value = old[f.id];
 } catch {}
+const chips = [...$("chips").children];
+const showAll = all => { chips.forEach((c, i) => c.hidden = !all && i >= FIRST); $("more").hidden = all; };
+showAll(chips.slice(FIRST).some(c => c.firstChild.checked));
+$("more").addEventListener("click", () => { showAll(true); chips[FIRST].firstChild.focus(); });
 $("form").addEventListener("input", () => {
-  try { sessionStorage.setItem("enquiry2", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.type === "checkbox" ? f.checked : f.value])))); } catch {}
+  try { sessionStorage.setItem("enquiry3", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.type === "checkbox" ? f.checked : f.value])))); } catch {}
 });
 $("form").addEventListener("submit", e => {
   e.preventDefault();
