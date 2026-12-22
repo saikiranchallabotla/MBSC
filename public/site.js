@@ -1,0 +1,123 @@
+// Public side of the website: works gallery, contact details and enquiry form.
+const $ = id => document.getElementById(id);
+const JOBS = ["Building construction", "Dismantling", "Wall cutting", "Saw cutting", "Chipping", "Interior design", "JCB works", "Earthwork", "Civil works", "Internal electrical", "Architectural layouts"];
+const site = { contact: {}, works: [] };
+
+// Talks to the server. The preview copy replaces this with its own version.
+const api = window.previewApi || (async (method, path, body) => {
+  const raw = body instanceof Blob;
+  const res = await fetch("/api/" + path, {
+    method, body: raw ? body : body && JSON.stringify(body),
+    headers: body ? { "content-type": raw ? body.type : "application/json" } : {}
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong. Please try again."), { status: res.status });
+  return data;
+});
+const photoUrl = id => window.previewPhoto ? window.previewPhoto(id) : "/api/photo/" + id;
+
+// el("a", {href}, child, child): text is always added as text, never as HTML
+function el(tag, props = {}, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids.filter(k => k != null && k !== ""));
+  return node;
+}
+const tenDigits = s => String(s || "").replace(/\D/g, "").slice(-10);
+const whatsapp = () => tenDigits(site.contact.whatsapp || site.contact.phone);
+
+function drawContact() {
+  const { phone, email, address } = site.contact, wa = whatsapp(), info = $("info"), quick = $("quick");
+  info.replaceChildren();
+  const add = (label, text, href) => text && info.append(el("dt", {}, label), el("dd", {}, href ? el("a", { href }, text) : text));
+  add("Phone", phone, "tel:+91" + tenDigits(phone));
+  add("WhatsApp", wa, "https://wa.me/91" + wa);
+  add("Email", email, "mailto:" + email);
+  add("Office", address);
+  quick.replaceChildren();
+  if (phone) quick.append(el("a", { className: "btn", href: "tel:+91" + tenDigits(phone) }, "Call"));
+  if (wa) quick.append(el("a", { className: "btn line", href: "https://wa.me/91" + wa }, "WhatsApp"));
+  quick.hidden = !quick.children.length;
+  document.body.classList.toggle("quick", !quick.hidden);
+}
+
+let shown = "All";
+const details = w => [w.type, w.place, w.year].filter(Boolean).join(", ");
+function drawWorks() {
+  document.querySelectorAll("[data-work]").forEach(n => n.hidden = !site.works.length);
+  const types = ["All", ...JOBS.filter(j => site.works.some(w => w.type === j))];
+  if (!types.includes(shown)) shown = "All";
+  $("filter").hidden = types.length < 3;
+  $("filter").replaceChildren(...types.map(t => {
+    const b = el("button", { type: "button", onclick() { shown = t; drawWorks(); $("filter").querySelector("[aria-pressed=true]").focus(); } }, t);
+    b.setAttribute("aria-pressed", t === shown);
+    return b;
+  }));
+  const list = site.works.filter(w => shown === "All" || w.type === shown);
+  $("grid").className = list.length % 3 === 2 ? "lead" : "";
+  $("grid").replaceChildren(...list.map(w => el("button", { type: "button", onclick: () => openWork(w) },
+    el("div", { className: "ph" }, el("img", { src: photoUrl(w.photos[0]), alt: w.title, loading: "lazy" }),
+      w.photos.length > 1 ? el("span", {}, w.photos.length + " photos") : null),
+    el("h3", {}, w.title), el("p", {}, details(w)))));
+}
+
+function openWork(w) {
+  const reel = el("div", { className: "reel", tabIndex: 0 }, ...w.photos.map((p, i) => el("img", { src: photoUrl(p), alt: `${w.title}, photo ${i + 1}` })));
+  const go = d => reel.scrollBy({ left: d * reel.clientWidth, behavior: "smooth" });
+  const row = el("div", { className: "row" });
+  if (w.photos.length > 1) row.append(
+    el("button", { className: "btn line", type: "button", onclick: () => go(-1) }, "Previous"),
+    el("button", { className: "btn line", type: "button", onclick: () => go(1) }, "Next"));
+  row.append(el("button", { className: "btn", type: "button", onclick: () => $("view").close() }, "Close"));
+  $("view").replaceChildren(reel, el("div", { className: "cap" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
+  $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); } };
+  $("view").showModal();
+}
+$("view").addEventListener("click", e => e.target === $("view") && $("view").close());
+
+async function loadSite() {
+  const data = await api("GET", "site");
+  site.contact = data.contact || {};
+  site.works = data.works || [];
+  drawContact();
+  drawWorks();
+}
+
+// Enquiry form
+$("chips").replaceChildren(...JOBS.map((j, i) => el("label", {}, el("input", { type: "checkbox", id: "job" + i, value: j }), el("span", {}, j))));
+const fields = [...$("form").querySelectorAll("input,textarea")];
+try {
+  const old = JSON.parse(sessionStorage.getItem("enquiry2") || "{}");
+  for (const f of fields) if (f.id in old) f.type === "checkbox" ? f.checked = old[f.id] : f.value = old[f.id];
+} catch {}
+$("form").addEventListener("input", () => {
+  try { sessionStorage.setItem("enquiry2", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.type === "checkbox" ? f.checked : f.value])))); } catch {}
+});
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const picked = fields.filter(f => f.checked).map(f => f.value).join(", ");
+  const text = ["Hello MBSC Constructions,", picked && "Work needed: " + picked, "Name: " + $("name").value, "Phone: " + $("tel").value,
+    $("place").value && "Site: " + $("place").value, $("note").value && "Details: " + $("note").value].filter(Boolean).join("\n");
+  const href = "https://wa.me/91" + whatsapp() + "?text=" + encodeURIComponent(text);
+  if (!whatsapp()) $("out").textContent = "Not sent: our WhatsApp number is not available right now. Your message was:\n\n" + text;
+  else if (window.previewApi) $("out").replaceChildren(el("a", { href, target: "_blank" }, "Open WhatsApp to send this message"), "\n\n" + text);
+  else location.href = href;
+});
+
+// The owner area opens at #owner. Its code loads only then.
+let ownerCode;
+function route() {
+  const owner = location.hash === "#owner";
+  const was = !$("owner").hidden;
+  $("top").hidden = owner;
+  $("owner").hidden = !owner;
+  if (owner) {
+    ownerCode ||= new Promise((ok, no) => document.body.append(el("script", { src: "owner.js", onload: ok, onerror: no })));
+    ownerCode.then(() => openOwner());
+    scrollTo(0, 0);
+  } else if (was && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+addEventListener("hashchange", route);
+loadSite().catch(() => {}).then(route);
+
+const pan = document.querySelector(".pan");
+pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;

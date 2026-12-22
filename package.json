@@ -1,0 +1,20 @@
+{
+  "name": "mbsc",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saikiranchallabotla/MBSC.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saikiranchallabotla/MBSC/issues"
+  },
+  "homepage": "https://github.com/saikiranchallabotla/MBSC#readme",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}

@@ -4,94 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MBSC Constructions</title>
-<meta name="claude:search" content="Company website for MBSC Constructions, a building contractor. Shows its services from architectural layouts, dismantling and JCB earthwork to building construction, electrical work and interiors, over an illustrated construction site. Visitors pick services and prepare a WhatsApp enquiry. Landing page, contractor site, business website.">
-<meta name="description" content="MBSC Constructions: building construction, dismantling, interior design, JCB works, earthwork, civil works, internal electrical works and architectural layouts.">
+<meta name="claude:search" content="Company website for MBSC Constructions, a building contractor. Shows its services from layouts, dismantling, wall cutting and earthwork to construction, electrical work and interiors, over an animated construction site, with a photo gallery of works that the owner updates after signing in. Visitors pick services and prepare a WhatsApp enquiry. Landing page, contractor site, business website.">
+<meta name="description" content="MBSC Constructions: building construction, dismantling, interior design, JCB works, earthwork, wall cutting, saw cutting, chipping, civil works, internal electrical works and architectural layouts.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
-<style>
-:root{color-scheme:light;--ink:#2c120c;--earth:#a83c20;--deep:#7d2814;--sky:#a5dbe8;--pale:#e2f4f5;--yellow:#ffc21a;--concrete:#dddcd8}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Anek Latin","Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2{font-weight:750;font-stretch:88%;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(34px,4vw,52px)}h2{font-size:clamp(32px,3.6vw,46px)}h3{font-size:23px;line-height:1.2;font-weight:700}
-a{color:inherit}svg{display:block}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:650 17px/1.2 "Anek Latin",Arial,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--deep)}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--pale)}
-
-header{position:sticky;top:0;z-index:5;background:#fff;padding:0 max(5vw,18px)}
-header .in{display:flex;align-items:center;gap:28px;min-height:64px}
-.logo{margin-right:auto;text-decoration:none;font-weight:800;font-stretch:112%;font-size:25px;line-height:1;display:flex;align-items:center;gap:10px}
-.logo span{font-weight:500;font-stretch:90%;font-size:19px}
-nav{display:flex;gap:26px}nav a{text-decoration:none;padding:11px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
-header .btn{min-height:44px;padding:6px 18px;background:var(--yellow);color:var(--ink)}
-
-.hero{position:relative;background:linear-gradient(#a5dbe8,#e2f4f5 81.5%,#a83c20 81.5%);overflow:hidden}
-.say{position:absolute;z-index:2;left:max(5vw,calc(50% - 620px));top:clamp(28px,4vw,58px);width:min(38%,500px)}
-.say p{margin:16px 0 22px;max-width:46ch}.say div{display:flex;flex-wrap:wrap;gap:10px}
-.pan{overflow-x:auto;scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
-.scene{position:relative;width:min(100%,1500px);margin:auto}.scene>svg{width:100%;height:auto}
-.tag{position:absolute;transform:translate(-50%,-50%);background:#fff;color:var(--ink);padding:7px 12px;border-radius:4px;font-size:15px;font-weight:650;line-height:1.15;white-space:nowrap;text-decoration:none;box-shadow:0 3px 0 #2c120c40}
-.tag:hover{background:var(--yellow)}
-.hint{display:none}
-
-.stage .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,76px);align-items:center}
-.stage:nth-of-type(even) .pic{order:2}
-.pic svg{width:100%;height:auto;border-radius:4px}
-.stage h2+p{margin:12px 0 26px;max-width:52ch}
-.job{padding:18px 0;border-top:1px solid color-mix(in srgb,currentColor 32%,transparent)}
-.job p{margin-top:4px;max-width:58ch}
-.earth{background:var(--earth);color:#fff}.conc{background:var(--concrete)}
-
-.steps{background:var(--sky)}
-.steps ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px}
-.steps li{position:relative;padding:30px 22px 0 0;border-top:6px solid var(--ink)}
-.steps li:before{content:"";position:absolute;left:0;top:-15px;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--ink)}
-.steps li:last-child:before{background:var(--yellow)}
-.steps li p{margin-top:6px;font-size:16px}
-
-.ask{background:var(--yellow)}
-.ask .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,76px)}
-.ask .in>div>p{margin:14px 0 26px;max-width:42ch}
-dl{margin:0}dt{font-size:15px}dd{margin:0 0 16px;font-size:23px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
-form{background:#fff;padding:clamp(20px,3vw,36px);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-fieldset{border:0;margin:0;padding:0}.wide{grid-column:1/-1}legend,label.f{font-weight:650;padding:0;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid #2c120c70;border-radius:4px;font-size:16px}
-.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--earth);outline-offset:2px}
-.f input,.f textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1.5px solid #2c120c70;border-radius:4px;background:#fff;color:var(--ink);font:400 17px/1.4 "Anek Latin",Arial,sans-serif}
-#out{white-space:pre-wrap;overflow-wrap:anywhere}#out:not(:empty){background:var(--pale);padding:14px 16px;border-radius:4px}
-
-footer{background:var(--ink);color:#fff;padding:34px max(5vw,18px)}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer nav{flex-wrap:wrap}
-
-@media(max-width:1080px){
- .say{position:relative;left:auto;top:auto;width:auto;padding:34px max(5vw,18px) 0;max-width:680px}
- .hero{background:#a5dbe8}
- .scene{width:max(100%,900px)}.pan{margin-top:-24px}.say{z-index:3}
- .hint{display:block;padding:9px 18px;background:var(--deep);color:#fff;font-size:15px;text-align:center}
-}
-@media(min-width:900px){.hint{display:none}}
-@media(max-width:820px){
- header nav{display:none}
- .stage .in,.ask .in{grid-template-columns:minmax(0,1fr)}.stage:nth-of-type(even) .pic{order:0}
- .steps ol{grid-template-columns:minmax(0,1fr);margin-top:28px}
- .steps li{border-top:0;border-left:6px solid var(--ink);padding:0 0 26px 28px;margin-left:9px}
- .steps li:before{left:-15px;top:0}.steps li:last-child{border-color:transparent;padding-bottom:0}
-}
-@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.logo{font-size:22px}.logo span{font-size:16px}header .in{gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header><div class="in">
  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path fill="#a83c20" d="M0 0h34v34H0z"/><path fill="#fff" d="M6 28V8l11 9 11-9v20h-6V19l-5 4-5-4v9z"/></svg>MBSC <span>Constructions</span></a>
- <nav aria-label="Main"><a href="#services">Services</a><a href="#process">How we work</a></nav>
+ <nav aria-label="Main"><a href="#services">Services</a><a href="#work" data-work hidden>Our work</a><a href="#process">How we work</a></nav>
  <a class="btn" href="#contact">Contact us</a>
 </div></header>
 
@@ -99,7 +21,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
 <div class="hero">
  <div class="say">
   <h1>One contractor for your whole construction job</h1>
-  <p>MBSC Constructions draws the layout, clears the land, builds, wires and finishes the interiors.</p>
+  <p>MBSC Constructions draws the layout, clears the land, cuts, builds, wires and finishes the interiors.</p>
   <div><a class="btn" href="#contact">Send an enquiry</a><a class="btn alt" href="#services">See our services</a></div>
  </div>
  <div class="pan" tabindex="0" role="group" aria-label="Illustrated construction site with links to each service"><div class="scene">
@@ -115,25 +37,33 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
  <g id="scene">
   <path fill="url(#sk)" d="M0 0h1440v620H0z"/>
   <circle cx="1130" cy="190" r="58" fill="#fff" opacity=".75"/>
+  <circle cx="1130" cy="190" r="92" fill="#fff" opacity=".28"/>
+  <g class="cloud" fill="#fff" opacity=".85"><path d="M880 118q4-26 32-22 12-30 44-18 30-8 34 22 26 0 24 18z"/><path d="M1270 262q4-20 26-16 10-24 36-14 24-6 28 16 20 2 18 14z"/></g>
+  <g class="cloud slow" fill="#fff" opacity=".6"><path d="M620 74q4-18 24-14 10-20 32-12 20-4 24 14 18 0 16 12z"/></g>
   <path fill="#c3e3e6" d="M120 620q60-90 150-84 50-60 120-30 90-20 130 114zM930 620q50-130 140-120 70-70 150-10 90 0 120 130z"/>
   <path fill="#a9d1d6" d="M300 620v-84h50v-30h54v60h44v-90h60v144zM985 620V470h64v50h38v-90h70v110h40v-50h56v130z"/>
   <path fill="#d5eeee" d="M464 494h12v14h-12zm22 0h12v14h-12zm-22 30h12v14h-12zm22 0h12v14h-12zM1000 488h12v14h-12zm22 0h12v14h-12zm78-38h12v14h-12zm24 0h12v14h-12zm-24 30h12v14h-12zm24 0h12v14h-12zm88 26h12v14h-12z"/>
+  <path fill="#8fc0c6" d="M1058 620V404h8v216zM1016 408h170v7h-170zM1062 380l-40 28h4l36-24 116 24h6zM1026 415h16v14h-16z"/><path stroke="#8fc0c6" stroke-width="2" d="M1156 415v70"/><path fill="#8fc0c6" d="M1146 485h20v8h-20z"/>
+  <g id="palm"><path fill="#8a6a4e" d="M1262 620q10-80-4-150l9-2q16 74 7 152z"/><path fill="#3c8a45" d="M1262 470q-46-26-66 14 34-20 66-12-40 4-46 44 22-34 50-42 6 34 34 48-4-36-28-50 34-2 52 26 2-42-50-32 10-28 44-28-34-22-52 24-12-34-46-28 30 8 42 36z"/></g>
+  <path fill="#5aa05a" d="M262 620q-6-34 24-36 8-30 34-20 26-8 32 20 24 6 18 36z"/>
   <!-- ground -->
   <path fill="#a83c20" d="M0 620h1440v140H0z"/><path fill="#8f3019" d="M0 688q360-22 720 0t720 0v72H0z"/><path fill="#7d2814" d="M0 732q360 14 720 0t720 0v28H0z"/>
   <path fill="#c2593a" d="M0 620h1440v7H0z"/>
+  <path fill="#c2593a" opacity=".55" d="M30 652h34v5H30zM250 668h46v5h-46zM440 645h26v5h-26zM1010 656h40v5h-40zM1160 700h52v5h-52zM700 740h44v4h-44zM400 716h30v4h-30zM1090 676h22v4h-22z"/>
   <!-- old house -->
   <path fill="#e9c9a0" d="M58 620V412h40l8 18 20-6 10 32 28-4 12 40 26-4 8 36 24 6 6 90z"/>
   <path fill="url(#br)" d="M98 412l8 18 20-6 10 32 28-4 12 40 26-4 8 36 24 6 3 42-26-8-8-34-26 4-14-38-26 4-12-32-20 4-9-60z"/>
   <path fill="#6d4a3c" d="M80 456h34v46H80zM84 552h40v68H84zM158 556h38v36h-38z"/><path fill="#c99f72" d="M58 526h176v9H58z"/>
   <path stroke="#8b6b5c" stroke-width="3" fill="none" d="M136 456l14-22M176 492l16-20 4-14M202 488l12-18"/>
   <path fill="#c4593a" d="M206 620l16-26 22 8 18-18 26 14 24 22z"/><path fill="#e9c9a0" d="M186 620l12-16 20 4 10 12zM262 604l16-8 10 14-14 8z"/><path fill="#dddcd8" d="M232 612l14-14 16 8-4 14h-24z"/>
-  <g fill="#fff" opacity=".6"><circle cx="196" cy="478" r="17"/><circle cx="218" cy="466" r="24"/><circle cx="242" cy="484" r="15"/></g>
+  <g class="shake"><use href="#man" x="80" y="412"/><path stroke="#ffc21a" stroke-width="7" d="M94 372v22"/><path stroke="#2c120c" stroke-width="4" d="M84 372h20M94 394v18"/></g>
+  <g class="dust" fill="#fff" opacity=".6"><circle cx="196" cy="478" r="17"/><circle cx="218" cy="466" r="24"/><circle cx="242" cy="484" r="15"/></g>
   <!-- excavator -->
   <path fill="#5e1d0e" opacity=".5" d="M322 620h166l22 9H340z"/>
-  <path fill="#e0a200" d="M392 552l-52-142 22-10 58 142z"/><path fill="#ffc21a" d="M392 552l-52-142 12-6 56 142z"/>
+  <g class="arm"><path fill="#e0a200" d="M392 552l-52-142 22-10 58 142z"/><path fill="#ffc21a" d="M392 552l-52-142 12-6 56 142z"/>
   <path fill="#ffc21a" d="M362 418l-122 10-4-15 122-29 12 18z"/><path fill="#e0a200" d="M362 418l-122 10-1-6 124-16z"/>
   <path stroke="#8e979b" stroke-width="7" d="M386 480l-46-50"/><circle cx="352" cy="406" r="8" fill="#2c120c"/>
-  <path fill="#4a4f52" d="M226 414h22v44h-22z"/><path fill="#2c120c" d="M233 458h8v26l-4 10-4-10z"/>
+  <path fill="#4a4f52" d="M226 414h22v44h-22z"/><path fill="#2c120c" d="M233 458h8v26l-4 10-4-10z"/></g>
   <path fill="#ffc21a" d="M352 540h118q8 0 8 8v36H346z"/><path fill="#e0a200" d="M346 570h132v16H346zM430 540h40q8 0 8 8v22h-48z"/>
   <path fill="#ffc21a" d="M350 545v-52q0-8 8-8h44v60z"/><path fill="url(#gl)" d="M357 534v-38q0-4 4-4h34v42z"/>
   <text x="424" y="562" font-size="17" font-weight="800" fill="#2c120c" text-anchor="middle">MBSC</text>
@@ -162,6 +92,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
   <!-- third floor: brickwork -->
   <path fill="#d2eaec" d="M570 260h400v90H570z"/><path fill="url(#br)" d="M584 350v-64h48v14h36v18h38v32zM722 350v-30h48v14h24v16zM850 350v-72h52v24h34v22h24v26z"/>
   <use href="#man" x="690" y="318"/><use href="#man" x="812" y="350"/><path fill="#c4593a" d="M820 312h20v8h-20z"/>
+  <path fill="#2c120c" opacity=".13" d="M586 264h120l-120 34zM722 264h114l-114 34zM852 264h102l-102 34zM586 356h120v9H586zM722 356h114v9H722zM852 356h102v9H852zM586 446h120v9H586zM722 446h114v9H722zM852 446h102v9H852zM586 536h120v9H586zM722 536h114v9H722zM852 536h102v9H852z"/>
+  <path fill="#ffe98a" opacity=".38" d="M668 548l-34 65h70zM672 458l-24 67h54z"/>
   <!-- frame -->
   <path fill="#c9c8c3" d="M570 256h16v364h-16zM706 256h16v364h-16zM836 256h16v364h-16zM954 256h16v364h-16zM556 250h428v14H556zM560 345h420v11H560zM560 435h420v11H560zM560 525h420v11H560zM556 613h428v10H556z"/>
   <path fill="#a3a29c" d="M580 264h6v81h-6zM716 264h6v81h-6zM846 264h6v81h-6zM964 264h6v81h-6zM580 356h6v79h-6zM716 356h6v79h-6zM846 356h6v79h-6zM964 356h6v79h-6zM580 446h6v79h-6zM716 446h6v79h-6zM846 446h6v79h-6zM964 446h6v79h-6zM580 536h6v77h-6zM716 536h6v77h-6zM846 536h6v77h-6zM964 536h6v77h-6zM556 260h428v4H556zM560 353h420v3H560zM560 443h420v3H560zM560 533h420v3H560z"/>
@@ -179,12 +111,13 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
   <path fill="url(#gl)" d="M1168 540v-52q0-5 5-5h18v57zM1197 483h20q5 0 5 5v52h-25z"/><path fill="#2c120c" d="M1156 468h80v7h-80zM1116 522h6v24h-6z"/>
   <text x="1131" y="564" font-size="17" font-weight="800" fill="#2c120c" text-anchor="middle">MBSC</text>
   <g fill="#33302f"><circle cx="1206" cy="588" r="33"/><circle cx="1122" cy="598" r="23"/></g><g fill="#ffe08a"><circle cx="1206" cy="588" r="14"/><circle cx="1122" cy="598" r="9"/></g>
-  <path fill="#e0a200" d="M1228 576l58-116 18 8-54 122z"/><path fill="#ffc21a" d="M1228 576l58-116 9 4-54 120z"/><path fill="#ffc21a" d="M1284 456l20 0 44 142-16 6z"/><path fill="#e0a200" d="M1296 456h8l44 142-8 3z"/><circle cx="1295" cy="463" r="8" fill="#2c120c"/><path stroke="#8e979b" stroke-width="6" d="M1254 542l22-62"/>
-  <path fill="#4a4f52" d="M1328 598l26-4q14 34-6 58l-34-8q20-14 14-46z"/><path fill="#a83c20" d="M1316 642q8-18 24-14l8 22z"/>
+  <g class="hoe"><path fill="#e0a200" d="M1228 576l58-116 18 8-54 122z"/><path fill="#ffc21a" d="M1228 576l58-116 9 4-54 120z"/><path fill="#ffc21a" d="M1284 456l20 0 44 142-16 6z"/><path fill="#e0a200" d="M1296 456h8l44 142-8 3z"/><circle cx="1295" cy="463" r="8" fill="#2c120c"/><path stroke="#8e979b" stroke-width="6" d="M1254 542l22-62"/>
+  <path fill="#4a4f52" d="M1328 598l26-4q14 34-6 58l-34-8q20-14 14-46z"/><path fill="#a83c20" d="M1316 642q8-18 24-14l8 22z"/></g>
   <path fill="#c2593a" d="M1372 620q16-52 44-46l24-22v68z"/><path fill="#8f3019" d="M1398 620q10-34 42-40v40z"/>
  </g></svg>
  <a class="tag" href="#s-layout" style="left:33%;top:95%">Architectural layouts</a>
  <a class="tag" href="#s-dismantling" style="left:10%;top:87%">Dismantling</a>
+ <a class="tag" href="#s-cutting" style="left:15%;top:48.500%">Cutting and chipping</a>
  <a class="tag" href="#s-jcb" style="left:28%;top:87%">JCB works</a>
  <a class="tag" href="#s-building" style="left:53.500%;top:23%">Building construction</a>
  <a class="tag" href="#s-electrical" style="left:74%;top:52%">Internal electrical</a>
@@ -206,12 +139,31 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
   <div class="job" id="s-layout"><h3>Architectural layouts</h3><p>Floor plans, room arrangement and elevations drawn to suit your plot and your needs.</p></div></div>
 </div></section>
 
-<section class="stage band earth"><div class="in">
- <div class="pic"><svg viewBox="40 385 455 250" role="img" aria-label="Excavator breaking down an old house"><use href="#scene"/></svg></div>
+<section class="stage band earth two"><div class="in">
+ <div class="pic"><svg viewBox="40 336 455 290" role="img" aria-label="Excavator breaking down an old house"><use href="#scene"/></svg><svg viewBox="1035 440 400 250" role="img" aria-label="JCB digging a foundation trench"><use href="#scene"/></svg></div>
  <div><h2>Clear and level the site</h2><p>Old structures out, ground ready for the foundation.</p>
   <div class="job" id="s-dismantling"><h3>Dismantling</h3><p>Taking down old houses, buildings, walls and slabs, and clearing the debris.</p></div>
   <div class="job" id="s-jcb"><h3>JCB works</h3><p>Digging, loading, trenching and site clearing with machine and operator.</p></div>
   <div class="job" id="s-earth"><h3>Earthwork</h3><p>Excavation, filling, levelling and compaction for plots, foundations and approach roads.</p></div></div>
+</div></section>
+
+<section class="stage band cut" id="s-cutting"><div class="in">
+ <div class="pic"><svg viewBox="0 0 560 420" role="img" aria-label="One worker saw-cutting a floor and another chipping concrete, beside a doorway being cut in a wall">
+  <path fill="#c9c8c3" d="M0 0h560v310H0z"/><path fill="#bdbcb6" d="M0 0h560v26H0zM0 150h560v3H0zM186 26h3v284h-3zM400 26h3v284h-3z"/>
+  <path fill="#aeada8" d="M0 310h560v110H0z"/><path fill="#8b8a85" d="M0 310h560v8H0z"/><path stroke="#6c6a66" stroke-width="5" d="M0 384h226"/>
+  <path fill="#a5dbe8" d="M214 96h106v214H214z"/><path fill="#d9f3f7" d="M214 230q50-40 106-14v94H214z"/><path fill="#5aa05a" d="M214 292q22-24 46-8 28-24 60-2v28H214z"/>
+  <path fill="#8b8a85" d="M214 96h12v214h-12z"/><path fill="#e8e7e3" d="M214 88h106v8H214z"/>
+  <path fill="#c9c8c3" d="M284 96h36v214h-36z"/><path stroke="#d43a1c" stroke-width="4" stroke-dasharray="12 8" d="M320 92v218"/><path fill="#8b8a85" d="M278 96h6v214h-6z"/>
+  <path fill="#4a4f52" d="M342 60h10v250h-10z"/><path fill="#8e979b" d="M345 60h3v250h-3z"/><path fill="#ffc21a" d="M326 156h54v52h-54z"/><path fill="#e0a200" d="M326 190h54v18h-54zM366 156h14v52h-14z"/>
+  <g class="blade"><circle cx="322" cy="182" r="46" fill="#e9eef0"/><path fill="#aab4b8" d="M322 136a46 46 0 0 1 46 46h-46zM322 228a46 46 0 0 1-46-46h46z"/><circle cx="322" cy="182" r="46" fill="none" stroke="#4a4f52" stroke-width="5" stroke-dasharray="9 5"/><circle cx="322" cy="182" r="13" fill="#2c120c"/></g>
+  <path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M290 232l-14 26M304 238l-8 32M320 240v30M274 222l-20 18"/>
+  <use href="#man" transform="translate(72 382) scale(2.800)"/><path stroke="#4a4f52" stroke-width="7" stroke-linecap="round" fill="none" d="M92 290l58 14 10 42"/><path fill="#ffc21a" d="M124 334h84v34h-84z"/><path fill="#e0a200" d="M124 354h84v14h-84z"/><path fill="#4a4f52" d="M196 382a30 30 0 0 1 60 0z"/><path fill="#e9eef0" d="M202 384a24 24 0 0 0 48 0z"/><circle cx="142" cy="372" r="13" fill="#33302f"/><circle cx="142" cy="372" r="5" fill="#ffe08a"/><path fill="#8e979b" d="M146 322h34v12h-34z"/>
+  <use href="#man" transform="translate(478 396) scale(-2.800 2.800)"/><g class="shake"><path stroke="#2c120c" stroke-width="7" stroke-linecap="round" d="M412 296h36"/><path fill="#ffc21a" d="M418 298h24v52h-24z"/><path fill="#e0a200" d="M432 298h10v52h-10z"/><path fill="#4a4f52" d="M424 350h12v34l-6 12-6-12z"/></g><path stroke="#ff7a1a" stroke-width="13" stroke-linecap="round" d="M462 288l-26 10"/>
+  <path fill="#6c6a66" d="M392 400l18-14 20 8 22-8 16 14-10 8h-58z"/><path fill="#e8e7e3" d="M384 366l10-7 5 10-9 5zM402 344l8-4 3 8-8 3zM456 370l9-5 6 8-9 6z"/></svg></div>
+ <div><h2>Cut and chip concrete</h2><p>For changes in an existing building, where only a part has to come out.</p>
+  <div class="job"><h3>Wall cutting</h3><p>Straight openings for doors, windows and ducts in concrete and brick walls.</p></div>
+  <div class="job"><h3>Saw cutting</h3><p>Clean, straight cuts in slabs, floors and concrete roads with a blade saw.</p></div>
+  <div class="job"><h3>Chipping machine works</h3><p>Breaking and trimming concrete, old plaster and tiles with chipping machines.</p></div></div>
 </div></section>
 
 <section class="stage band conc"><div class="in">
@@ -228,6 +180,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
   <div class="job" id="s-interior"><h3>Interior design</h3><p>Modular kitchens, wardrobes, false ceilings, painting and furniture layouts for homes and offices.</p></div></div>
 </div></section>
 </div>
+
+<section class="works band" id="work" data-work hidden><div class="in">
+ <h2>Work we have done</h2>
+ <div class="chips" id="filter" role="group" aria-label="Show one type of work"></div>
+ <div id="grid"></div>
+</div></section>
 
 <div class="steps band" id="process"><div class="in">
  <h2>What happens after you contact us</h2>
@@ -255,58 +213,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}footer n
 </div></div>
 </main>
 
-<footer><div class="in"><a class="logo" href="#top">MBSC <span>Constructions</span></a><nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact us</a></nav></div></footer>
+<section id="owner" class="band" hidden></section>
+<dialog id="view" aria-label="Work photos"></dialog>
+<div id="quick" hidden></div>
 
-<script>
-{
-// ===== COMPANY DETAILS: fill these in =====
-const company = {
-  phone: "",     // 10 digits, e.g. "9XXXXXXXXX"
-  whatsapp: "",  // 10 digits; leave empty to use the phone number
-  email: "",
-  address: ""
-};
-// ==========================================
-const $ = id => document.getElementById(id);
-const wa = company.whatsapp || company.phone;
-const jobs = ["Building construction", "Dismantling", "Interior design", "JCB works", "Earthwork", "Civil works", "Internal electrical", "Architectural layouts"];
-$("chips").innerHTML = jobs.map((j, i) => `<label><input type="checkbox" id="job${i}" value="${j}"><span>${j}</span></label>`).join("");
+<footer><div class="in"><a class="logo" href="#top">MBSC <span>Constructions</span></a><nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact us</a><a href="#owner">Owner login</a></nav></div></footer>
 
-for (const [label, value, href] of [
-  ["Phone", company.phone, "tel:+91" + company.phone],
-  ["WhatsApp", wa, "https://wa.me/91" + wa],
-  ["Email", company.email, "mailto:" + company.email],
-  ["Office", company.address, ""]
-]) {
-  const dt = document.createElement("dt"), dd = document.createElement("dd");
-  dt.textContent = label;
-  if (value && href) { const a = document.createElement("a"); a.href = href; a.textContent = value; dd.append(a); }
-  else dd.textContent = value || "To be added";
-  $("info").append(dt, dd);
-}
-
-// Keep a half-filled form if the page reloads
-const fields = [...$("form").querySelectorAll("input,textarea")];
-try {
-  const old = JSON.parse(sessionStorage.getItem("enquiry") || "{}");
-  for (const f of fields) if (f.id in old) f.type === "checkbox" ? f.checked = old[f.id] : f.value = old[f.id];
-} catch {}
-$("form").addEventListener("input", () => {
-  try { sessionStorage.setItem("enquiry", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.type === "checkbox" ? f.checked : f.value])))); } catch {}
-});
-
-$("form").addEventListener("submit", e => {
-  e.preventDefault();
-  const picked = fields.filter(f => f.checked).map(f => f.value).join(", ");
-  const text = ["Hello MBSC Constructions,", picked && "Work needed: " + picked, "Name: " + $("name").value, "Phone: " + $("tel").value,
-    $("place").value && "Site: " + $("place").value, $("note").value && "Details: " + $("note").value].filter(Boolean).join("\n");
-  if (wa) location.href = "https://wa.me/91" + wa + "?text=" + encodeURIComponent(text);
-  else $("out").textContent = "Not sent yet: the company WhatsApp number still has to be added. This is the message you will receive:\n\n" + text;
-});
-
-const pan = document.querySelector(".pan");
-pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>
