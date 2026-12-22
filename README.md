@@ -1,6 +1,6 @@
 # MBSC
 
-Website for MBSC Constructions.
+Website for MBSC Constructions. Live at https://mbsc-constructions.mbsc.workers.dev (Cloudflare Worker `mbsc-constructions`).
 
 - `public/` is what customers see. The owner area opens from "Owner login" in the footer (`#owner`).
 - `src/worker.js` is the server. It stores works, photos and contact details, and lets only the signed-in owner change them.
