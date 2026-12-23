@@ -11,7 +11,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // One address for everyone: the old and www addresses lead to the main one
-    if (url.hostname === "www." + MAIN || url.hostname.endsWith(".workers.dev")) return Response.redirect(`https://${MAIN}${url.pathname}${url.search}`, 301);
+    if (url.hostname === "www." + MAIN || url.hostname.endsWith(".workers.dev") || (req.headers.get("cf-visitor") || "").includes('"http"')) return Response.redirect(`https://${MAIN}${url.pathname}${url.search}`, 301);
     // Tells search engines which page to read, using whatever address the site is on
     if (url.pathname === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/login\nSitemap: ${url.origin}/sitemap.xml\n`);
     if (url.pathname === "/sitemap.xml") return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url></urlset>`, { headers: { "content-type": "application/xml" } });
