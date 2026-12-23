@@ -2,7 +2,12 @@
   "name": "mbsc-constructions",
   "main": "src/worker.js",
   "compatibility_date": "2026-01-01",
-  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "mbscconstructions.com", "custom_domain": true },
+    { "pattern": "www.mbscconstructions.com", "custom_domain": true }
+  ],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
 }
