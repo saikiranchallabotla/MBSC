@@ -1,6 +1,6 @@
 // Owner area: sign in, add or change completed works, change contact details.
 // The server checks the sign-in on every change; this file only draws the screens.
-const MAX_PHOTOS = 10;
+const MAX_PHOTOS = 10; // in each stage
 
 async function openOwner() {
   const { owner } = await api("GET", "me").catch(() => ({}));
@@ -39,8 +39,8 @@ async function shrink(file) {
 }
 
 function drawDesk(editing) {
-  const w = editing || { photos: [] };
-  let photos = [...w.photos];
+  const w = editing || {};
+  const stages = stagesOf(w);
 
   // Add or edit a work
   const title = el("input", { id: "wtitle", required: true, maxLength: 100, value: w.title || "", placeholder: "Example: Two-floor house" });
@@ -49,42 +49,51 @@ function drawDesk(editing) {
   const place = el("input", { id: "wplace", maxLength: 80, value: w.place || "", placeholder: "Area and town" });
   const year = el("input", { id: "wyear", inputMode: "numeric", maxLength: 4, pattern: "[0-9]{4}", title: "Four digits", value: w.year || "" });
   const note = el("textarea", { id: "wnote", rows: 3, maxLength: 1000, value: w.note || "" });
-  const pick = el("input", { type: "file", id: "wphotos", accept: "image/*", multiple: true });
-  const thumbs = el("div", { className: "thumbs" }), say = status();
-  const save = el("button", { className: "btn" }, editing ? "Save changes" : "Add to website");
-  const drawThumbs = () => thumbs.replaceChildren(...photos.map((p, i) => el("div", {}, el("img", { src: photoUrl(p), alt: "Photo " + (i + 1) }),
-    el("button", { type: "button", onclick() { photos.splice(i, 1); drawThumbs(); } }, "Remove"),
-    i ? el("button", { type: "button", onclick() { photos.unshift(...photos.splice(i, 1)); drawThumbs(); } }, "Make first") : null)));
-  drawThumbs();
-  pick.onchange = async () => {
-    const files = [...pick.files];
-    pick.value = ""; save.disabled = pick.disabled = true;
-    try {
-      let n = 0;
-      for (const f of files) {
-        if (photos.length >= MAX_PHOTOS) throw new Error(`Only ${MAX_PHOTOS} photos fit in one work.`);
-        tell(say, `Uploading photo ${++n} of ${files.length}`);
-        photos.push((await api("POST", "photos", await shrink(f))).id);
-        drawThumbs();
-      }
-      tell(say, "Photos ready.");
-    } catch (err) { failed(say, err); }
-    save.disabled = pick.disabled = false;
-  };
+  const say = status(), save = el("button", { className: "btn" }, editing ? "Save changes" : "Add to website");
+  let busy = 0;
+
+  // One upload box for each stage of the project
+  const HELP = { before: "How the place looked before the work", planning: "Drawings, layouts and designs", execution: "Work going on at the site", final: "The finished work. The first photo here is the project's main picture" };
+  const boxes = STAGES.map(([key, name]) => {
+    const photos = stages[key];
+    const pick = el("input", { type: "file", id: "photos-" + key, accept: "image/*", multiple: true });
+    const thumbs = el("div", { className: "thumbs" });
+    const draw = () => thumbs.replaceChildren(...photos.map((p, i) => el("div", {}, el("img", { src: photoUrl(p), alt: `${name}, photo ${i + 1}` }),
+      el("button", { type: "button", onclick() { photos.splice(i, 1); draw(); } }, "Remove"),
+      i ? el("button", { type: "button", onclick() { photos.unshift(...photos.splice(i, 1)); draw(); } }, "Make first") : null)));
+    draw();
+    pick.onchange = async () => {
+      const files = [...pick.files];
+      pick.value = ""; pick.disabled = save.disabled = true; busy++;
+      let bad;
+      try {
+        let n = 0;
+        for (const f of files) {
+          if (photos.length >= MAX_PHOTOS) throw new Error(`Only ${MAX_PHOTOS} photos fit in ${name}.`);
+          tell(say, `Uploading ${name} photo ${++n} of ${files.length}`);
+          photos.push((await api("POST", "photos", await shrink(f))).id);
+          draw();
+        }
+      } catch (err) { bad = err; }
+      pick.disabled = false; save.disabled = --busy > 0;
+      if (bad) failed(say, bad); else if (!busy) tell(say, "Photos ready.");
+    };
+    return el("div", { className: "wide stagebox" }, el("label", { className: "drop" }, name + " photos", el("small", {}, HELP[key]), pick), thumbs);
+  });
   const form = el("form", { async onsubmit(e) {
     e.preventDefault();
-    if (!photos.length) return tell(say, "Please add at least one photo.", true);
+    if (!Object.values(stages).flat().length) return tell(say, "Please add at least one photo.", true);
     save.disabled = true;
-    const body = { title: title.value, type: type.value, place: place.value, year: year.value, note: note.value, photos };
+    const body = { title: title.value, type: type.value, place: place.value, year: year.value, note: note.value, stages };
     try {
       await (editing ? api("PUT", "works/" + w.id, body) : api("POST", "works", body));
       await loadSite();
       drawDesk();
       tell(document.querySelector("#owner .say2"), editing ? "Changes saved." : "Added. Customers can see it now.");
     } catch (err) { failed(say, err); save.disabled = false; }
-  } }, el("h3", { className: "wide" }, editing ? "Edit this work" : "Add a completed work"),
-    el("div", { className: "wide" }, el("label", { className: "drop" }, "Choose photos", pick), thumbs),
-    field("Name of the work", title, true), field("Type of work", type), field("Year completed", year), field("Place", place, true), field("Short description", note, true), say,
+  } }, el("h3", { className: "wide" }, editing ? "Edit this project" : "Add a project"),
+    ...boxes,
+    field("Name of the project", title, true), field("Type of work", type), field("Year completed", year), field("Place", place, true), field("Short description", note, true), say,
     el("div", { className: "wide row" }, save, editing ? el("button", { type: "button", className: "btn line", onclick: () => drawDesk() }, "Cancel") : null));
 
   // Works already on the website
@@ -96,9 +105,9 @@ function drawDesk(editing) {
         del.disabled = true;
         try { await api("DELETE", "works/" + x.id); await loadSite(); drawDesk(); } catch (err) { failed(lsay, err); del.disabled = false; }
       } }, "Delete");
-      return el("div", { className: "item" }, el("img", { src: photoUrl(x.photos[0]), alt: "" }), el("div", {}, el("b", {}, x.title), el("p", {}, details(x)),
+      return el("div", { className: "item" }, el("img", { src: photoUrl(coverOf(x)), alt: "" }), el("div", {}, el("b", {}, x.title), el("p", {}, details(x)),
         el("button", { type: "button", onclick() { drawDesk(x); $("owner").scrollIntoView(); } }, "Edit"), del));
-    }) : [el("p", {}, "No works yet. Add your first one.")]));
+    }) : [el("p", {}, "No projects yet. Add your first one.")]));
 
   // Contact details
   const c = site.contact, csay = status();

@@ -4,6 +4,10 @@ const JOBS = ["Building construction", "Interior design", "Civil works", "Disman
   "Architectural layouts", "3D house designs", "Permissions and soil testing", "Earthwork", "Tipper hire", "Saw cutting", "Core cutting", "Chipping", "Strengthening", "Rebar fixing",
   "Steel works", "Plumbing", "Solar and AC", "CCTV and fire safety", "Tiles and granite", "Windows and doors", "Roads and paving", "Sumps and septic tanks", "Borewells and gardens"];
 const FIRST = 8; // services shown in the enquiry form before "Show all services"
+// Every project is shown in this order. A project without stages counts as finished photos only.
+const STAGES = [["before", "Before"], ["planning", "Planning"], ["execution", "Execution"], ["final", "Final"]];
+const stagesOf = w => Object.fromEntries(STAGES.map(([key]) => [key, [...(w.stages ? w.stages[key] || [] : key === "final" ? w.photos || [] : [])]]));
+const coverOf = w => { const s = stagesOf(w); return (s.final[0] || s.execution[0] || s.planning[0] || s.before[0]); };
 const site = { contact: {}, works: [] };
 
 // Talks to the server. The preview copy replaces this with its own version.
@@ -59,22 +63,38 @@ function drawWorks() {
   const list = site.works.filter(w => shown === "All" || w.type === shown);
   $("grid").className = list.length % 3 === 2 ? "lead" : "";
   $("grid").replaceChildren(...list.map(w => el("button", { type: "button", onclick: () => openWork(w) },
-    el("div", { className: "ph" }, el("img", { src: photoUrl(w.photos[0]), alt: w.title, loading: "lazy" }),
-      w.photos.length > 1 ? el("span", {}, w.photos.length + " photos") : null),
+    el("div", { className: "ph" }, el("img", { src: photoUrl(coverOf(w)), alt: w.title, loading: "lazy" }),
+      el("span", {}, "View project")),
     el("h3", {}, w.title), el("p", {}, details(w)))));
 }
 
+// One project: a step for each stage that has photos, one photo on screen at a time
 function openWork(w) {
-  const reel = el("div", { className: "reel", tabIndex: 0 }, ...w.photos.map((p, i) => el("img", { src: photoUrl(p), alt: `${w.title}, photo ${i + 1}` })));
-  const go = d => reel.scrollBy({ left: d * reel.clientWidth, behavior: "smooth" });
+  const shots = STAGES.flatMap(([key, name]) => stagesOf(w)[key].map((id, i, all) => ({ id, key, name, i, n: all.length })));
+  const steps = STAGES.filter(([key]) => shots.some(s => s.key === key));
+  const reel = el("div", { className: "reel", tabIndex: 0 }, ...shots.map((s, i) =>
+    el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name}, photo ${s.i + 1}` })));
+  let at = 0;
+  const show = i => { if (shots[i]) reel.scrollTo({ left: i * reel.clientWidth, behavior: "smooth" }); };
+  const tabs = el("div", { className: "stages" }, ...steps.map(([key, name]) => el("button", { type: "button", onclick: () => show(shots.findIndex(s => s.key === key)) }, name)));
+  const where = el("p", { className: "where" });
+  const prev = el("button", { className: "btn line", type: "button", onclick: () => show(at - 1) }, "Previous");
+  const next = el("button", { className: "btn line", type: "button", onclick: () => show(at + 1) }, "Next");
+  const mark = () => {
+    at = Math.max(0, Math.min(shots.length - 1, Math.round(reel.scrollLeft / (reel.clientWidth || 1))));
+    const s = shots[at];
+    steps.forEach(([key], i) => tabs.children[i].setAttribute("aria-current", key === s.key ? "step" : "false"));
+    where.textContent = s.name + (s.n > 1 ? `, photo ${s.i + 1} of ${s.n}` : "");
+    prev.disabled = !at; next.disabled = at === shots.length - 1;
+  };
+  reel.addEventListener("scroll", mark, { passive: true });
   const row = el("div", { className: "row" });
-  if (w.photos.length > 1) row.append(
-    el("button", { className: "btn line", type: "button", onclick: () => go(-1) }, "Previous"),
-    el("button", { className: "btn line", type: "button", onclick: () => go(1) }, "Next"));
+  if (shots.length > 1) row.append(prev, next);
   row.append(el("button", { className: "btn", type: "button", onclick: () => $("view").close() }, "Close"));
-  $("view").replaceChildren(reel, el("div", { className: "cap" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
-  $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); } };
+  $("view").replaceChildren(...(steps.length > 1 ? [tabs] : []), reel, el("div", { className: "cap" }, where, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
+  $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); } };
   $("view").showModal();
+  mark();
 }
 $("view").addEventListener("click", e => e.target === $("view") && $("view").close());
 

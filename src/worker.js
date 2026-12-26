@@ -108,10 +108,16 @@ export class Store extends DurableObject {
     if (go === "POST works" || go === "PUT works") {
       const wid = go === "PUT works" ? id || "" : crypto.randomUUID();
       if (go === "PUT works" && !this.sql.exec("SELECT 1 FROM works WHERE id = ?", wid).toArray().length) return no(404, "This work was already deleted.");
-      const photos = [...new Set(Array.isArray(body.photos) ? body.photos.map(String) : [])].slice(0, 10)
-        .filter(p => this.sql.exec("SELECT 1 FROM photos WHERE id = ? AND (work IS NULL OR work = ?)", p, wid).toArray().length);
-      const work = { title: text("title", 100), type: text("type", 60), place: text("place", 80), year: text("year", 4), note: text("note", 1000), photos };
-      if (!work.title || !photos.length) return no(400, "A work needs a name and at least one photo.");
+      // Photos are kept by stage. Each photo must exist, be free or already in this project, and appear once.
+      const seen = new Set(), stages = {};
+      for (const key of ["before", "planning", "execution", "final"]) {
+        const ids = body.stages?.[key];
+        stages[key] = (Array.isArray(ids) ? ids.map(String) : []).slice(0, 10).filter(p => !seen.has(p) && seen.add(p)
+          && this.sql.exec("SELECT 1 FROM photos WHERE id = ? AND (work IS NULL OR work = ?)", p, wid).toArray().length);
+      }
+      const photos = Object.values(stages).flat();
+      const work = { title: text("title", 100), type: text("type", 60), place: text("place", 80), year: text("year", 4), note: text("note", 1000), stages, photos };
+      if (!work.title || !photos.length) return no(400, "A project needs a name and at least one photo.");
       this.ctx.storage.transactionSync(() => {
         this.sql.exec("INSERT INTO works VALUES(?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data", wid, JSON.stringify(work), Date.now());
         this.sql.exec("UPDATE photos SET work = '' WHERE work = ?", wid);
