@@ -62,16 +62,71 @@ function drawWorks() {
     return b;
   }));
   const list = site.works.filter(w => shown === "All" || w.type === shown);
-  $("grid").className = list.length % 3 === 2 ? "lead" : "";
-  $("grid").replaceChildren(...list.map(w => el("button", { type: "button", onclick: () => openWork(w) },
-    el("div", { className: "ph" }, el("img", { src: photoUrl(coverOf(w)), alt: w.title, loading: "lazy" }),
-      el("span", {}, "View project")),
-    el("h3", {}, w.title), el("p", {}, details(w)))));
+  $("grid").className = list.length === 1 ? "one" : list.length === 2 ? "pair" : "";
+  seen.disconnect();
+  $("grid").replaceChildren(...list.map(w => projectCard(w, list.length === 1)));
+  for (const card of $("grid").children) seen.observe(card);
+  $("grid").scrollLeft = 0;
+  $("still").hidden = !list.some(w => shotsOf(w).length > 1);
+  arrows();
 }
+
+const shotsOf = w => STAGES.flatMap(([key, name]) => stagesOf(w)[key].map((id, i, all) => ({ id, key, name, i, n: all.length })));
+
+// A project's card. Its photos move by themselves while the card is on screen.
+let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seen = new IntersectionObserver(list => list.forEach(e => e.target.onSeen(e.intersectionRatio >= .5)), { threshold: [0, .5] });
+function projectCard(w, alone) {
+  const shots = shotsOf(w);
+  let at = moving ? 0 : Math.max(0, shots.findIndex(s => s.id === coverOf(w))), timer, onScreen = false;
+  const track = el("div", { className: "track" }, ...shots.map(s => el("img", { alt: "" })));
+  const load = i => { const img = track.children[i]; if (!img.src) img.src = photoUrl(shots[i].id); return img; };
+  const label = el("span", {});
+  const draw = jump => {
+    load(at);
+    track.style.transition = jump ? "none" : "";
+    track.style.transform = `translateX(${-100 * at}%)`;
+    label.textContent = shots[at].name;
+  };
+  const tick = () => {
+    clearTimeout(timer);
+    if (!onScreen || !moving || shots.length < 2 || !card.isConnected) return;
+    const next = (at + 1) % shots.length, img = load(next);
+    timer = setTimeout(() => {
+      if (!document.hidden && !$("view").open && img.complete) { at = next; draw(!next); }
+      tick();
+    }, SLIDE);
+  };
+  const card = el("button", { type: "button", onclick: () => openWork(w) }, el("div", { className: "ph" }, track, label),
+    el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), alone && w.note ? el("p", { className: "note" }, w.note) : null, el("b", {}, "View project")));
+  card.onSeen = on => { if (on !== onScreen) { onScreen = on; tick(); } };
+  card.restart = tick;
+  draw(true);
+  return card;
+}
+$("still").textContent = moving ? "Pause photos" : "Play photos";
+$("still").onclick = () => {
+  moving = !moving;
+  $("still").textContent = moving ? "Pause photos" : "Play photos";
+  for (const card of $("grid").children) card.restart();
+};
+
+// Projects sit side by side, so more projects do not make the page longer
+function arrows() {
+  const g = $("grid"), more = g.scrollWidth - g.clientWidth > 4;
+  $("back").hidden = $("more-work").hidden = !more;
+  $("back").disabled = g.scrollLeft < 4;
+  $("more-work").disabled = g.scrollLeft > g.scrollWidth - g.clientWidth - 4;
+}
+const turn = d => $("grid").scrollBy({ left: d * $("grid").clientWidth * .9, behavior: "smooth" });
+$("back").onclick = () => turn(-1);
+$("more-work").onclick = () => turn(1);
+$("grid").addEventListener("scroll", arrows, { passive: true });
+new ResizeObserver(() => arrows()).observe($("grid"));
 
 // One project: a step for each stage that has photos, one photo on screen at a time
 function openWork(w) {
-  const shots = STAGES.flatMap(([key, name]) => stagesOf(w)[key].map((id, i, all) => ({ id, key, name, i, n: all.length })));
+  const shots = shotsOf(w);
   const steps = STAGES.filter(([key]) => shots.some(s => s.key === key));
   const reel = el("div", { className: "reel", tabIndex: 0 }, ...shots.map((s, i) =>
     el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name}, photo ${s.i + 1}` })));
