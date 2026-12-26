@@ -223,3 +223,29 @@ loadSite().catch(() => {}).then(route);
 
 const pan = document.querySelector(".pan");
 pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
+
+// The services ribbon: a click goes straight to that part, and the part on screen is marked
+{
+  const bar = document.querySelector(".jump"), links = [...bar.children];
+  const parts = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    const line = innerHeight * .4;
+    const now = parts.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+    links.forEach((a, i) => {
+      if ((i === now) === a.hasAttribute("aria-current")) return;
+      a.toggleAttribute("aria-current", i === now);
+      if (i !== now) return;
+      a.setAttribute("aria-current", "true");
+      bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: "instant" });
+    });
+  };
+  links.forEach((a, i) => a.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.hash);
+    parts[i].scrollIntoView({ behavior: "instant" });
+  });
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+}

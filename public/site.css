@@ -165,3 +165,9 @@ dialog::backdrop{background:#2c120cd9}
 @media(max-width:640px){#still{min-height:44px;padding:6px 14px;font-size:16px}#filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#filter button{flex:none}}
 #work{-webkit-user-select:none;user-select:none}
 #owner h4{margin:22px 0 10px;font-size:17px}#owner fieldset p{margin-top:8px;font-size:16px}.item button{margin-right:6px}
+/* The black services ribbon stays at the bottom of the screen */
+.jump{position:fixed;z-index:5;inset:auto 0 0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px #2c120c40;scrollbar-width:none;overscroll-behavior-x:contain}
+.jump a{padding:10px 2px;border-bottom:3px solid transparent}.jump a[aria-current]{color:var(--yellow);border-color:var(--yellow)}
+body:has(main:not([hidden])) footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+@media(max-width:1000px){body:has(main :is(input,textarea,select):focus) .jump{display:none}}
+@media(max-width:820px){body.quick .jump{bottom:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:10px}}
