@@ -163,3 +163,4 @@ dialog::backdrop{background:#2c120cd9}
 @media(max-width:520px){.stages button{padding:8px 11px;font-size:16px}}
 .head+p{margin-top:10px}
 @media(max-width:640px){#still{min-height:44px;padding:6px 14px;font-size:16px}#filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#filter button{flex:none}}
+#work{-webkit-user-select:none;user-select:none}
