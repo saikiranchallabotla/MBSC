@@ -49,37 +49,47 @@ function drawContact() {
   document.body.classList.toggle("quick", !quick.hidden);
 }
 
-let shown = "All";
+let shown = "All", opened = false; // opened: "See all projects" was clicked
 const details = w => [w.type, w.place, w.year].filter(Boolean).join(", ");
 function drawWorks() {
   document.querySelectorAll("[data-work]").forEach(n => n.hidden = !site.works.length);
   const types = ["All", ...JOBS.filter(j => site.works.some(w => w.type === j))];
-  if (!types.includes(shown)) shown = "All";
-  $("filter").hidden = types.length < 3;
+  if (!opened || !types.includes(shown)) shown = "All";
+  $("filter").hidden = !opened || types.length < 3;
   $("filter").replaceChildren(...types.map(t => {
     const b = el("button", { type: "button", onclick() { shown = t; drawWorks(); $("filter").querySelector("[aria-pressed=true]").focus(); } }, t);
     b.setAttribute("aria-pressed", t === shown);
     return b;
   }));
-  const list = site.works.filter(w => shown === "All" || w.type === shown);
-  $("grid").className = list.length === 1 ? "one" : list.length === 2 ? "pair" : "";
+  // The newest project is the main one. The others appear below it after "See all projects".
+  const list = opened ? site.works.filter(w => shown === "All" || w.type === shown) : site.works.slice(0, 1);
+  $("all-work").hidden = site.works.length < 2;
+  $("all-work").textContent = opened ? "Show less" : `See all ${site.works.length} projects`;
+  $("all-work").setAttribute("aria-expanded", opened);
   seen.disconnect();
-  $("grid").replaceChildren(...list.map(w => projectCard(w, list.length === 1)));
+  $("grid").replaceChildren(...list.map(w => projectCard(w)));
   for (const card of $("grid").children) seen.observe(card);
-  $("grid").scrollLeft = 0;
   $("still").hidden = !list.some(w => shotsOf(w).length > 1);
-  arrows();
 }
+let toggled = 0;
+const doubleClick = () => performance.now() - toggled < 600; // the second click of a double click must do nothing
+$("all-work").onclick = () => {
+  if (doubleClick()) return;
+  toggled = performance.now();
+  opened = !opened;
+  drawWorks();
+  if (!opened) $("work").scrollIntoView();
+};
 
 const shotsOf = w => STAGES.flatMap(([key, name]) => stagesOf(w)[key].map((id, i, all) => ({ id, key, name, i, n: all.length })));
 
 // A project's card. Its photos move by themselves while the card is on screen.
 let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seen = new IntersectionObserver(list => list.forEach(e => e.target.onSeen(e.intersectionRatio >= .5)), { threshold: [0, .5] });
-function projectCard(w, alone) {
+function projectCard(w) {
   const shots = shotsOf(w);
   let at = moving ? 0 : Math.max(0, shots.findIndex(s => s.id === coverOf(w))), timer, onScreen = false;
-  const track = el("div", { className: "track" }, ...shots.map(s => el("img", { alt: "" })));
+  const track = el("div", { className: "track" }, ...shots.map(s => el("img", { alt: "", loading: "lazy" })));
   const load = i => { const img = track.children[i]; if (!img.src) img.src = photoUrl(shots[i].id); return img; };
   const label = el("span", {});
   const draw = jump => {
@@ -92,13 +102,14 @@ function projectCard(w, alone) {
     clearTimeout(timer);
     if (!onScreen || !moving || shots.length < 2 || !card.isConnected) return;
     const next = (at + 1) % shots.length, img = load(next);
+    img.loading = "eager";
     timer = setTimeout(() => {
       if (!document.hidden && !$("view").open && img.complete) { at = next; draw(!next); }
       tick();
     }, SLIDE);
   };
-  const card = el("button", { type: "button", onclick: () => openWork(w) }, el("div", { className: "ph" }, track, label),
-    el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), alone && w.note ? el("p", { className: "note" }, w.note) : null, el("b", {}, "View project")));
+  const card = el("button", { type: "button", onclick: () => doubleClick() || openWork(w) }, el("div", { className: "ph" }, track, label),
+    el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", { className: "note" }, w.note) : null, el("b", {}, "View project")));
   card.onSeen = on => { if (on !== onScreen) { onScreen = on; tick(); } };
   card.restart = tick;
   draw(true);
@@ -110,19 +121,6 @@ $("still").onclick = () => {
   $("still").textContent = moving ? "Pause photos" : "Play photos";
   for (const card of $("grid").children) card.restart();
 };
-
-// Projects sit side by side, so more projects do not make the page longer
-function arrows() {
-  const g = $("grid"), more = g.scrollWidth - g.clientWidth > 4;
-  $("back").hidden = $("more-work").hidden = !more;
-  $("back").disabled = g.scrollLeft < 4;
-  $("more-work").disabled = g.scrollLeft > g.scrollWidth - g.clientWidth - 4;
-}
-const turn = d => $("grid").scrollBy({ left: d * $("grid").clientWidth * .9, behavior: "smooth" });
-$("back").onclick = () => turn(-1);
-$("more-work").onclick = () => turn(1);
-$("grid").addEventListener("scroll", arrows, { passive: true });
-new ResizeObserver(() => arrows()).observe($("grid"));
 
 // One project: a step for each stage that has photos, one photo on screen at a time
 function openWork(w) {
