@@ -36,6 +36,7 @@ function drawContact() {
   add("WhatsApp", wa, "https://wa.me/91" + wa);
   add("Email", email, "mailto:" + email);
   add("Office", address);
+  $("send").textContent = wa ? "Send on WhatsApp" : "Send by email";
   quick.replaceChildren();
   if (phone) quick.append(el("a", { className: "btn", href: "tel:+91" + tenDigits(phone) }, "Call"));
   if (wa) quick.append(el("a", { className: "btn line", href: "https://wa.me/91" + wa }, "WhatsApp"));
@@ -105,7 +106,11 @@ $("form").addEventListener("submit", e => {
   const text = ["Hello MBSC Constructions,", picked && "Work needed: " + picked, "Name: " + $("name").value, "Phone: " + $("tel").value,
     $("place").value && "Site: " + $("place").value, $("note").value && "Details: " + $("note").value].filter(Boolean).join("\n");
   const href = "https://wa.me/91" + whatsapp() + "?text=" + encodeURIComponent(text);
-  if (!whatsapp()) $("out").textContent = "Not sent: our WhatsApp number is not available right now. Your message was:\n\n" + text;
+  const mail = site.contact.email;
+  if (!whatsapp() && mail) {
+    location.href = "mailto:" + mail + "?subject=" + encodeURIComponent("Work enquiry") + "&body=" + encodeURIComponent(text);
+    $("out").textContent = `Your email app should open with this message. If it does not, please send it to ${mail}:\n\n` + text;
+  } else if (!whatsapp()) $("out").textContent = "Not sent: our contact details are not available right now. Your message was:\n\n" + text;
   else if (window.previewApi) $("out").replaceChildren(el("a", { href, target: "_blank" }, "Open WhatsApp to send this message"), "\n\n" + text);
   else location.href = href;
 });
