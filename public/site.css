@@ -142,3 +142,7 @@ dialog::backdrop{background:#2c120cd9}
 .jump a{flex:none;padding:10px 0;text-decoration:none;font-weight:600}.jump a:hover{text-decoration:underline;text-underline-offset:5px}
 .jump :focus-visible{outline-color:var(--yellow)}
 .more{min-height:44px;margin-top:6px;padding:4px 0;border:0;background:none;color:var(--deep);font:650 17px/1.2 "Anek Latin",Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* Owner login in the header */
+.own{display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;text-decoration:none}.own:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:520px){.own span{display:none}header .logo{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:2px;align-content:center;justify-content:start}header .logo img{grid-row:span 2}header .btn{padding:6px 14px}}

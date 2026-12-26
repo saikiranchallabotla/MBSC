@@ -2,7 +2,7 @@
 
 Website for MBSC Constructions. Live at https://mbscconstructions.com (Cloudflare Worker `mbsc-constructions`).
 
-- `public/` is what customers see. The owner area opens from "Owner login" in the footer (`#owner`).
+- `public/` is what customers see. The owner area opens from "Owner login" in the header (`#owner`).
 - `src/worker.js` is the server. It stores works, photos and contact details, and lets only the signed-in owner change them.
 - `preview/` makes a trial copy that needs no server: `sh preview/build.sh <folder>`.
 
