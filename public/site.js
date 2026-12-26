@@ -5,6 +5,7 @@ const JOBS = ["Building construction", "Interior design", "Civil works", "Disman
   "Steel works", "Plumbing", "Solar and AC", "CCTV and fire safety", "Tiles and granite", "Windows and doors", "Roads and paving", "Sumps and septic tanks", "Borewells and gardens"];
 const FIRST = 8; // services shown in the enquiry form before "Show all services"
 // Every project is shown in this order. A project without stages counts as finished photos only.
+const SLIDE = 2000, REST = 6000; // time on each photo, and the wait after someone moves the photos by hand
 const STAGES = [["before", "Before"], ["planning", "Planning"], ["execution", "Execution"], ["final", "Final"]];
 const stagesOf = w => Object.fromEntries(STAGES.map(([key]) => [key, [...(w.stages ? w.stages[key] || [] : key === "final" ? w.photos || [] : [])]]));
 const coverOf = w => { const s = stagesOf(w); return (s.final[0] || s.execution[0] || s.planning[0] || s.before[0]); };
@@ -75,11 +76,26 @@ function openWork(w) {
   const reel = el("div", { className: "reel", tabIndex: 0 }, ...shots.map((s, i) =>
     el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name}, photo ${s.i + 1}` })));
   let at = 0;
-  const show = i => { if (shots[i]) reel.scrollTo({ left: i * reel.clientWidth, behavior: "smooth" }); };
-  const tabs = el("div", { className: "stages" }, ...steps.map(([key, name]) => el("button", { type: "button", onclick: () => show(shots.findIndex(s => s.key === key)) }, name)));
+  const show = (i, behavior = "smooth") => { if (shots[i]) reel.scrollTo({ left: i * reel.clientWidth, behavior }); };
+
+  // Photos move on by themselves, and start again from the first after the last
+  let timer, playing = shots.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => { clearTimeout(timer); if (playing) timer = setTimeout(slide, ms); };
+  const slide = () => {
+    if (!$("view").open || !reel.isConnected) return;
+    const next = (at + 1) % shots.length, img = reel.children[next];
+    img.loading = "eager";
+    if (document.hidden || !img.complete) return wait(300);
+    show(next, next ? "smooth" : "instant");
+    wait(SLIDE + (next ? 500 : 0));
+  };
+  const hand = i => { show(i); wait(REST); };
+  for (const e of ["pointerdown", "touchstart", "wheel"]) reel.addEventListener(e, () => wait(REST), { passive: true });
+  const play = el("button", { className: "btn line", type: "button", onclick() { playing = !playing; play.textContent = playing ? "Pause" : "Play"; wait(playing ? 300 : 0); } }, playing ? "Pause" : "Play");
+  const tabs = el("div", { className: "stages" }, ...steps.map(([key, name]) => el("button", { type: "button", onclick: () => hand(shots.findIndex(s => s.key === key)) }, name)));
   const where = el("p", { className: "where" });
-  const prev = el("button", { className: "btn line", type: "button", onclick: () => show(at - 1) }, "Previous");
-  const next = el("button", { className: "btn line", type: "button", onclick: () => show(at + 1) }, "Next");
+  const prev = el("button", { className: "btn line", type: "button", onclick: () => hand(at - 1) }, "Previous");
+  const next = el("button", { className: "btn line", type: "button", onclick: () => hand(at + 1) }, "Next");
   const mark = () => {
     at = Math.max(0, Math.min(shots.length - 1, Math.round(reel.scrollLeft / (reel.clientWidth || 1))));
     const s = shots[at];
@@ -89,12 +105,13 @@ function openWork(w) {
   };
   reel.addEventListener("scroll", mark, { passive: true });
   const row = el("div", { className: "row" });
-  if (shots.length > 1) row.append(prev, next);
+  if (shots.length > 1) row.append(prev, next, play);
   row.append(el("button", { className: "btn", type: "button", onclick: () => $("view").close() }, "Close"));
   $("view").replaceChildren(...(steps.length > 1 ? [tabs] : []), reel, el("div", { className: "cap" }, where, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
-  $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); } };
+  $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); hand(at + (e.key === "ArrowRight" ? 1 : -1)); } };
   $("view").showModal();
   mark();
+  wait(SLIDE);
 }
 $("view").addEventListener("click", e => e.target === $("view") && $("view").close());
 
