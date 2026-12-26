@@ -164,3 +164,4 @@ dialog::backdrop{background:#2c120cd9}
 .head+p{margin-top:10px}
 @media(max-width:640px){#still{min-height:44px;padding:6px 14px;font-size:16px}#filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#filter button{flex:none}}
 #work{-webkit-user-select:none;user-select:none}
+#owner h4{margin:22px 0 10px;font-size:17px}#owner fieldset p{margin-top:8px;font-size:16px}.item button{margin-right:6px}

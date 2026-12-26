@@ -64,11 +64,18 @@ export class Store extends DurableObject {
     return json({ ok: true }, 200, { "set-cookie": `owner=${await this.token(now + DAYS * 864e5)}; Path=/api; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Strict` });
   }
 
+  // The project shown on top: the one the owner chose, or else the newest
+  mainId() {
+    return this.sql.exec("SELECT id FROM works ORDER BY id = (SELECT v FROM settings WHERE k = 'main') DESC, made DESC LIMIT 1").toArray()[0]?.id;
+  }
+  setMain(id) { this.sql.exec("INSERT INTO settings VALUES('main', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", id); }
+
   async fetch(req) {
     const url = new URL(req.url), [what, id] = url.pathname.slice(5).split("/"), go = req.method + " " + what;
     if (go === "GET site") {
       const contact = this.sql.exec("SELECT v FROM settings WHERE k = 'contact'").toArray()[0];
-      return json({ contact: contact ? JSON.parse(contact.v) : {}, works: this.sql.exec("SELECT id, data FROM works ORDER BY made DESC").toArray().map(r => ({ ...JSON.parse(r.data), id: r.id })) });
+      const main = this.mainId();
+      return json({ contact: contact ? JSON.parse(contact.v) : {}, works: this.sql.exec("SELECT id, data FROM works ORDER BY id = ? DESC, made DESC", main || "").toArray().map(r => ({ ...JSON.parse(r.data), id: r.id, main: r.id === main })) });
     }
     if (go === "GET photo") {
       const row = this.sql.exec("SELECT data FROM photos WHERE id = ?", id || "").toArray()[0];
@@ -91,6 +98,11 @@ export class Store extends DurableObject {
       this.sql.exec("DELETE FROM photos WHERE work IS NULL AND made < ?", Date.now() - 864e5);
       this.sql.exec("INSERT INTO photos VALUES(?, ?, NULL, ?)", pid, data, Date.now());
       return json({ id: pid });
+    }
+    if (go === "PUT main") {
+      if (!this.sql.exec("SELECT 1 FROM works WHERE id = ?", id || "").toArray().length) return no(404, "This project was already deleted.");
+      this.setMain(id);
+      return json({ ok: true });
     }
     if (go === "DELETE works") {
       this.sql.exec("DELETE FROM photos WHERE work = ?", id || "");
@@ -118,7 +130,9 @@ export class Store extends DurableObject {
       const photos = Object.values(stages).flat();
       const work = { title: text("title", 100), type: text("type", 60), place: text("place", 80), year: text("year", 4), note: text("note", 1000), stages, photos };
       if (!work.title || !photos.length) return no(400, "A project needs a name and at least one photo.");
+      const main = body.main === true ? wid : this.mainId() || wid; // a new project takes the top place only when asked to
       this.ctx.storage.transactionSync(() => {
+        this.setMain(main);
         this.sql.exec("INSERT INTO works VALUES(?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data", wid, JSON.stringify(work), Date.now());
         this.sql.exec("UPDATE photos SET work = '' WHERE work = ?", wid);
         for (const p of photos) this.sql.exec("UPDATE photos SET work = ? WHERE id = ?", wid, p);

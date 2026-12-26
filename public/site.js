@@ -61,7 +61,7 @@ function drawWorks() {
     b.setAttribute("aria-pressed", t === shown);
     return b;
   }));
-  // The newest project is the main one. The others appear below it after "See all projects".
+  // The server puts the main project first. The others appear below it after "See all projects".
   const list = opened ? site.works.filter(w => shown === "All" || w.type === shown) : site.works.slice(0, 1);
   $("all-work").hidden = site.works.length < 2;
   $("all-work").textContent = opened ? "Show less" : `See all ${site.works.length} projects`;

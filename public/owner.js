@@ -49,6 +49,18 @@ function drawDesk(editing) {
   const place = el("input", { id: "wplace", maxLength: 80, value: w.place || "", placeholder: "Area and town" });
   const year = el("input", { id: "wyear", inputMode: "numeric", maxLength: 4, pattern: "[0-9]{4}", title: "Four digits", value: w.year || "" });
   const note = el("textarea", { id: "wnote", rows: 3, maxLength: 1000, value: w.note || "" });
+  // Main project or one of the others. There is always exactly one main project.
+  const current = site.works.find(x => x.main), isMain = !current || current.id === w.id;
+  const spot = (id, text, on) => el("label", {}, el("input", { type: "radio", name: "spot", id, checked: on, disabled: isMain, onchange: () => tellSpot() }), el("span", {}, text));
+  const mainBox = spot("spot-main", "Main project", isMain), otherBox = spot("spot-other", "Other projects", !isMain);
+  const hint = el("p", {});
+  const tellSpot = () => hint.textContent = !current ? "Your first project is the main project."
+    : isMain ? "This is your main project. To change it, choose Make main next to another project."
+    : mainBox.firstChild.checked ? `This will be shown on top. "${current.title}" will move to Other projects.`
+    : "Customers will see this after they click See all.";
+  tellSpot();
+  const where = el("fieldset", { className: "wide" }, el("legend", {}, "Where should it be shown?"), el("div", { className: "chips" }, mainBox, otherBox), hint);
+
   const say = status(), save = el("button", { className: "btn" }, editing ? "Save changes" : "Add to website");
   let busy = 0;
 
@@ -84,7 +96,7 @@ function drawDesk(editing) {
     e.preventDefault();
     if (!Object.values(stages).flat().length) return tell(say, "Please add at least one photo.", true);
     save.disabled = true;
-    const body = { title: title.value, type: type.value, place: place.value, year: year.value, note: note.value, stages };
+    const body = { title: title.value, type: type.value, place: place.value, year: year.value, note: note.value, stages, main: mainBox.firstChild.checked };
     try {
       await (editing ? api("PUT", "works/" + w.id, body) : api("POST", "works", body));
       await loadSite();
@@ -92,6 +104,7 @@ function drawDesk(editing) {
       tell(document.querySelector("#owner .say2"), editing ? "Changes saved." : "Added. Customers can see it now.");
     } catch (err) { failed(say, err); save.disabled = false; }
   } }, el("h3", { className: "wide" }, editing ? "Edit this project" : "Add a project"),
+    where,
     ...boxes,
     field("Name of the project", title, true), field("Type of work", type), field("Year completed", year), field("Place", place, true), field("Short description", note, true), say,
     el("div", { className: "wide row" }, save, editing ? el("button", { type: "button", className: "btn line", onclick: () => drawDesk() }, "Cancel") : null));
@@ -99,14 +112,19 @@ function drawDesk(editing) {
   // Works already on the website
   const lsay = status();
   const list = el("div", { className: "box" }, el("h3", {}, "On the website now"), lsay,
-    ...(site.works.length ? site.works.map(x => {
+    ...(site.works.length ? site.works.flatMap((x, i) => {
+      const make = el("button", { type: "button", async onclick() {
+        make.disabled = true;
+        try { await api("PUT", "main/" + x.id); await loadSite(); drawDesk(); tell(document.querySelector("#owner .side .say2"), `"${x.title}" is now the main project.`); }
+        catch (err) { failed(lsay, err); make.disabled = false; }
+      } }, "Make main");
       const del = el("button", { type: "button", async onclick() {
         if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = "Yes, delete it"; return; }
         del.disabled = true;
         try { await api("DELETE", "works/" + x.id); await loadSite(); drawDesk(); } catch (err) { failed(lsay, err); del.disabled = false; }
       } }, "Delete");
-      return el("div", { className: "item" }, el("img", { src: photoUrl(coverOf(x)), alt: "" }), el("div", {}, el("b", {}, x.title), el("p", {}, details(x)),
-        el("button", { type: "button", onclick() { drawDesk(x); $("owner").scrollIntoView(); } }, "Edit"), del));
+      return [i < 2 ? el("h4", {}, x.main ? "Main project" : "Other projects") : "", el("div", { className: "item" }, el("img", { src: photoUrl(coverOf(x)), alt: "" }), el("div", {}, el("b", {}, x.title), el("p", {}, details(x)),
+        el("button", { type: "button", onclick() { drawDesk(x); $("owner").scrollIntoView(); } }, "Edit"), x.main ? null : make, del))];
     }) : [el("p", {}, "No projects yet. Add your first one.")]));
 
   // Contact details
