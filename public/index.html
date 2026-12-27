@@ -15,6 +15,7 @@
 <meta property="og:title" content="MBSC Constructions, Hyderabad">
 <meta property="og:description" content="MBSC Constructions is a building contractor in Hyderabad for house construction, dismantling, JCB and earthwork, wall and core cutting, waterproofing, electrical, plumbing and interior design.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
@@ -25,7 +26,7 @@
 
 <header><div class="in">
  <a class="logo" href="#top"><img src="logo.png" width="51" height="44" alt="">MBSC <span>Constructions</span></a>
- <nav aria-label="Main"><a href="#work" data-work hidden>Our projects</a><a href="#services">Services</a><a href="#process">How we work</a></nav>
+ <nav aria-label="Main"><a href="#work" data-work hidden>Projects</a><a href="#services">Services</a><a href="#about">About us</a><a href="#process">Our process</a></nav>
  <a class="own" href="#owner" aria-label="Owner login"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7" r="4.5" fill="currentColor"/><path fill="currentColor" d="M2 21q0-8 9-8t9 8z"/></svg><span>Owner login</span></a>
  <a class="btn" href="#contact">Contact us</a>
 </div></header>
@@ -33,9 +34,8 @@
 <main id="top">
 <div class="hero">
  <div class="say">
-  <h1>One contractor for your whole construction job</h1>
-  <p>MBSC Constructions, Hyderabad, draws the layout, clears the land, cuts, builds, wires and finishes the interiors.</p>
-  <div><a class="btn" href="#contact">Send an enquiry</a><a class="btn alt" href="#services">See our services</a></div>
+  <h1>From Blueprint to Reality.</h1>
+  <p>We build homes and commercial buildings in Hyderabad. Tap any work to see it.</p>
  </div>
  <div class="pan" tabindex="0" role="group" aria-label="Illustrated construction site with links to each service"><div class="scene">
  <svg viewBox="0 0 1440 760" aria-hidden="true">
@@ -43,51 +43,51 @@
   <linearGradient id="sk" x2="0" y2="1"><stop stop-color="#a5dbe8"/><stop offset="1" stop-color="#e2f4f5"/></linearGradient>
   <linearGradient id="gl" x2="1" y2="1"><stop stop-color="#d9f3f7"/><stop offset="1" stop-color="#6fb3c6"/></linearGradient>
   <pattern id="br" width="24" height="16" patternUnits="userSpaceOnUse"><path fill="#e3a58c" d="M0 0h24v16H0z"/><path fill="#c4593a" d="M0 0h22.500v6.500H0zM12.500 8H24v6.500H12.500zM0 8h10.500v6.500H0z"/></pattern>
-  <g id="man"><path fill="#33405a" d="M-7-22h14l2 22H3L0-14-3 0h-6z"/><g id="body"><path fill="#ff7a1a" d="M-9-46q9-5 18 0l-1 25H-8z"/><path fill="#ffe98a" d="M-9-36H9v4H-9z"/><circle cy="-54" r="7" fill="#8a4f32"/><path fill="#fff" d="M-10-56a10 9 0 0 1 20 0z"/></g></g>
+  <g id="man"><path fill="#33405a" d="M-7-22h14l2 22H3L0-14-3 0h-6z"/><g id="body"><path fill="#ff7a1a" d="M-9-46q9-5 18 0l-1 25H-8z"/><path fill="#ffe98a" d="M-9-36H9v4H-9z"/><circle cy="-54" r="7" fill="#8a4f32"/><path fill="var(--hat,#fff)" d="M-10-56a10 9 0 0 1 20 0z"/></g></g>
   <g id="win"><path fill="#fff" d="M0 0h44v44H0z"/><path fill="url(#gl)" d="M4 4h16v36H4zM24 4h16v36H24z"/></g>
   <g id="fan"><path stroke="#6b5a50" stroke-width="2" d="M0 0v12"/><path id="blades" fill="#6b5a50" d="M-28 12H28v3H-28z"/><path fill="#6b5a50" d="M-5 11H5v7H-5z"/></g>
  </defs>
  <g id="scene">
-  <path fill="url(#sk)" d="M0 0h1440v620H0z"/>
-  <circle cx="1130" cy="190" r="58" fill="#fff" opacity=".75"/>
-  <circle cx="1130" cy="190" r="92" fill="#fff" opacity=".28"/>
-  <g class="cloud" fill="#fff" opacity=".85"><path d="M880 118q4-26 32-22 12-30 44-18 30-8 34 22 26 0 24 18z"/><path d="M1270 262q4-20 26-16 10-24 36-14 24-6 28 16 20 2 18 14z"/></g>
-  <g class="cloud slow" fill="#fff" opacity=".6"><path d="M620 74q4-18 24-14 10-20 32-12 20-4 24 14 18 0 16 12z"/></g>
-  <path fill="#c3e3e6" d="M120 620q60-90 150-84 50-60 120-30 90-20 130 114zM930 620q50-130 140-120 70-70 150-10 90 0 120 130z"/>
-  <path fill="#a9d1d6" d="M300 620v-84h50v-30h54v60h44v-90h60v144zM985 620V470h64v50h38v-90h70v110h40v-50h56v130z"/>
-  <path fill="#d5eeee" d="M464 494h12v14h-12zm22 0h12v14h-12zm-22 30h12v14h-12zm22 0h12v14h-12zM1000 488h12v14h-12zm22 0h12v14h-12zm78-38h12v14h-12zm24 0h12v14h-12zm-24 30h12v14h-12zm24 0h12v14h-12zm88 26h12v14h-12z"/>
-  <path fill="#8fc0c6" d="M1058 620V404h8v216zM1016 408h170v7h-170zM1062 380l-40 28h4l36-24 116 24h6zM1026 415h16v14h-16z"/><g data-a="hook"><path stroke="#8fc0c6" stroke-width="2" d="M1156 415v70"/><path fill="#8fc0c6" d="M1146 485h20v8h-20z"/></g>
-  <g id="palm"><path fill="#8a6a4e" d="M1262 620q10-80-4-150l9-2q16 74 7 152z"/><path fill="#3c8a45" d="M1262 470q-46-26-66 14 34-20 66-12-40 4-46 44 22-34 50-42 6 34 34 48-4-36-28-50 34-2 52 26 2-42-50-32 10-28 44-28-34-22-52 24-12-34-46-28 30 8 42 36z"/></g>
-  <path fill="#5aa05a" d="M262 620q-6-34 24-36 8-30 34-20 26-8 32 20 24 6 18 36z"/>
+  <path class="air" fill="url(#sk)" d="M0 0h1440v620H0z"/>
+  <circle class="air" cx="1130" cy="190" r="58" fill="#fff" opacity=".75"/>
+  <circle class="air" cx="1130" cy="190" r="92" fill="#fff" opacity=".28"/>
+  <g class="cloud air" fill="#fff" opacity=".85"><path d="M880 118q4-26 32-22 12-30 44-18 30-8 34 22 26 0 24 18z"/><path d="M1270 262q4-20 26-16 10-24 36-14 24-6 28 16 20 2 18 14z"/></g>
+  <g class="cloud slow air" fill="#fff" opacity=".6"><path d="M620 74q4-18 24-14 10-20 32-12 20-4 24 14 18 0 16 12z"/></g>
+  <path fill="var(--hill,#c3e3e6)" d="M120 620q60-90 150-84 50-60 120-30 90-20 130 114zM930 620q50-130 140-120 70-70 150-10 90 0 120 130z"/>
+  <path fill="var(--town,#a9d1d6)" d="M300 620v-84h50v-30h54v60h44v-90h60v144zM985 620V470h64v50h38v-90h70v110h40v-50h56v130z"/>
+  <path fill="var(--pane,#d5eeee)" d="M464 494h12v14h-12zm22 0h12v14h-12zm-22 30h12v14h-12zm22 0h12v14h-12zM1000 488h12v14h-12zm22 0h12v14h-12zm78-38h12v14h-12zm24 0h12v14h-12zm-24 30h12v14h-12zm24 0h12v14h-12zm88 26h12v14h-12z"/>
+  <path fill="var(--crane,#8fc0c6)" d="M1058 620V404h8v216zM1016 408h170v7h-170zM1062 380l-40 28h4l36-24 116 24h6zM1026 415h16v14h-16z"/><g data-a="hook"><path stroke="var(--crane,#8fc0c6)" stroke-width="2" d="M1156 415v70"/><path fill="var(--crane,#8fc0c6)" d="M1146 485h20v8h-20z"/></g>
+  <g id="palm"><path fill="var(--trunk,#8a6a4e)" d="M1262 620q10-80-4-150l9-2q16 74 7 152z"/><path fill="var(--leaf,#3c8a45)" d="M1262 470q-46-26-66 14 34-20 66-12-40 4-46 44 22-34 50-42 6 34 34 48-4-36-28-50 34-2 52 26 2-42-50-32 10-28 44-28-34-22-52 24-12-34-46-28 30 8 42 36z"/></g>
+  <path fill="var(--bush,#5aa05a)" d="M262 620q-6-34 24-36 8-30 34-20 26-8 32 20 24 6 18 36z"/>
   <!-- ground -->
-  <path fill="#a83c20" d="M0 620h1440v140H0z"/><path fill="#8f3019" d="M0 688q360-22 720 0t720 0v72H0z"/><path fill="#7d2814" d="M0 732q360 14 720 0t720 0v28H0z"/>
-  <path fill="#c2593a" d="M0 620h1440v7H0z"/>
-  <path fill="#c2593a" opacity=".55" d="M30 652h34v5H30zM250 668h46v5h-46zM440 645h26v5h-26zM1010 656h40v5h-40zM1160 700h52v5h-52zM700 740h44v4h-44zM400 716h30v4h-30zM1090 676h22v4h-22z"/>
+  <path class="g1" fill="var(--ground,#a83c20)" d="M0 620h1440v140H0z"/><path class="g2" fill="var(--ground2,#8f3019)" d="M0 688q360-22 720 0t720 0v72H0z"/><path class="g3" fill="var(--ground,#7d2814)" d="M0 732q360 14 720 0t720 0v28H0z"/>
+  <path fill="var(--edge,#c2593a)" d="M0 620h1440v7H0z"/>
+  <path fill="var(--edge,#c2593a)" opacity=".55" d="M30 652h34v5H30zM250 668h46v5h-46zM440 645h26v5h-26zM1010 656h40v5h-40zM1160 700h52v5h-52zM700 740h44v4h-44zM400 716h30v4h-30zM1090 676h22v4h-22z"/>
   <!-- old house -->
   <path fill="#e9c9a0" d="M58 620V412h40l8 18 20-6 10 32 28-4 12 40 26-4 8 36 24 6 6 90z"/>
   <path fill="url(#br)" d="M98 412l8 18 20-6 10 32 28-4 12 40 26-4 8 36 24 6 3 42-26-8-8-34-26 4-14-38-26 4-12-32-20 4-9-60z"/>
   <path fill="#6d4a3c" d="M80 456h34v46H80zM84 552h40v68H84zM158 556h38v36h-38z"/><path fill="#c99f72" d="M58 526h176v9H58z"/>
   <path stroke="#8b6b5c" stroke-width="3" fill="none" d="M136 456l14-22M176 492l16-20 4-14M202 488l12-18"/>
   <path fill="#c4593a" d="M206 620l16-26 22 8 18-18 26 14 24 22z"/><path fill="#e9c9a0" d="M186 620l12-16 20 4 10 12zM262 604l16-8 10 14-14 8z"/><path fill="#dddcd8" d="M232 612l14-14 16 8-4 14h-24z"/>
-  <g><use href="#man" data-man="driller" x="78" y="412"/><g data-a="jack"><path stroke="#ffc21a" stroke-width="7" d="M94 372v22"/><path stroke="#2c120c" stroke-width="4" d="M84 372h20M94 394v18"/></g></g>
+  <g><use href="#man" data-man="driller" x="78" y="412"/><g data-a="jack"><path stroke="var(--machine,#ffc21a)" stroke-width="7" d="M94 372v22"/><path stroke="#2c120c" stroke-width="4" d="M84 372h20M94 394v18"/></g></g>
   <g data-a="dust" fill="#fff" opacity=".6"><circle cx="196" cy="478" r="17"/><circle cx="218" cy="466" r="24"/><circle cx="242" cy="484" r="15"/></g>
   <!-- excavator -->
-  <path fill="#5e1d0e" opacity=".5" d="M322 620h166l22 9H340z"/>
-  <g data-a="boom"><path fill="#e0a200" d="M392 552l-52-142 22-10 58 142z"/><path fill="#ffc21a" d="M392 552l-52-142 12-6 56 142z"/>
+  <path fill="var(--pit,#5e1d0e)" opacity=".5" d="M322 620h166l22 9H340z"/>
+  <g data-a="boom"><path fill="var(--machine2,#e0a200)" d="M392 552l-52-142 22-10 58 142z"/><path fill="var(--machine,#ffc21a)" d="M392 552l-52-142 12-6 56 142z"/>
   <path stroke="#8e979b" stroke-width="7" d="M386 480l-46-50"/><g data-a="stick"><g data-a="hammer"><path data-a="bit" fill="#2c120c" d="M233 450h8v34l-4 10-4-10z"/><path fill="#4a4f52" d="M226 414h22v44h-22z"/></g>
-  <path fill="#ffc21a" d="M362 418l-122 10-4-15 122-29 12 18z"/><path fill="#e0a200" d="M362 418l-122 10-1-6 124-16z"/></g><circle cx="352" cy="406" r="8" fill="#2c120c"/></g><g data-a="chips"></g>
-  <path fill="#ffc21a" d="M352 540h118q8 0 8 8v36H346z"/><path fill="#e0a200" d="M346 570h132v16H346zM430 540h40q8 0 8 8v22h-48z"/>
-  <path fill="#ffc21a" d="M350 545v-52q0-8 8-8h44v60z"/><path fill="url(#gl)" d="M357 534v-38q0-4 4-4h34v42z"/>
+  <path fill="var(--machine,#ffc21a)" d="M362 418l-122 10-4-15 122-29 12 18z"/><path fill="var(--machine2,#e0a200)" d="M362 418l-122 10-1-6 124-16z"/></g><circle cx="352" cy="406" r="8" fill="#2c120c"/></g><g data-a="chips"></g>
+  <path fill="var(--machine,#ffc21a)" d="M352 540h118q8 0 8 8v36H346z"/><path fill="var(--machine2,#e0a200)" d="M346 570h132v16H346zM430 540h40q8 0 8 8v22h-48z"/>
+  <path fill="var(--machine,#ffc21a)" d="M350 545v-52q0-8 8-8h44v60z"/><path fill="url(#gl)" d="M357 534v-38q0-4 4-4h34v42z"/>
   <text x="424" y="562" font-size="17" font-weight="800" fill="#2c120c" text-anchor="middle">MBSC</text>
   <rect x="330" y="586" width="162" height="35" rx="17" fill="#33302f"/><g fill="#8e979b"><circle cx="350" cy="603" r="11"/><circle cx="381" cy="606" r="8"/><circle cx="411" cy="606" r="8"/><circle cx="441" cy="606" r="8"/><circle cx="472" cy="603" r="11"/></g>
   <!-- footings -->
-  <path fill="#5e1d0e" d="M560 620h420v12H560z"/><path fill="#c9c8c3" d="M572 620h16v56h24v18h-64v-18h24zM706 620h16v56h24v18h-64v-18h24zM828 620h16v56h24v18h-64v-18h24zM952 620h16v56h24v18h-64v-18h24z"/><path fill="#aeada8" d="M580 620h8v56h24v18h-32zM714 620h8v56h24v18h-32zM836 620h8v56h24v18h-32zM960 620h8v56h24v18h-32z"/>
+  <path fill="var(--pit,#5e1d0e)" d="M560 620h420v12H560z"/><path fill="#c9c8c3" d="M572 620h16v56h24v18h-64v-18h24zM706 620h16v56h24v18h-64v-18h24zM828 620h16v56h24v18h-64v-18h24zM952 620h16v56h24v18h-64v-18h24z"/><path fill="#aeada8" d="M580 620h8v56h24v18h-32zM714 620h8v56h24v18h-32zM836 620h8v56h24v18h-32zM960 620h8v56h24v18h-32z"/>
   <!-- rooms, ground floor -->
   <path fill="#f3dcc4" d="M570 530h400v90H570z"/><path fill="#2f8f93" d="M844 530h126v90H844z"/><path fill="#fff" d="M714 530h130v90H714z"/>
   <use href="#win" x="592" y="544"/><use href="#fan" x="668" y="530"/>
   <path fill="#a83c20" d="M604 592q0-14 12-14h66q12 0 12 14v18h-90z"/><path fill="#c9583a" d="M598 594q9-4 12 6h78q3-10 12-6v20H598z"/><path fill="#7d2814" d="M604 614h6v6h-6zM688 614h6v6h-6z"/>
   <path fill="#d8a45f" d="M728 584h102v36H728zM728 540h64v24h-64z"/><path fill="#b57f3c" d="M762 584h2v36h-2zM796 584h2v36h-2zM759 540h2v24h-2z"/><path fill="#4a4f52" d="M724 580h110v5H724zM802 562h20v18h-20z"/><path fill="#8e979b" d="M798 540h28v8h-28zM808 530h8v10h-8z"/>
-  <path fill="#7a4a2c" d="M862 556h40v64h-40z"/><path fill="#94603c" d="M867 561h30v54h-30z"/><circle cx="892" cy="590" r="2.5" fill="#ffc21a"/><path fill="#fff" d="M916 552h38v28h-38z"/><path fill="#a5dbe8" d="M919 555h32v22h-32z"/><path fill="#3c8a45" d="M930 604q-14-18 2-20 0-10 8 0 14 2 2 20z"/><path fill="#c4593a" d="M926 602h20l-3 18h-14z"/>
+  <path fill="#7a4a2c" d="M862 556h40v64h-40z"/><path fill="#94603c" d="M867 561h30v54h-30z"/><circle cx="892" cy="590" r="2.5" fill="var(--machine,#ffc21a)"/><path fill="#fff" d="M916 552h38v28h-38z"/><path fill="#a5dbe8" d="M919 555h32v22h-32z"/><path fill="#3c8a45" d="M930 604q-14-18 2-20 0-10 8 0 14 2 2 20z"/><path fill="#c4593a" d="M926 602h20l-3 18h-14z"/>
   <!-- first floor -->
   <path fill="#cfe3ea" d="M570 440h144v90H570z"/><path fill="#f7e7b0" d="M714 440h130v90H714z"/><path fill="#efeeea" d="M844 440h126v90H844z"/>
   <use href="#win" x="584" y="452"/><use href="#fan" x="672" y="440"/><path fill="#7a4a2c" d="M690 484h7v46h-7zM600 512h92v12h-92z"/><path fill="#fff" d="M604 498h82v14h-82z"/><path fill="#1f62b5" d="M604 500h52v14h-52z"/><path fill="#e2f4f5" d="M664 492h22v9h-22z"/>
@@ -98,7 +98,7 @@
   <path stroke="#1f62b5" stroke-width="4" fill="none" d="M582 366h376M640 366v36M690 366v52M738 366v50M814 366v26M880 366v34M930 366v50"/>
   <path fill="#fff" stroke="#2c120c" stroke-width="1.5" d="M630 400h20v14h-20zM684 416h12v10h-12zM870 398h20v14h-20zM924 414h12v10h-12zM798 388h32v32h-32z"/><path fill="#2c120c" d="M803 394h4v8h-4zm7 0h4v8h-4zm7 0h4v8h-4zm-14 13h22v3h-22z"/>
   <path stroke="#7a4a2c" stroke-width="3.5" d="M752 440l14-64M786 440l-14-64M756 424h26M759 408h20"/><use href="#man" data-man="electrician" x="769" y="420"/>
-  <g fill="#ffc21a"><circle cx="606" cy="374" r="7"/><circle cx="904" cy="374" r="7"/></g>
+  <g fill="var(--machine,#ffc21a)"><circle cx="606" cy="374" r="7"/><circle cx="904" cy="374" r="7"/></g>
   <!-- third floor: brickwork -->
   <path fill="#d2eaec" d="M570 260h400v90H570z"/><path fill="url(#br)" d="M584 350v-64h48v14h36v18h38v32zM722 350v-30h48v14h24v16zM850 350v-72h52v24h34v22h24v26z"/>
   <g data-a="wall"></g><use href="#man" data-man="mason1" x="686" y="318"/><use href="#man" data-man="mason2" x="812" y="350"/>
@@ -117,37 +117,37 @@
   <g><use href="#man" data-man="carrier" x="1010" y="620"/><path data-a="pan" fill="#4a4f52" d="M994 556h32l-6 8h-20zM998 556q12-9 24 0z"/></g>
   <g><use href="#man" data-man="engineer" x="526" y="620"/><g data-a="sheet"><path fill="#1f62b5" d="M505 580h38v25h-38z"/><path stroke="#fff" stroke-width="1.5" fill="none" d="M510 585h28v15h-28zM523 585v8h15"/></g></g>
   <!-- backhoe loader -->
-  <path fill="#5e1d0e" d="M1290 620l14 62h70l22-62z"/><path fill="#451206" d="M1340 620l-4 62h38l22-62z"/>
-  <path fill="#5e1d0e" opacity=".5" d="M1062 620h176l22 9h-182z"/>
-  <path fill="#e0a200" d="M1112 560l-44 34-8-9 46-42z"/><path fill="#4a4f52" d="M1078 578l-32 8q-6 26 6 34h32z"/>
-  <path fill="#ffc21a" d="M1102 546h58v-62q0-10 10-10h50q10 0 10 10v98h-128z"/><path fill="#e0a200" d="M1102 570h128v18h-128z"/>
+  <path fill="var(--pit,#5e1d0e)" d="M1290 620l14 62h70l22-62z"/><path fill="var(--pit,#451206)" d="M1340 620l-4 62h38l22-62z"/>
+  <path fill="var(--pit,#5e1d0e)" opacity=".5" d="M1062 620h176l22 9h-182z"/>
+  <path fill="var(--machine2,#e0a200)" d="M1112 560l-44 34-8-9 46-42z"/><path fill="#4a4f52" d="M1078 578l-32 8q-6 26 6 34h32z"/>
+  <path fill="var(--machine,#ffc21a)" d="M1102 546h58v-62q0-10 10-10h50q10 0 10 10v98h-128z"/><path fill="var(--machine2,#e0a200)" d="M1102 570h128v18h-128z"/>
   <path fill="url(#gl)" d="M1168 540v-52q0-5 5-5h18v57zM1197 483h20q5 0 5 5v52h-25z"/><path fill="#2c120c" d="M1156 468h80v7h-80zM1116 522h6v24h-6z"/>
   <text x="1131" y="564" font-size="17" font-weight="800" fill="#2c120c" text-anchor="middle">MBSC</text>
   <g fill="#33302f"><circle cx="1206" cy="588" r="33"/><circle cx="1122" cy="598" r="23"/></g><g fill="#ffe08a"><circle cx="1206" cy="588" r="14"/><circle cx="1122" cy="598" r="9"/></g>
-  <g data-a="arm"><path fill="#e0a200" d="M1228 576l58-116 18 8-54 122z"/><path fill="#ffc21a" d="M1228 576l58-116 9 4-54 120z"/><path stroke="#8e979b" stroke-width="6" d="M1254 542l22-62"/>
+  <g data-a="arm"><path fill="var(--machine2,#e0a200)" d="M1228 576l58-116 18 8-54 122z"/><path fill="var(--machine,#ffc21a)" d="M1228 576l58-116 9 4-54 120z"/><path stroke="#8e979b" stroke-width="6" d="M1254 542l22-62"/>
   <g data-a="dipper"><g data-a="bucket"><path data-a="load" fill="#a83c20" d="M1316 642q8-18 24-14l8 22z"/><path fill="#4a4f52" d="M1328 598l26-4q14 34-6 58l-34-8q20-14 14-46z"/></g>
-  <path fill="#ffc21a" d="M1284 456l20 0 44 142-16 6z"/><path fill="#e0a200" d="M1296 456h8l44 142-8 3z"/></g><circle cx="1295" cy="463" r="8" fill="#2c120c"/></g><g data-a="soil"></g>
-  <path fill="#c2593a" d="M1372 620q16-52 44-46 12-20 30-18 34 14 52 64z"/><path fill="#8f3019" d="M1398 620q10-34 46-40 26 10 38 40z"/>
+  <path fill="var(--machine,#ffc21a)" d="M1284 456l20 0 44 142-16 6z"/><path fill="var(--machine2,#e0a200)" d="M1296 456h8l44 142-8 3z"/></g><circle cx="1295" cy="463" r="8" fill="#2c120c"/></g><g data-a="soil"></g>
+  <path fill="var(--edge,#c2593a)" d="M1372 620q16-52 44-46 12-20 30-18 34 14 52 64z"/><path fill="var(--edge2,#8f3019)" d="M1398 620q10-34 46-40 26 10 38 40z"/>
  </g></svg>
- <a class="tag" href="#s-layout" style="left:33%;top:95%">Architectural layouts</a>
- <a class="tag" href="#s-dismantling" style="left:10%;top:87%">Dismantling</a>
- <a class="tag" href="#s-cutting" style="left:15%;top:48.500%">Cutting and chipping</a>
- <a class="tag" href="#s-jcb" style="left:28%;top:87%">JCB works</a>
- <a class="tag" href="#s-building" style="left:53.500%;top:23%">Building construction</a>
- <a class="tag" href="#s-electrical" style="left:62.700%;top:52%">Internal electrical</a>
- <a class="tag" href="#s-interior" style="left:74%;top:64%">Interior design</a>
- <a class="tag" href="#s-civil" style="left:53.500%;top:95%">Civil works</a>
- <a class="tag" href="#s-earth" style="left:91%;top:95%">Earthwork</a>
+ <a class="tag low" href="#s-layout" style="left:33%;top:95%">Architectural layouts</a>
+ <a class="tag" href="#s-dismantling" style="left:10.0%;top:87.0%">Dismantling</a>
+ <a class="tag" href="#s-cutting" style="left:13.9%;top:41.4%">Cutting and chipping</a>
+ <a class="tag" href="#s-jcb" style="left:28.0%;top:87.0%">JCB works</a>
+ <a class="tag" href="#s-building" style="left:79.9%;top:39.9%">Building construction</a>
+ <a class="tag" href="#s-electrical" style="left:74.1%;top:51.8%">Internal electrical</a>
+ <a class="tag" href="#s-interior" style="left:74.0%;top:63.9%">Interior design</a>
+ <a class="tag low" href="#s-civil" style="left:53.500%;top:95%">Civil works</a>
+ <a class="tag low" href="#s-earth" style="left:91%;top:95%">Earthwork</a>
  </div></div>
  <p class="hint">Swipe the picture to see the whole site</p>
  <form id="quote" class="quote" novalidate>
-  <h2>Get a quote</h2>
+  <h2>Contact us</h2>
   <label class="f">Your name<input id="q-name" autocomplete="name" maxlength="80" required></label>
   <label class="f">Phone number<input id="q-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
   <label class="f wide">Which service do you need?<select id="q-job"></select></label>
   <label class="f wide">Where is the site?<input id="q-place" autocomplete="address-level2" maxlength="120" placeholder="Area and town" required></label>
   <label class="trap" aria-hidden="true">Leave this empty<input id="q-website" tabindex="-1" autocomplete="off"></label>
-  <button class="btn wide" id="q-send">Request a callback</button>
+  <div class="wide ways"><button class="btn" id="q-send">Request a callback</button><button class="more" type="button" id="q-more">Add more details</button></div>
   <div class="wide" id="q-out" role="status"></div>
  </form>
 </div>
@@ -281,6 +281,11 @@
 </div></section>
 
 </div>
+
+<section class="band" id="about"><div class="in">
+ <h2>About us</h2>
+ <p>MBSC Constructions is a building contractor in Hyderabad. We build homes and commercial buildings, and we also take single jobs in existing buildings, such as waterproofing or wall cutting.</p>
+</div></section>
 
 <div class="steps band" id="process"><div class="in">
  <h2>What happens after you contact us</h2>

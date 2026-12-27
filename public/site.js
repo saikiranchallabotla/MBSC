@@ -253,6 +253,15 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
 // Quote form beside the drawing. The request is stored, and the owner reads it in the owner area.
 {
   const form = $("quote"), out = $("q-out"), f = k => $("q-" + k);
+  // "Add more details" carries on in the full form, with what is already written
+  f("more").onclick = () => {
+    for (const [from, to] of [["name", "name"], ["tel", "tel"], ["place", "place"]]) if (f(from).value) $(to).value = f(from).value;
+    const box = fields.find(x => x.type === "checkbox" && x.value === f("job").value);
+    if (box) { box.checked = true; if (box.parentNode.hidden) showAll(true); }
+    $("form").dispatchEvent(new Event("input"));
+    $("form").scrollIntoView();
+    $("note").focus({ preventScroll: true });
+  };
   f("job").append(el("option", { value: "" }, "Help me choose"), ...JOBS.map(j => el("option", {}, j)));
   let id = crypto.randomUUID(); // the same for every try of one request, so it is stored once
   const mistake = (input, text) => {
@@ -279,6 +288,7 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
         el("button", { type: "button", className: "more", onclick() { form.classList.remove("sent"); out.replaceChildren(); f("name").focus(); } }, "Send another request"));
       for (const k of ["name", "tel", "job", "place"]) f(k).value = "";
       form.classList.add("sent");
+      if (form.getBoundingClientRect().top < 80) form.scrollIntoView({ block: "center", behavior: "instant" }); // the form is now shorter: keep the thanks in view
     } catch (err) {
       const mail = site.contact.email;
       if (err.field) { mistake(f(err.field), err.message); f(err.field).focus(); out.replaceChildren(); }
