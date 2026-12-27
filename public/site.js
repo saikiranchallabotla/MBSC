@@ -250,11 +250,12 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
   mark();
 }
 
-// Quote form beside the drawing. The request is stored, and the owner reads it in the owner area.
-{
-  const form = $("quote"), out = $("q-out"), f = k => $("q-" + k);
+// The form beside the drawing and the one in the window that opens by itself. The request is stored, and the owner reads it in the owner area.
+let asked = false; // someone already sent a request
+function leadForm(form, p) {
+  const out = $(p + "-out"), f = k => $(p + "-" + k), label = f("send").textContent;
   // "Add more details" carries on in the full form, with what is already written
-  f("more").onclick = () => {
+  if (f("more")) f("more").onclick = () => {
     for (const [from, to] of [["name", "name"], ["tel", "tel"], ["place", "place"]]) if (f(from).value) $(to).value = f(from).value;
     const box = fields.find(x => x.type === "checkbox" && x.value === f("job").value);
     if (box) { box.checked = true; if (box.parentNode.hidden) showAll(true); }
@@ -274,19 +275,22 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
   form.addEventListener("input", e => mistake(e.target));
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const v = k => f(k).value.trim();
-    const checks = [["name", v("name").length < 2, "Please write your name."], ["tel", !/^\d{10,15}$/.test(v("tel").replace(/[\s()+.-]/g, "")), "Please write 10 digits."], ["place", !v("place"), "Please write the area."]];
+    const v = k => f(k)?.value.trim() || "";
+    const checks = [["name", v("name").length < 2, "Please write your name."], ["tel", !/^\d{10,15}$/.test(v("tel").replace(/[\s()+.-]/g, "")), "Please write 10 digits."], ["place", !v("place"), "Please write the area."],
+      ["email", v("email") && !f("email").validity.valid, "Please check the email."], ["yes", !f("yes")?.checked, "Please tick this so we can contact you."]].filter(([k]) => f(k));
     checks.forEach(([k, bad, text]) => mistake(f(k), bad && text));
     const wrong = checks.find(c => c[1]);
     if (wrong) return f(wrong[0]).focus();
     const button = f("send");
     button.disabled = true; button.textContent = "Sending";
     try {
-      await api("POST", "enquiry", { id, name: v("name"), phone: v("tel"), jobs: [v("job")].filter(Boolean), place: v("place"), website: v("website") });
+      await api("POST", "enquiry", { id, name: v("name"), phone: v("tel"), jobs: [v("job")].filter(Boolean), place: v("place"), email: v("email"), note: v("note"), kind: p === "p" ? "window" : "callback", website: v("website") });
       id = crypto.randomUUID();
       out.replaceChildren(el("h3", {}, "We have your request"), el("p", {}, `Thank you, ${v("name")}. Our team will call you on ${v("tel")}.`),
         el("button", { type: "button", className: "more", onclick() { form.classList.remove("sent"); out.replaceChildren(); f("name").focus(); } }, "Send another request"));
-      for (const k of ["name", "tel", "job", "place"]) f(k).value = "";
+      for (const k of ["name", "tel", "job", "place", "email", "note"]) if (f(k)) f(k).value = "";
+      if (f("yes")) f("yes").checked = false;
+      asked = true;
       form.classList.add("sent");
       // The form is now shorter: once the page has settled, keep the thanks in view
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -298,6 +302,26 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
       if (err.field) { mistake(f(err.field), err.message); f(err.field).focus(); out.replaceChildren(); }
       else out.replaceChildren(el("p", {}, "Not sent. " + (err.status ? err.message : "Please check your internet connection and try again.")), mail ? el("a", { href: "mailto:" + mail }, "Or write to " + mail) : "");
     }
-    button.disabled = false; button.textContent = "Request a callback";
+    button.disabled = false; button.textContent = label;
   });
+}
+leadForm($("quote"), "q");
+leadForm($("popform"), "p");
+
+// The enquiry window opens once in a visit, after 10 seconds on the page. It never interrupts someone who is busy with a form or a project.
+{
+  const WAIT = 10, pop = $("pop");
+  let seconds = 0;
+  const before = () => { try { return sessionStorage.getItem("asked"); } catch {} };
+  const busy = () => $("view").open || location.hash === "#owner" || document.activeElement?.matches("input,textarea,select");
+  const writing = () => asked || [...document.querySelectorAll("#quote input,#form input[type=tel],#form textarea,#name")].some(x => x.value);
+  const clock = setInterval(() => {
+    if (before() || writing()) return clearInterval(clock);
+    if (document.hidden || busy() || ++seconds < WAIT) return;
+    clearInterval(clock);
+    try { sessionStorage.setItem("asked", "1"); } catch {}
+    pop.showModal();
+  }, 1000);
+  $("p-shut").onclick = () => pop.close();
+  pop.addEventListener("click", e => e.target === pop && pop.close());
 }

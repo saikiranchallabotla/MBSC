@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MBSC Constructions | Building contractor in Hyderabad</title>
-<meta name="claude:search" content="Company website for MBSC Constructions, a building contractor. Shows its services from layouts, dismantling, wall cutting and earthwork to construction, electrical work and interiors, over an animated construction site, with a photo gallery of works that the owner updates after signing in. Visitors pick services and prepare a WhatsApp enquiry. Landing page, contractor site, business website.">
+<meta name="claude:search" content="Company website for MBSC Constructions, a building contractor. Shows its services from layouts, dismantling, wall cutting and earthwork to construction, electrical work and interiors, over an animated construction site, with a photo gallery of works that the owner updates after signing in. Visitors send an enquiry from the form beside the drawing or from a window that opens after ten seconds. Landing page, contractor site, business website.">
 <meta name="description" content="MBSC Constructions is a building contractor in Hyderabad for house construction, dismantling, JCB and earthwork, wall and core cutting, waterproofing, electrical, plumbing and interior design.">
 <link rel="canonical" href="https://mbscconstructions.com/">
 <meta property="og:url" content="https://mbscconstructions.com/">
@@ -27,7 +27,7 @@
  <a class="logo" href="#top"><img src="logo.png" width="51" height="44" alt="">MBSC <span>Constructions</span></a>
  <nav aria-label="Main"><a href="#work" data-work hidden>Projects</a><a href="#services">Services</a><a href="#about">About us</a><a href="#process">Our process</a></nav>
  <a class="own" href="#owner" aria-label="Owner login"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7" r="4.5" fill="currentColor"/><path fill="currentColor" d="M2 21q0-8 9-8t9 8z"/></svg><span>Owner login</span></a>
- <a class="btn" href="#contact">Contact us</a>
+ <a class="btn" href="#contact">Get a quote</a>
 </div></header>
 
 <main id="top">
@@ -147,7 +147,7 @@
   <label class="f wide">Where is the site?<input id="q-place" autocomplete="address-level2" maxlength="120" placeholder="Area and town" required></label>
   <label class="trap" aria-hidden="true">Leave this empty<input id="q-website" tabindex="-1" autocomplete="off"></label>
   <div class="wide ways"><button class="btn" id="q-send">Request a callback</button><button class="more" type="button" id="q-more">Add more details</button></div>
-  <div class="wide" id="q-out" role="status"></div>
+  <div class="wide out" id="q-out" role="status"></div>
  </form>
 </div>
 
@@ -314,6 +314,22 @@
 
 <section id="owner" class="band" hidden></section>
 <dialog id="view" aria-label="Work photos"></dialog>
+<dialog id="pop" class="pop" aria-labelledby="p-title">
+ <button class="shut" type="button" id="p-shut" aria-label="Close">&times;</button>
+ <form id="popform" class="quote" novalidate>
+  <h2 id="p-title" tabindex="-1" autofocus>Send an enquiry</h2>
+  <p class="wide">Fill in this form and our team will call you.</p>
+  <label class="f">Your name<input id="p-name" autocomplete="name" maxlength="80" required></label>
+  <label class="f">Phone number<input id="p-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
+  <label class="f wide">Email, if you like<input id="p-email" type="email" autocomplete="email" maxlength="200"></label>
+  <label class="f wide">Which service do you need?<select id="p-job"></select></label>
+  <label class="f wide">Message<textarea id="p-note" rows="3" maxlength="2000"></textarea></label>
+  <label class="wide yes"><input id="p-yes" type="checkbox" required><span>MBSC Constructions may call, message or email me about this enquiry.</span></label>
+  <label class="trap" aria-hidden="true">Leave this empty<input id="p-website" tabindex="-1" autocomplete="off"></label>
+  <button class="btn wide" id="p-send">Connect with us</button>
+  <div class="wide out" id="p-out" role="status"></div>
+ </form>
+</dialog>
 <div id="quick" hidden></div>
 
 <footer><div class="in"><a class="logo" href="#top">MBSC <span>Constructions</span></a><nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact us</a></nav></div></footer>

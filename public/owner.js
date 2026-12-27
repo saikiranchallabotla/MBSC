@@ -53,7 +53,7 @@ function drawEnquiries() {
   const card = e => el("div", { className: "lead-item" + (e.done ? " done" : "") }, el("h4", {}, e.name + (e.done ? " (done)" : "")),
     el("small", {}, new Date(e.made).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })),
     el("p", {}, el("a", { href: "tel:" + e.phone.replace(/[^\d+]/g, "") }, e.phone)),
-    el("p", {}, [e.kind === "visit" ? "Wants a site visit" : "Wants a call", (e.jobs || []).length && "Work: " + e.jobs.join(", "), "Site: " + e.place, e.project && "Similar to: " + e.project, e.note].filter(Boolean).join("\n")),
+    el("p", {}, [e.kind === "visit" ? "Wants a site visit" : "Wants a call", (e.jobs || []).length && "Work: " + e.jobs.join(", "), e.place && "Site: " + e.place, e.email && "Email: " + e.email, e.project && "Similar to: " + e.project, e.note].filter(Boolean).join("\n")),
     act(e.done ? "Mark as new" : "Mark as done", () => api("PUT", "enquiries/" + e.id, { done: !e.done })),
     act("Delete", async b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Yes, delete it"; b.disabled = false; return new Promise(() => {}); } await api("DELETE", "enquiries/" + e.id); }));
   box.append(say, list);
