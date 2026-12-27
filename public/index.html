@@ -27,34 +27,13 @@
  <a class="logo" href="#top"><img src="logo.png" width="51" height="44" alt="">MBSC <span>Constructions</span></a>
  <nav id="menu" aria-label="Main"><a href="#work" data-work>Projects</a><a href="#services">Services</a><a href="#about">About us</a><a href="#process">Our process</a></nav>
  <a class="tel" id="headtel" hidden></a>
- <a class="btn" href="#contact">Get a quote</a>
+ <a class="btn" href="#quote">Get a quote</a>
  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
 
 <main id="top">
-<section class="hero" id="main">
- <h1><span>From</span> <span>Blueprint</span> <span>to Reality.</span></h1>
- <div class="say">
-  <p>MBSC Constructions builds homes and commercial buildings in Hyderabad. One team manages your project from the first layout and site preparation to construction, interiors and handover.</p>
-  <div class="row"><a class="btn" href="#contact">Request an estimate</a><a class="more" href="#work" data-work>Explore our projects</a></div>
- </div>
- <figure class="was"><img src="hero-before.webp" width="580" height="385" alt="The old two-storey house on the same plot, before work began"><figcaption>Before</figcaption></figure>
- <figure class="plan"><img src="hero-design.webp" width="800" height="540" alt="Design image of the new villa with a large framed window and a roof garden"><figcaption>Design image</figcaption></figure>
- <figure class="now"><picture><source media="(max-width:700px)" srcset="hero-phone.webp" width="750" height="674"><img src="hero.webp" width="1280" height="674" alt="The finished white villa with large windows and a roof garden, decorated with flowers" fetchpriority="high"></picture><figcaption>Finished <a href="#work" id="hero-project" data-project="65110780-6020-4d0b-9999-f6fb1ba4dc20">Villa 1, Ekthaprime HighLand Park</a></figcaption></figure>
-</section>
-
-<section class="figures" id="figures" aria-label="MBSC in numbers" hidden></section>
-
-<section class="works band" id="work" data-work><div class="in">
- <div class="head"><h2>Our projects</h2><p>See each one from the old site to the finished building.</p></div>
- <div class="chips" id="filter" role="group" aria-label="Show one type of work" hidden></div>
- <div id="grid"><article class="project blank"><div class="ph"></div></article><article class="project blank"><div class="ph"></div></article></div>
- <button class="btn line" type="button" id="all-work" aria-controls="grid" hidden></button>
-</div></section>
-
-<div class="services" id="services">
- <div class="intro"><h2>What do you need done?</h2><p>Choose a part of the work and see it on the site.</p></div>
- <div class="site">
+<section class="site" id="services">
+ <div class="title" id="main"><h1>From Blueprint to Reality.</h1><p>We build homes and commercial buildings in Hyderabad. Tap any work to see it.</p></div>
   <div class="scene">
    <svg viewBox="0 70 1440 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
@@ -65,7 +44,7 @@
   <g id="fan"><path stroke="#6b5a50" stroke-width="2" d="M0 0v12"/><path id="blades" fill="#6b5a50" d="M-28 12H28v3H-28z"/><path fill="#6b5a50" d="M-5 11H5v7H-5z"/></g>
  </defs>
  <g id="scene">
-  <path fill="#191919" d="M-4000 620h9000v900h-9000z"/><path fill="#292725" d="M-4000 620h9000v70h-9000z"/><path fill="#4a4642" d="M-4000 620h9000v7h-9000z"/>
+  <path fill="#191919" d="M-4000 620H9000v900H-4000z"/><path fill="#292725" d="M-4000 620H9000v70H-4000z"/><path fill="#4a4642" d="M-4000 620H9000v7H-4000z"/>
   <path fill="#e9e5dd" d="M120 620q60-90 150-84 50-60 120-30 90-20 130 114zM930 620q50-130 140-120 70-70 150-10 90 0 120 130z"/>
   <path fill="#dad5cb" d="M300 620v-84h50v-30h54v60h44v-90h60v144zM985 620V470h64v50h38v-90h70v110h40v-50h56v130z"/>
   <path fill="#ebe7df" d="M464 494h12v14h-12zm22 0h12v14h-12zm-22 30h12v14h-12zm22 0h12v14h-12zM1000 488h12v14h-12zm22 0h12v14h-12zm78-38h12v14h-12zm24 0h12v14h-12zm-24 30h12v14h-12zm24 0h12v14h-12zm88 26h12v14h-12z"/>
@@ -73,8 +52,7 @@
   <g><path fill="#8b7763" d="M1262 620q10-80-4-150l9-2q16 74 7 152z"/><path fill="#6d8059" d="M1262 470q-46-26-66 14 34-20 66-12-40 4-46 44 22-34 50-42 6 34 34 48-4-36-28-50 34-2 52 26 2-42-50-32 10-28 44-28-34-22-52 24-12-34-46-28 30 8 42 36z"/></g>
   <path fill="#84906f" d="M262 620q-6-34 24-36 8-30 34-20 26-8 32 20 24 6 18 36z"/>
   <!-- ground -->
-  <path fill="#292725" d="M0 620h1440v140H0z"/><path fill="#201e1d" d="M0 688q360-22 720 0t720 0v72H0z"/><path fill="#191919" d="M0 732q360 14 720 0t720 0v28H0z"/>
-  <path fill="#4a4642" d="M0 620h1440v7H0z"/>
+  <path fill="#201e1d" d="M-4000 688H0q360-22 720 0t720 0H9000v72H-4000z"/><path fill="#191919" d="M-4000 732H0q360 14 720 0t720 0H9000v400H-4000z"/>
   <path fill="#4a4642" opacity=".55" d="M30 652h34v5H30zM250 668h46v5h-46zM440 645h26v5h-26zM1010 656h40v5h-40zM1160 700h52v5h-52zM700 740h44v4h-44zM400 716h30v4h-30zM1090 676h22v4h-22z"/>
   <!-- old house -->
   <path fill="#e9c9a0" d="M58 620V412h40l8 18 20-6 10 32 28-4 12 40 26-4 8 36 24 6 6 90z"/>
@@ -149,7 +127,7 @@
   <path stroke="#fff" stroke-width="1.5" fill="none" d="M150 270v-40a40 40 0 0 1 40 40M210 140h36a36 36 0 0 1-36 36M170 190v-36a36 36 0 0 0-36 36M320 190v36a36 36 0 0 0 36-36M290 104h-36a36 36 0 0 0 36 36M60 36h340M60 30v12M400 30v12M428 60v210M422 60h12M422 270h12M80 80h54v60H80zM80 96h54M320 80h60v60h-60zM320 96h60M225 68h50v16h-50zM82 214h24v42H82zM302 252h86v12h-86z"/>
   <g fill="#fff" font-size="15" text-anchor="middle"><text x="168" y="124">Bedroom</text><text x="348" y="166">Bedroom</text><text x="250" y="222">Living</text><text x="238" y="102" font-size="13">Bath</text><text x="345" y="244">Kitchen</text></g></g>
   <use href="#man" data-man="planner" data-s="1.7" transform="translate(-1230 620) scale(1.7)"/><use href="#man" data-man="visitor" data-s="1.7" transform="translate(-640 620) scale(1.7)"/>
-  <g transform="translate(1960 173) scale(1.2)">
+  <g transform="translate(5200 173) scale(1.2)">
   
   
   <path fill="#f3dcc4" d="M80 150h390v222H80z"/><path fill="#fff" d="M330 160h130v212H330z"/><path fill="#d5e9ee" d="M330 272h130v100H330z"/>
@@ -180,9 +158,9 @@
  </g></svg>
    <a class="tag" href="#s-layout" data-x="504" data-y="722">Architectural layouts</a>
    <a class="tag" href="#s-dismantling" data-x="144" data-y="661">Dismantling</a>
-   <a class="tag" href="#s-cutting" data-x="216" data-y="368">Cutting and chipping</a>
+   <a class="tag" href="#s-cutting" data-x="200" data-y="316">Cutting and chipping</a>
    <a class="tag" href="#s-jcb" data-x="403" data-y="661">JCB works</a>
-   <a class="tag" href="#s-building" data-x="770" data-y="179">Building construction</a>
+   <a class="tag" href="#s-building" data-x="1150" data-y="304">Building construction</a>
    <a class="tag" href="#s-electrical" data-x="1066" data-y="395">Internal electrical</a>
    <a class="tag" href="#s-interior" data-x="1066" data-y="486">Interior design</a>
    <a class="tag" href="#s-civil" data-x="770" data-y="722">Civil works</a>
@@ -231,8 +209,37 @@
    <li id="s-borewells-and-gardens"><h4><button type="button" aria-expanded="false">Borewells and gardens</button></h4><div class="tell"><p>Borewell drilling, lawns, plants and garden layouts.</p><a class="btn" href="#contact" data-job="Borewells and gardens">Request an estimate<span class="sr"> for Borewells and gardens</span></a></div></li>
  </ul></section>
   </div>
+  <form id="quote" class="quote" novalidate>
+   <h2>Get a quote</h2>
+   <label class="f">Your name<input id="q-name" autocomplete="name" maxlength="80" required></label>
+   <label class="f">Phone number<input id="q-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
+   <label class="f wide">Which service do you need?<select id="q-job"></select></label>
+   <label class="f wide">Where is the site?<input id="q-place" autocomplete="address-level2" maxlength="120" placeholder="Area and town" required></label>
+   <label class="trap" aria-hidden="true">Leave this empty<input id="q-website" tabindex="-1" autocomplete="off"></label>
+   <div class="wide row"><button class="btn" id="q-send">Request a callback</button><a class="more" href="#contact" id="q-more">Add more details</a></div>
+   <div class="wide" id="q-out" role="status"></div>
+  </form>
+</section>
+
+<section class="hero" id="villa">
+ <h2>One villa, from the old house to the finished home</h2>
+ <div class="say">
+  <p>MBSC Constructions builds homes and commercial buildings in Hyderabad. One team manages your project from the first layout and site preparation to construction, interiors and handover.</p>
+  <div class="row"><a class="more" href="#work" data-work>Explore our projects</a></div>
  </div>
-</div>
+ <figure class="was"><img src="hero-before.webp" width="580" height="385" loading="lazy" alt="The old two-storey house on the same plot, before work began"><figcaption>Before</figcaption></figure>
+ <figure class="plan"><img src="hero-design.webp" width="800" height="540" loading="lazy" alt="Design image of the new villa with a large framed window and a roof garden"><figcaption>Design image</figcaption></figure>
+ <figure class="now"><picture><source media="(max-width:700px)" srcset="hero-phone.webp" width="750" height="674"><img src="hero.webp" width="1280" height="674" alt="The finished white villa with large windows and a roof garden, decorated with flowers" loading="lazy"></picture><figcaption>Finished <a href="#work" id="hero-project" data-project="65110780-6020-4d0b-9999-f6fb1ba4dc20">Villa 1, Ekthaprime HighLand Park</a></figcaption></figure>
+</section>
+
+<section class="figures" id="figures" aria-label="MBSC in numbers" hidden></section>
+
+<section class="works band" id="work" data-work><div class="in">
+ <div class="head"><h2>Our projects</h2><p>See each one from the old site to the finished building.</p></div>
+ <div class="chips" id="filter" role="group" aria-label="Show one type of work" hidden></div>
+ <div id="grid"><article class="project blank"><div class="ph"></div></article><article class="project blank"><div class="ph"></div></article></div>
+ <button class="btn line" type="button" id="all-work" aria-controls="grid" hidden></button>
+</div></section>
 
 <section class="about band" id="about"><div class="in">
  <h2>One team, from the first drawing to the handover</h2>

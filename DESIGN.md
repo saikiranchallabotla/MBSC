@@ -86,3 +86,5 @@ Square corners. The ground line is 6 to 10 px. Thin lines (1 px) separate rows i
 The construction drawing holds the whole services section. Six choices move the picture to that part of the work; the short list beside it (under it on phones) opens one service at a time. The owner found a full list of services "like reading a PDF": keep it on one screen, and add to the picture before adding text. Without JavaScript every service is shown.
 
 The site is always at work (owner request, 27 Dec 2026): `public/scene.js` moves every worker and machine at the same time, only while the drawing is on the screen, and holds still when the visitor's device asks for reduced motion. Nothing else on the page moves by itself except the opening photos and the project slides.
+
+First screen (owner request, 27 Dec 2026): the working site fills it as the background, the headline stands in its sky and a short quote form at its side. The services take the form's place when a part of the work is chosen. The Villa 1 pictures follow below. The full form stays in the contact section; both use `send()` in site.js.

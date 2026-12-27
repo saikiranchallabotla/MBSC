@@ -147,7 +147,7 @@ function repair(t) {
   move("drill", `translate(${buzz + (1 - on) * 5} 0)`); cloud(grit, t, 312, 288, 7, 22, -26, on);
 }
 // Which part of the drawing is seen decides what has to move
-const places = [[site, 0, 1500], [board, -1300, -560], [house, 1950, 2600], [repair, 2950, 3700]];
+const places = [[site, 0, 1500], [board, -1300, -560], [house, 5190, 5840], [repair, 2950, 3700]];
 function draw(t) { const [x, , w] = camera || [0, 0, 1440]; for (const [f, a, b] of places) if (x < b && x + w > a) f(t); }
 
 for (const [f] of places) f(2.2);

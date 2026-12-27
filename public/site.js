@@ -255,13 +255,13 @@ async function loadSite() {
 
 // ---- Enquiry form ----
 const groupOf = job => Object.keys(GROUPS).find(g => g === job || GROUPS[g].includes(job));
+const jobOptions = () => Object.entries(GROUPS).map(([g, jobs]) => el("optgroup", { label: g }, el("option", { value: g }, g + ", not sure which"), ...jobs.map(j => el("option", {}, j))));
 const picks = () => [...$("jobs").querySelectorAll("select")];
 const TEXTS = ["name", "tel", "place", "note", "project"];
-let askId = crypto.randomUUID(); // the same for every try of one enquiry, so it is stored once
 function addJob(value = "") {
   const n = picks().length, id = "job" + n;
   const sel = el("select", { id, onchange: tidy }, el("option", { value: "" }, n ? "Choose a service" : "Help me choose"),
-    ...Object.entries(GROUPS).map(([g, jobs]) => el("optgroup", { label: g }, el("option", { value: g }, g + ", not sure which"), ...jobs.map(j => el("option", {}, j)))));
+    ...jobOptions());
   sel.value = value;
   const row = el("div", { className: "jobrow" }, el("label", { className: "f" }, n ? "Another service" : "Which service do you need?", sel),
     n ? el("button", { type: "button", className: "more", onclick() { row.remove(); tidy(); $("add-job").focus(); } }, "Remove") : null);
@@ -299,7 +299,7 @@ function ask({ job, project, note, place }) {
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-job]");
-  if (a) { e.preventDefault(); history.replaceState(null, "", homeUrl("#contact")); ask({ job: a.dataset.job }); }
+  if (a) { e.preventDefault(); history.replaceState(null, "", homeUrl("#quote")); choose(null); $("q-job").value = a.dataset.job; toQuote(); }
 });
 
 // Shows what is wrong next to the field itself
@@ -311,32 +311,64 @@ function mistake(input, text) {
   input.after(el("span", { id, className: "wrong" }, text));
   input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", id);
 }
-$("form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const say = (...kids) => $("out").replaceChildren(...kids);
-  const checks = [["name", $("name").value.trim().length < 2, "Please write your name."], ["tel", !/^\d{10,15}$/.test($("tel").value.replace(/[\s()+.-]/g, "")), "Please write a phone number with at least 10 digits."], ["place", !$("place").value.trim(), "Please write the area where the work is."]];
-  checks.forEach(([id, bad, text]) => mistake($(id), bad && text));
+// Checks and sends an enquiry. at: what the field ids start with. Every try of one enquiry has the same id, so it is stored once.
+const askIds = {};
+async function send(at, more, done) {
+  const out = $(at + "out"), button = $(at + "send"), label = button.textContent, f = k => $(at + k), v = k => f(k).value.trim();
+  const say = (...kids) => out.replaceChildren(...kids);
+  const checks = [["name", v("name").length < 2, "Please write your name."], ["tel", !/^\d{10,15}$/.test(v("tel").replace(/[\s()+.-]/g, "")), "Please write a phone number with at least 10 digits."], ["place", !v("place"), "Please write the area where the work is."]];
+  checks.forEach(([id, bad, text]) => mistake(f(id), bad && text));
   const wrong = checks.find(c => c[1]);
-  if (wrong) return $(wrong[0]).focus();
-  const visit = $("kind-visit").checked, jobs = picks().map(s => s.value).filter(Boolean), v = k => $(k).value.trim();
-  const body = { id: askId, kind: visit ? "visit" : "callback", name: v("name"), phone: v("tel"), jobs, place: v("place"), project: v("project"), note: v("note"), website: $("website").value };
-  const text = ["Hello MBSC Constructions,", visit ? "Please visit my site." : "Please call me back.", jobs.length && "Work needed: " + jobs.join(", "), "Name: " + body.name, "Phone: " + body.phone, "Site: " + body.place, body.project && "Similar to: " + body.project, body.note && "Details: " + body.note].filter(Boolean).join("\n");
+  if (wrong) return f(wrong[0]).focus();
+  const body = { id: askIds[at] ||= crypto.randomUUID(), kind: "callback", name: v("name"), phone: v("tel"), place: v("place"), project: "", note: "", website: f("website").value, ...more }, visit = body.kind === "visit";
+  const text = ["Hello MBSC Constructions,", visit ? "Please visit my site." : "Please call me back.", body.jobs.length && "Work needed: " + body.jobs.join(", "), "Name: " + body.name, "Phone: " + body.phone, "Site: " + body.place, body.project && "Similar to: " + body.project, body.note && "Details: " + body.note].filter(Boolean).join("\n");
   const mail = site.contact.email, wa = whatsapp();
   const other = () => el("div", { className: "row" }, wa ? el("a", { className: "btn line", href: `https://wa.me/91${wa}?text=${encodeURIComponent(text)}` }, "Send on WhatsApp") : null,
     mail ? el("a", { className: "btn line", href: `mailto:${mail}?subject=${encodeURIComponent("Work enquiry")}&body=${encodeURIComponent(text)}` }, "Send by email") : null);
-  $("send").disabled = true; $("send").textContent = "Sending";
+  button.disabled = true; button.textContent = "Sending";
   try {
     await api("POST", "enquiry", body);
-    askId = crypto.randomUUID();
+    delete askIds[at];
     say(el("h3", {}, window.previewApi ? "This is a trial, so nothing was sent" : "We have your request"), el("p", {}, `Thank you, ${body.name}. ` + (visit ? `Our team will call you on ${body.phone} to fix a day for the visit.` : `Our team will call you on ${body.phone} about the work.`)),
       el("p", {}, "Want to send us photos or drawings too?"), other());
-    ["name", "tel", "place", "note", "project"].forEach(k => $(k).value = "");
-    setJobs([]);
+    done();
   } catch (err) {
-    if (err.field && $(err.field)) { mistake($(err.field), err.message); $(err.field).focus(); say(); }
-    else say(el("h3", {}, "Your request was not sent"), el("p", {}, (err.status ? err.message : "Please check your internet connection and try again.") + " What you wrote is still here. You can also send it this way:"), other());
+    if (err.field && f(err.field)) { mistake(f(err.field), err.message); f(err.field).focus(); say(); }
+    else { say(el("h3", {}, "Your request was not sent"), el("p", {}, (err.status ? err.message : "Please check your internet connection and try again.") + " What you wrote is still here. You can also send it this way:"), other()); out.scrollIntoView({ block: "nearest" }); }
   }
-  $("send").disabled = false; $("send").textContent = "Send request";
+  button.disabled = false; button.textContent = label;
+}
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  send("", { kind: $("kind-visit").checked ? "visit" : "callback", jobs: picks().map(s => s.value).filter(Boolean), project: $("project").value.trim(), note: $("note").value.trim() },
+    () => { TEXTS.forEach(k => $(k).value = ""); setJobs([]); });
+});
+
+// The short form on the first screen
+$("q-job").append(el("option", { value: "" }, "Help me choose"), ...jobOptions());
+const toQuote = () => { $("quote").classList.remove("sent"); $("q-out").replaceChildren(); (wide.matches ? $("services") : $("quote")).scrollIntoView({ behavior: "instant" }); $("q-name").focus({ preventScroll: true }); };
+$("quote").addEventListener("input", e => mistake(e.target));
+$("quote").addEventListener("submit", e => {
+  e.preventDefault();
+  send("q-", { jobs: [$("q-job").value].filter(Boolean) }, () => {
+    for (const k of ["name", "tel", "place", "job"]) $("q-" + k).value = "";
+    $("quote").classList.add("sent");
+    $("q-out").append(el("button", { type: "button", className: "more", onclick: toQuote }, "Send another request"));
+  });
+});
+// Carries what is already written to the full form
+$("q-more").onclick = e => {
+  e.preventDefault();
+  for (const k of ["name", "tel"]) if ($("q-" + k).value) $(k).value = $("q-" + k).value;
+  history.replaceState(null, "", homeUrl("#contact"));
+  ask({ job: $("q-job").value, place: $("q-place").value });
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="#quote"], a[href="#services"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  history.replaceState(null, "", homeUrl(a.hash));
+  if (a.hash === "#quote") { choose(null); toQuote(); } else goTo("#s-build");
 });
 
 // ---- Menu on phones ----
@@ -371,16 +403,21 @@ for (const e of ["wheel", "touchmove", "keydown"]) addEventListener(e, () => scr
 
 // Services: the drawing is the menu. Choosing a part moves the picture there and shows its services.
 // Each view is a place in the drawing: x, y, width, height
-const VIEWS = { "s-plan": [-1260, 100, 680, 550], "s-build": [540, 190, 510, 460], "s-clear": [40, 360, 500, 290], "s-repair": [2960, 135, 728, 505], "s-finish": [570, 435, 400, 190], "s-services": [2040, 240, 560, 400] };
-const explorer = document.querySelector(".site"), stage = document.querySelector(".scene"), wide = matchMedia("(min-width:901px)");
+const VIEWS = { "s-plan": [-1260, 100, 680, 550], "s-build": [540, 190, 510, 460], "s-clear": [40, 360, 500, 290], "s-repair": [2960, 135, 728, 505], "s-finish": [570, 435, 400, 190], "s-services": [5280, 240, 560, 400] };
+const explorer = document.querySelector(".site"), stage = document.querySelector(".scene"), titleBox = document.querySelector(".title"), wide = matchMedia("(min-width:901px)");
 let part = null, camera = null, moving;
 explorer.classList.add("live");
 function lookAt(now) {
   const W = stage.clientWidth, H = stage.clientHeight;
   if (!W) return;
-  const small = !wide.matches, [x, y, w, h] = part ? VIEWS[part] : small && W < 700 ? [520, 175, 570, 560] : [0, 165, 1440, 590];
-  const free = part && !small ? W - 400 - Math.max(18, W * .04, (W - 1360) / 2) : W; // the part of the picture beside the list
-  const s = Math.max(w / free, h / (part ? H * .8 : H)), to = [x + w / 2 - free * s / 2, part ? y + h - H * s * .86 : y + h - H * s, W * s, H * s];
+  const small = !wide.matches, [x, y, w, h] = part ? VIEWS[part] : small && W < 700 ? [520, 175, 570, 560] : [30, small ? 165 : 178, small ? 1410 : 1470, small ? 590 : 565];
+  const free = small ? W : $("quote").offsetLeft - 16; // the part of the picture beside the form or the services
+  const sky = small ? 0 : titleBox.offsetTop + titleBox.offsetHeight; // the headline stands here
+  let s = Math.max(w / free, h / (part ? H * .8 : H - sky)), across = free;
+  // On a tall screen there is room for the digger under the form, so the whole width can be used
+  const under = $("quote").offsetTop + $("quote").offsetHeight + 12, full = Math.max(w / W, h / (H - sky), 303 / Math.max(1, H - under), 219 / Math.max(1, free - W / 2)); // and the building stays beside it
+  if (!small && !part && full < s) { s = full; across = W; }
+  const to = [x + w / 2 - across * s / 2, part ? y + h - H * s * .86 : y + h - H * s, W * s, H * s];
   const from = camera, start = performance.now(), time = now || calm || !from ? 0 : 900;
   cancelAnimationFrame(moving);
   const step = t => {
@@ -391,7 +428,7 @@ function lookAt(now) {
     if (!part) for (const a of stage.querySelectorAll(".tag")) {
       const px = (a.dataset.x - to[0]) / s, py = (a.dataset.y - to[1]) / s;
       a.hidden = false;
-      a.hidden = px - a.offsetWidth / 2 < 4 || px + a.offsetWidth / 2 > W - 4 || py < 24 || py > H - 22;
+      a.hidden = px - a.offsetWidth / 2 < 4 || px + a.offsetWidth / 2 > (py - 22 < under ? free : W) - 4 || py < sky + 24 || py > H - 22;
       a.style.transform = `translate(${px - a.offsetWidth / 2}px,${py - 22}px)`;
     }
   };
@@ -412,7 +449,7 @@ function choose(id, li, now) {
 // A link to a service, also an old one, opens it in the drawing. Other links go to their part of the page.
 function goTo(hash, how) {
   const at = document.getElementById(hash.slice(1)), group = at?.closest(".group");
-  if (group) { choose(group.id, at.closest("li"), true); $("services").scrollIntoView(how); } else at?.scrollIntoView(how);
+  if (group) { choose(group.id, at.closest("li"), true); (wide.matches ? $("services") : stage).scrollIntoView(how); } else at?.scrollIntoView(how);
 }
 explorer.addEventListener("click", e => {
   const a = e.target.closest(".jump a, .tag"), b = e.target.closest(".group h4 button");

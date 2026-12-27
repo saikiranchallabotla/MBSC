@@ -30,16 +30,15 @@ header nav{display:flex;gap:32px}header nav a{padding:11px 0;text-decoration:und
 .tel{font-weight:650;text-decoration:none;white-space:nowrap}header .btn{min-height:46px;padding:8px 22px;white-space:nowrap}
 .burger{display:none;min-width:60px;min-height:46px;padding:0;border:0;background:none;color:inherit;font:600 16px/1 var(--font);cursor:pointer}
 
-/* First screen: one villa, three times, standing on one ground line */
-.hero{display:grid;grid-template-columns:minmax(0,17fr) minmax(0,24fr) minmax(0,65fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(14px,1.8vw,26px);padding:clamp(20px,2.6vw,38px) var(--side) 0}
-.hero h1{grid-column:1/-1;margin-left:-.075em;white-space:nowrap}
+/* One villa, three times, standing on one ground line */
+.hero{display:grid;grid-template-columns:minmax(0,17fr) minmax(0,24fr) minmax(0,65fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(14px,1.8vw,26px);padding:clamp(64px,7.6vw,112px) var(--side) 0}
+.hero h2{grid-column:1/-1;max-width:18ch}
 .hero .say{grid-area:2/1/3/3;padding:calc(clamp(24px,3.2vw,46px) - 6px) 0 32px}.hero .say p{max-width:46ch;margin-bottom:22px}
 .hero figure{display:flex;flex-direction:column;justify-content:flex-end}.hero figure>:first-child{border-bottom:var(--ground)}
 .hero figure+figure{margin-left:calc(-1*clamp(14px,1.8vw,26px));padding-left:0}.hero figure+figure>:first-child{padding-left:clamp(14px,1.8vw,26px)}
 .was{grid-area:3/1}.plan{grid-area:3/2}.now{grid-area:2/3/4/4;margin-top:clamp(24px,3.2vw,46px)}
-.hero img{width:100%}.now picture{display:block}.now img{height:clamp(330px,calc(100svh - 330px),600px);object-fit:cover;object-position:62% 40%}
+.hero img{width:100%}.now picture{display:block}.now img{height:clamp(330px,calc(100svh - 300px),560px);object-fit:cover;object-position:62% 40%}
 figcaption{min-height:44px;padding:10px 0 0;font-size:16px;font-weight:600;line-height:1.35}.hero figure+figure figcaption{padding-left:clamp(14px,1.8vw,26px)}figcaption a{display:inline-block;margin:-11px 0 -11px 10px;padding:11px 0;font-weight:400;text-underline-offset:4px}
-@media(prefers-reduced-motion:no-preference){.hero figure img{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.plan img{animation-delay:.12s!important}.now img{animation-delay:.24s!important}@keyframes rise{from{clip-path:inset(35% 0 0)}to{clip-path:inset(0)}}}
 
 .figures{padding:clamp(48px,6vw,88px) var(--side) 0}.figures dl{display:flex;flex-wrap:wrap;gap:24px clamp(40px,7vw,110px)}.figures dt{color:var(--soft)}.figures dd{font-size:clamp(30px,3.4vw,48px);font-stretch:118%;font-weight:600;line-height:1.1;letter-spacing:-.02em}
 
@@ -56,9 +55,12 @@ figcaption{min-height:44px;padding:10px 0 0;font-size:16px;font-weight:600;line-
 .blank{padding-bottom:158px}#grid.one .project{grid-column:1/-1}#grid.one .ph{aspect-ratio:2/1}
 #all-work{margin-top:0}.works{padding-bottom:clamp(20px,3vw,48px)}
 
-/* Services: the drawing is the menu. It moves to the chosen work, and the names appear beside it */
-.intro{padding:clamp(44px,5vw,72px) var(--side) 20px}.intro p{margin-top:12px;color:var(--soft)}
-.site{position:relative}.scene{position:relative;height:clamp(500px,calc(100svh - 330px),660px);overflow:hidden}.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+/* First screen: the site at work behind everything, the headline in its sky and the quote form at its side.
+   The drawing is also the services menu: it moves to the chosen work, and the services take the place of the form */
+.title{padding:26px var(--side) 8px}.title h1{font-size:clamp(40px,12vw,78px)}.title p{margin-top:14px;color:var(--soft)}
+.quote{padding:26px var(--side) 34px;background:#fff;gap:14px;align-content:start;scroll-margin-top:71px}.quote h2{grid-column:1/-1;font-size:clamp(27px,2.4vw,34px)}.quote .row{gap:4px 22px}.quote .row>.btn{flex:1 0 max-content;min-height:50px;padding-inline:16px}.quote .row>.more{flex:none}.quote .f{font-size:16px}.quote .f input,.quote .f select{margin-top:5px;min-height:46px;padding:8px 11px}
+.quote.sent>:not(#q-out){display:none}#q-out p{margin:8px 0 14px}
+.site{position:relative}.scene{position:relative;height:clamp(530px,calc(100svh - 136px),820px);overflow:hidden}.scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;min-height:44px;padding:5px 12px;background:#fff;font-size:15px;font-weight:650;line-height:1.15;white-space:nowrap;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,opacity .25s,visibility .25s}.tag:hover,.tag:focus-visible{background:var(--yellow)}
 .chosen .tag{opacity:0;visibility:hidden}#whole{position:absolute;left:var(--side);bottom:max(6px,7% - 23px);min-height:46px;padding:6px 18px;background:#fff}#whole:hover{background:var(--yellow);color:var(--ink)}
 .jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 max(4vw,2px);background:var(--ink);color:#fff}
@@ -66,8 +68,8 @@ figcaption{min-height:44px;padding:10px 0 0;font-size:16px;font-weight:600;line-
 .group{padding:24px var(--side)}.live .group{display:none}.live .group.on{display:block}
 .group>h3{margin-bottom:10px}.group h4 button{position:relative;display:block;width:100%;min-height:46px;padding:6px 30px 6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.group h4 button:hover{text-decoration:underline var(--yellow) 3px;text-underline-offset:5px}
 .group h4 button:after{content:"";position:absolute;right:6px;top:15px;width:9px;height:9px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.open h4 button:after{transform:translateY(5px) rotate(225deg)}.group li{border-top:1px solid var(--line)}.live .tell{display:none}.live li.open .tell{display:block;padding:0 0 18px}.tell p{margin-bottom:14px;color:var(--soft);font-size:16px}.tell .btn{min-height:46px;padding:8px 20px}
-@media(min-width:901px){.live .index{position:absolute;z-index:2;top:0;right:0;bottom:64px;width:calc(400px + var(--side));overflow:hidden auto;background:#fff;visibility:hidden}.live.chosen .index{visibility:visible}.live.chosen .index{animation:in .5s cubic-bezier(.16,1,.3,1)}@keyframes in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}.group{padding:14px var(--side) 0 32px}.group h4 button{min-height:44px}.live li.open .tell{padding-bottom:14px}.tell p{margin-bottom:10px}}
-@media(max-width:900px){.scene{height:min(60vw,540px)}}
+@media(min-width:901px){.live .index{position:absolute;z-index:2;overflow:hidden auto;background:#fff;visibility:hidden}.site>.title{position:absolute;z-index:1;top:0;left:0;padding:clamp(20px,4.4svh,44px) 0 0 var(--side);pointer-events:none;transition:opacity .3s}.site{--panel:clamp(350px,29vw,430px);--beside:calc(min(1360px,92vw) - var(--panel) - 28px)}.title h1{font-size:calc(var(--beside)/13);white-space:nowrap}.title p{max-width:var(--beside)}.title p{margin-top:clamp(6px,1.4svh,14px)}.chosen>.title{opacity:0}.live .index,.quote{top:20px;right:var(--side);width:var(--panel);max-height:calc(100% - 64px - 40px)}.live .index{top:12px;bottom:74px;max-height:none}.quote{position:absolute;z-index:2;padding:20px 24px 14px;gap:12px;overflow:hidden auto}.chosen>.quote{visibility:hidden}.live.chosen .index{visibility:visible}.live.chosen .index{animation:in .5s cubic-bezier(.16,1,.3,1)}@keyframes in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}.group{padding:10px 24px 0}.group h4 button{min-height:44px}.live li.open .tell{padding-bottom:14px}.tell p{margin-bottom:10px}}
+@media(max-width:900px){.scene{height:48vw}}
 
 /* About, process, reviews, questions */
 .about>.in:first-child{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,6vw,96px)}
@@ -153,7 +155,6 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff}dialog::backdrop{back
  body:has(form :is(input,textarea,select):focus) #quick{display:none}
 }
 @media(max-width:700px){
- .hero h1{font-size:clamp(44px,14vw,92px)}.hero h1 span{display:block}
  #grid{display:block}.project{display:block}.blank{padding-bottom:180px}#grid.one .ph{aspect-ratio:3/2}
  .jump{grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.jump a{min-height:58px;font-size:16px;border:solid #ffffff40;border-width:0 1px 1px 0}.scene{height:min(92vw,400px)}.tag{font-size:14px}
  form,#owner form{grid-template-columns:minmax(0,1fr)}
