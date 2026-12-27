@@ -91,7 +91,7 @@ function s8(t){ // end card
  c.fillStyle='#a83c20';c.fillRect(0,1510,W,420);P('M-20 1512H1100',null,8);
  const k=back(pr(t,.05,.4));at(540,400,k,()=>{R(-128,-128,256,256,INK,0,10);logo(-119,-119,7)});
  title('MBSC',650,230,t,.25,{r:0,c:INK,o:'#fff',ow:20,o2:'#ffc21a'});const a=out(pr(t,.45,.4));c.save();c.globalAlpha=a;txt('CONSTRUCTIONS',540,800,82,{f:'Poppins',w:800,c:INK,ls:6,max:900});txt('One contractor for your whole house',540,888,45,{f:'Poppins',w:700,c:'#7d2814',max:920});c.restore();
- ['PLAN','DIG','BUILD','WIRE','INTERIORS'].forEach((s,i)=>{const k=back(pr(t,.8+i*.13,.3));if(k<=0)return;const y=i<3?1005:1105,w=[190,170,210,190,310][i];at([326,530,744,373,647][i],y,k,()=>{R(-w/2,-40,w,80,'#fff',6,14);txt(s,0,3,50,{c:INK,ls:2})})});
+ ['PLAN','DIG','BUILD','WIRE','INTERIORS'].forEach((s,i)=>{const k=back(pr(t,.8+i*.13,.3));if(k<=0)return;const y=i<3?1005:1105,w=[190,170,210,190,310][i];at([326,530,744,373,647][i],y,k,()=>{R(-w/2,-40,w,80,'#fff',6,14);txt(s,0,3,50,{c:INK,ls:2,max:w-30})})});
  const b=back(pr(t,1.6,.35))*(1+Math.max(0,Math.sin(t*TAU))*.025);if(t>1.6)at(540,1262,b,()=>{R(-440,-62,880,124,INK,0,24);txt('mbscconstructions.com',0,4,62,{f:'Poppins',w:800,c:'#fff',max:800})});
  const d=out(pr(t,1.95,.4));c.save();c.globalAlpha=d;txt('Banjara Hills, Hyderabad',540,1390,46,{f:'Poppins',w:700,c:INK});c.restore();
  at(540,1720+(1-out(pr(t,.3,.5)))*500,.95,()=>{body(ENG);head({...ENG,m:'grin',ang:.2,happy:t>2.6&&t<3.6,blink:blink(t)});limb([[158,270],[250,210],[225,70]],58,'#2a5fa8');at(222,10,1,()=>hand(0,0,1.15,'b'),Math.sin(t*8)*.25)})}
