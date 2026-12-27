@@ -288,7 +288,11 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
         el("button", { type: "button", className: "more", onclick() { form.classList.remove("sent"); out.replaceChildren(); f("name").focus(); } }, "Send another request"));
       for (const k of ["name", "tel", "job", "place"]) f(k).value = "";
       form.classList.add("sent");
-      if (form.getBoundingClientRect().top < 80) form.scrollIntoView({ block: "center", behavior: "instant" }); // the form is now shorter: keep the thanks in view
+      // The form is now shorter: once the page has settled, keep the thanks in view
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const r = out.getBoundingClientRect();
+        if (r.top < 80 || r.bottom > innerHeight - 80) form.scrollIntoView({ block: "center", behavior: "instant" });
+      }));
     } catch (err) {
       const mail = site.contact.email;
       if (err.field) { mistake(f(err.field), err.message); f(err.field).focus(); out.replaceChildren(); }
