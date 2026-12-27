@@ -1,7 +1,17 @@
 // The construction drawing at work: every person and machine moves, only while the drawing is on the screen.
 // Each part is a pure function of the time t in seconds, so nothing can drift apart. With "reduce motion" on, it is a still picture.
 (() => {
-const NS = "http://www.w3.org/2000/svg", svg = document.querySelector(".scene>svg"), parts = {}, men = {};
+const NS = "http://www.w3.org/2000/svg", calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The service pictures show parts of the same drawing. Each gets its own copy, so all of them work.
+for (const use of document.querySelectorAll('.pic use[href="#scene"]')) {
+  const copy = document.getElementById("scene").cloneNode(true);
+  for (const e of [copy, ...copy.querySelectorAll("[id]")]) e.removeAttribute("id");
+  use.replaceWith(copy);
+}
+for (const svg of document.querySelectorAll("svg")) if (svg.querySelector("[data-a]")) bringToLife(svg);
+
+function bringToLife(svg) {
+const parts = {}, men = {};
 const make = (name, attrs, into) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); into?.append(e); return e; };
 const move = (name, value) => parts[name].setAttribute("transform", value);
 const { sin, cos, PI, abs, min, max, hypot } = Math;
@@ -49,8 +59,8 @@ function stroll(t, a, b, speed, rest) {
 // Dust, chips and soil
 const bits = (into, n, fill, shape) => Array.from({ length: n }, () => make(shape, shape === "circle" ? { fill } : { fill, d: "M-3-2l5-1 2 4-5 2z" }, parts[into]));
 parts.dust.replaceChildren(); parts.dust.setAttribute("opacity", 1);
-const smoke = bits("dust", 9, "#d6cabb", "circle"), jackDust = bits("dust", 5, "#d6cabb", "circle"), fumes = bits("dust", 4, "#a9a39a", "circle");
-const chips = bits("chips", 7, "#b0644b", "path"), soil = bits("soil", 9, "#a83c20", "path"), grit = bits("grit", 6, "#b9b3a8", "circle");
+const smoke = bits("dust", 9, "#fff", "circle"), jackDust = bits("dust", 5, "#fff", "circle"), fumes = bits("dust", 4, "#a9a39a", "circle");
+const chips = bits("chips", 7, "#c4593a", "path"), soil = bits("soil", 9, "#a83c20", "path");
 function cloud(list, t, x, y, size, wide, rise, strength) {
   list.forEach((c, i) => {
     const p = (t * .7 + i / list.length) % 1, side = sin(i * 2.4 + 1);
@@ -66,12 +76,12 @@ function fall(list, t, x, y, side, up, down, strength) {
   });
 }
 // Two walls that grow brick by brick, then start again
-const brick = (into, x, y) => make("path", { fill: "#b0644b", stroke: "#dcb8a6", "stroke-width": 1, d: "M0 0h12v8H0z", transform: `translate(${x} ${y})` }, into);
-const walls = [
+const brick = (into, x, y) => make("path", { fill: "#c4593a", stroke: "#e3a58c", "stroke-width": 1, d: "M0 0h12v8H0z", transform: `translate(${x} ${y})` }, into);
+const masons = [
   { man: "mason1", floor: 318, pile: [698, 300], stand: x => max(677, x + 24), at: [[656, 292], [644, 292], [656, 284], [644, 284]], beat: 3.1, off: 1.2 },
   { man: "mason2", floor: 350, pile: [824, 326], stand: x => x + 24, at: [[770, 326], [782, 326], [770, 318], [782, 318], [770, 310], [782, 310]], beat: 2.7, off: 0 }
 ];
-for (const w of walls) {
+for (const w of masons) {
   for (let y = w.floor - 8; y >= w.pile[1]; y -= 8) brick(parts.wall, w.pile[0], y);
   w.bricks = w.at.map(a => brick(parts.wall, ...a));
   w.held = brick(parts.wall.parentNode, 0, 0);
@@ -92,7 +102,16 @@ function build(w, t) {
   w.bricks.forEach((b, m) => b.setAttribute("opacity", done ? max(0, 1 - max(0, (u - n * w.beat) / w.beat - .5) * 2.2) : m < i || (m === i && p >= .66) ? 1 : 0));
 }
 
+// Only what this picture shows has to move
+const box = svg.viewBox.baseVal, sees = (from, to) => box.x < to && box.x + box.width > from;
+const left = sees(0, 500), right = sees(1060, 1440), rooms = sees(560, 1000), walls = rooms && box.y < 350, ground = box.y + box.height > 560;
 function site(t) {
+  if (left) oldHouse(t);
+  if (right) digger(t);
+  if (ground) people(t);
+  if (rooms) building(t);
+}
+function oldHouse(t) {
   // jackhammer on the old wall
   const rest = keys(t, [[0, 1], [5, 1], [5.4, 0], [6.4, 0], [6.8, 1]])[0], buzz = sin(t * 52) * 1.8 * rest;
   move("jack", `translate(0 ${buzz - (1 - rest) * 5})`);
@@ -103,6 +122,8 @@ function site(t) {
   move("boom", `rotate(${boom + sin(t * 48) * .12 * hit} 400 552)`); move("stick", `rotate(${stick} 352 406)`);
   move("hammer", `rotate(${-(boom + stick) * .75} 237 420)`); move("bit", `translate(0 ${abs(sin(t * 24)) * 8 * hit})`);
   cloud(smoke, t, 224, 516, 21, 48, 46, hit); fall(chips, t, 228, 512, 42, 34, 124, hit);
+}
+function digger(t) {
   // backhoe: dig, lift, swing out, empty on the heap
   const [b, d, c, full] = keys(t + 2, [[0, 0, 0, 0, 0], [1.1, 7, -6, -20, 0], [2.5, 6, 6, 26, 1], [3.8, -10, -6, 40, 1], [4.5, -12, -28, 42, 1], [5.2, -5, -40, 44, 1], [6, -5, -42, -22, 0], [6.7, -5, -42, -22, 0], [7.4, -12, -22, -14, 0], [8.2, 0, 0, 0, 0]]);
   move("arm", `rotate(${b} 1236 578)`); move("dipper", `rotate(${d} 1295 463)`); move("bucket", `rotate(${c} 1338 600)`);
@@ -110,49 +131,36 @@ function site(t) {
   fall(soil, t, 1412, 560, 16, 0, 40, max(0, min(1, keys(t + 2, [[0, 0], [5.3, 0], [5.6, 1], [6.3, 1], [6.8, 0], [8.2, 0]])[0])));
   cloud(fumes, t, 1119, 520, 9, 8, 40, .7);
   move("hook", `translate(${sin(t * .35) * 45 - 40} 0)`);
-  // people on foot
+}
+function people(t) {
   let [x, face, step] = stroll(t, 512, 1036, 38, 1.6);
   pose("engineer", x, 620, face, step, [x + 15, 592], [x - 15, 592]); move("sheet", `translate(${x - 524} ${step == null ? 0 : -abs(cos(step)) * 1.5})`);
   [x, face, step] = stroll(t + 13, 520, 1040, 44, 1.2);
   const up = step == null ? 0 : -abs(cos(step)) * 1.5;
   pose("carrier", x, 620, face, step, [x + face * 13, 562], null); move("pan", `translate(${x - 1010} ${up - 1})`);
-  [x, face, step] = stroll(t + 3, 602, 826, 32, 2);
+}
+function roof(t) {
+  const [x, face, step] = stroll(t + 3, 602, 826, 32, 2);
   pose("walker", x, 250, face, step);
   // spreading concrete on the roof
   const pull = sin(t * 2.1) * 8;
   pose("raker", 898, 250, 1, null, [911 + pull * .6, 215], [905 + pull * .6, 209]);
   parts.rake.setAttribute("d", `M${902 + pull * .6} 205L${930 + pull} 247`);
+}
+function building(t) {
   // wiring, painting, brickwork
   pose("electrician", 769, 420, 1, null, [793 + cos(t * 5) * 2.5, 384 + sin(t * 5) * 2.5], [782, 366]);
   const roll = 482 - cos(t * 1.9) * 28, grip = [916, 494 + (roll - 482) * .32];
   pose("painter", 930, 530, -1, null, grip, [921, grip[1] + 7]);
   parts.pole.setAttribute("d", `M923 ${grip[1] + 8}L894 ${roll}`); move("roller", `translate(0 ${roll - 464})`);
-  for (const w of walls) build(w, t);
+  if (walls) { roof(t); for (const w of masons) build(w, t); }
   document.getElementById("blades").setAttribute("transform", `scale(${cos(t * 7)} 1)`);
 }
-function board(t) {
-  const point = sin(t * .9) * 10;
-  pose("planner", -1230, 620, 1, null, [-1188, 520 + point], null);
-  const [x, face, step] = stroll(t, -676, -606, 30, 3);
-  pose("visitor", x, 620, face, step);
-}
-function house(t) {
-  move("air", `translate(0 ${(t * 9) % 12})`); parts.air.setAttribute("opacity", sin((t * 9 % 12) / 12 * PI));
-  parts.water.setAttribute("stroke-dashoffset", -t * 60);
-}
-function repair(t) {
-  const shift = sin(t * 1.5) * 26 - 26, on = keys(t, [[0, 1], [3.4, 1], [3.7, 0], [4.5, 0], [4.8, 1]])[0], buzz = sin(t * 55) * 1.3 * on;
-  pose("coater", 214 + shift * .7, 118, 1, t * 1.5 * 2, [236 + shift * .8, 78], [230 + shift * .8, 71]);
-  parts.mop.setAttribute("d", `M${226 + shift * .8} 66L${264 + shift} 110`); move("mophead", `translate(${shift} 0)`);
-  move("drill", `translate(${buzz + (1 - on) * 5} 0)`); cloud(grit, t, 312, 288, 7, 22, -26, on);
-}
-// Which part of the drawing is seen decides what has to move
-const places = [[site, 0, 1500], [board, -1300, -560], [house, 5190, 5840], [repair, 2950, 3700]];
-function draw(t) { const [x, , w] = camera || [0, 0, 1440]; for (const [f, a, b] of places) if (x < b && x + w > a) f(t); }
 
-for (const [f] of places) f(2.2);
+site(2.2);
 if (calm) return;
 let frame = 0, time = 2.2, last = 0;
-const tick = now => { time += min(.05, (now - last) / 1000); last = now; draw(time); frame = requestAnimationFrame(tick); };
+const tick = now => { time += min(.05, (now - last) / 1000); last = now; site(time); frame = requestAnimationFrame(tick); };
 new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); } }).observe(svg);
+}
 })();
