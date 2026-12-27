@@ -62,7 +62,7 @@ figcaption{min-height:44px;padding:10px 0 0;font-size:16px;font-weight:600;line-
 .quote.sent>:not(#q-out){display:none}#q-out p{margin:8px 0 14px}
 .site{position:relative}.scene{position:relative;height:clamp(530px,calc(100svh - 136px),820px);overflow:hidden}.scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;min-height:44px;padding:5px 12px;background:#fff;font-size:15px;font-weight:650;line-height:1.15;white-space:nowrap;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,opacity .25s,visibility .25s}.tag:hover,.tag:focus-visible{background:var(--yellow)}
-.chosen .tag{opacity:0;visibility:hidden}#whole{position:absolute;left:var(--side);bottom:max(6px,7% - 23px);min-height:46px;padding:6px 18px;background:#fff}#whole:hover{background:var(--yellow);color:var(--ink)}
+.site:not(.live) .tag{display:none}.chosen .tag{opacity:0;visibility:hidden}#whole{position:absolute;left:var(--side);bottom:max(6px,7% - 23px);min-height:46px;padding:6px 18px;background:#fff}#whole:hover{background:var(--yellow);color:var(--ink)}
 .jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 max(4vw,2px);background:var(--ink);color:#fff}
 .jump a{display:grid;place-items:center;min-height:64px;padding:6px;text-align:center;text-decoration:none;font-size:18px;font-weight:600;line-height:1.2;transition:background .2s}.jump a:hover{background:#3a3734}.jump a[aria-current]{background:var(--yellow);color:var(--ink)}.jump :focus-visible{outline-color:var(--yellow);outline-offset:-5px}.jump a[aria-current]:focus-visible{outline-color:var(--ink)}
 .group{padding:24px var(--side)}.live .group{display:none}.live .group.on{display:block}
@@ -155,6 +155,7 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff}dialog::backdrop{back
  body:has(form :is(input,textarea,select):focus) #quick{display:none}
 }
 @media(max-width:700px){
+ .title h1 span{display:block}.title p{min-height:3.1em}
  #grid{display:block}.project{display:block}.blank{padding-bottom:180px}#grid.one .ph{aspect-ratio:3/2}
  .jump{grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.jump a{min-height:58px;font-size:16px;border:solid #ffffff40;border-width:0 1px 1px 0}.scene{height:min(92vw,400px)}.tag{font-size:14px}
  form,#owner form{grid-template-columns:minmax(0,1fr)}
