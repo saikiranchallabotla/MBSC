@@ -26,7 +26,8 @@ try { if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(p
 </script>
 </head>
 <body>
-<div id="open" aria-hidden="true"><img src="logo.png" width="102" height="88" alt=""><b>MBSC Constructions</b><i></i></div>
+<div id="open" aria-hidden="true"><u><s></s><s></s><s></s><s></s><s></s><s></s></u><svg viewBox="0 0 1440 342" preserveAspectRatio="xMidYMax slice"><path pathLength="1" style="--i:0" d="M0 340H120V210H200V340"/><path pathLength="1" style="--i:1" d="M200 250H290V340"/><path pathLength="1" style="--i:2" d="M300 340V120H400V340"/><path pathLength="1" style="--i:3" d="M320 150h20v24h-20z"/><path pathLength="1" style="--i:4" d="M320 200h20v24h-20z"/><path pathLength="1" style="--i:5" d="M320 250h20v24h-20z"/><path pathLength="1" style="--i:6" d="M360 150h20v24h-20z"/><path pathLength="1" style="--i:7" d="M360 200h20v24h-20z"/><path pathLength="1" style="--i:8" d="M360 250h20v24h-20z"/><path pathLength="1" style="--i:9" d="M400 340V190L470 150V340"/><path pathLength="1" style="--i:10" d="M440 155H680"/><path pathLength="1" style="--i:11" d="M500 340V135H512V340"/><path pathLength="1" style="--i:12" d="M512 135L640 155"/><path pathLength="1" style="--i:13" d="M512 135L456 155"/><path pathLength="1" style="--i:14" d="M604 196H636V212H604z"/><path pathLength="1" style="--i:15" d="M620 155V196"/><path pathLength="1" style="--i:16" d="M700 340V230H820V340"/><path pathLength="1" style="--i:17" d="M700 230L760 180L820 230"/><path pathLength="1" style="--i:18" d="M735 340V280H765V340"/><path pathLength="1" style="--i:19" d="M785 262h20v24h-20z"/><path pathLength="1" style="--i:20" d="M840 340V135H960V340"/><path pathLength="1" style="--i:21" d="M840 185H960"/><path pathLength="1" style="--i:22" d="M840 237H960"/><path pathLength="1" style="--i:23" d="M840 289H960"/><path pathLength="1" style="--i:24" d="M880 135V340"/><path pathLength="1" style="--i:25" d="M920 135V340"/><path pathLength="1" style="--i:26" d="M990 340V200H1080V340"/><path pathLength="1" style="--i:27" d="M1010 225h18v24h-18z"/><path pathLength="1" style="--i:28" d="M1010 275h18v24h-18z"/><path pathLength="1" style="--i:29" d="M1042 225h18v24h-18z"/><path pathLength="1" style="--i:30" d="M1042 275h18v24h-18z"/><path pathLength="1" style="--i:31" d="M1100 340V150L1190 110V340"/><path pathLength="1" style="--i:32" d="M1190 230H1290V340"/><path pathLength="1" style="--i:33" d="M1310 340V180H1380V340H1440"/></svg>
+ <div><img src="logo.png" width="102" height="88" alt=""><b>MBSC</b><b>Constructions</b><i></i><p>Building your future, brick by brick</p></div></div>
 
 <header><div class="in">
  <a class="logo" href="#top"><img src="logo.png" width="51" height="44" alt="">MBSC <span>Constructions</span></a>
@@ -155,6 +156,12 @@ try { if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(p
   <div class="wide out" id="q-out" role="status"></div>
  </form>
 </div>
+
+<section class="count band" id="count" aria-label="MBSC in numbers"><ul>
+ <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 32L32 9L58 32M13 27V56H51V27M26 56V39H38V56M44 19V11H50V25"/></svg><b><span data-n="250">250</span> homes</b><p>Built and handed over</p></li>
+ <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 14a21 21 0 1 0 .1 0M26 6H38M32 6V14M49 17L53 13M32 24V36L40 41"/></svg><b><span data-n="8">8</span> months</b><p>Fast execution</p></li>
+ <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 10H46V56H8zM8 30H24M32 30H46M27 10V20M27 40V56M58 8L36 34L34 41L41 39L62 13z"/></svg><b><span data-n="250">250</span> house plans</b><p>Designed and ready to build</p></li>
+</ul></section>
 
 <section class="works band" id="work" data-work hidden><div class="in">
  <div class="head"><h2>Our projects</h2><div class="row"><button class="btn line" type="button" id="still">Pause photos</button></div></div>
@@ -320,7 +327,7 @@ try { if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(p
 <section id="owner" class="band" hidden></section>
 <dialog id="view" aria-label="Work photos"></dialog>
 <dialog id="pop" class="pop" aria-labelledby="p-title">
- <div class="side pic" aria-hidden="true"><svg viewBox="556 170 430 540" preserveAspectRatio="xMidYMin slice"><use href="#scene"/></svg><div><img src="logo.png" width="64" height="55" alt=""><b>Let us build it together</b></div></div>
+ <div class="side pic" aria-hidden="true"><svg viewBox="556 170 430 540" preserveAspectRatio="xMidYMin slice"><use href="#scene"/></svg><div><span class="name"><img src="logo.png" width="58" height="50" alt=""><span>MBSC <small>Constructions</small></span></span><b>Building your future, brick by brick</b></div></div>
  <button class="shut" type="button" id="p-shut" aria-label="Close">&times;</button>
  <form id="popform" class="quote" novalidate>
   <h2 id="p-title" tabindex="-1" autofocus>Send an enquiry</h2>

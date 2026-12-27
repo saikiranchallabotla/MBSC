@@ -21,25 +21,44 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return text;
   };
   if (root.classList.contains("opening")) {
-    letters(document.querySelector("#open b"));
+    document.querySelectorAll("#open :is(b,p)").forEach(letters);
+    count(document.querySelectorAll("#open s"));
     const title = document.querySelector(".say h1"), text = letters(title);
     count(document.querySelectorAll(".tag"));
-    setTimeout(() => { root.classList.remove("opening"); title.textContent = text; title.removeAttribute("aria-label"); document.getElementById("open").remove(); }, 5200);
+    // A tap or a key goes straight to the site
+    const LIFT = 3000, skip = () => document.getAnimations().forEach(a => { if (a.effect.getComputedTiming().endTime < 1e5 && a.currentTime < LIFT) a.currentTime = LIFT; });
+    for (const e of ["pointerdown", "keydown", "wheel"]) addEventListener(e, skip, { once: true, passive: true });
+    setTimeout(() => { root.classList.remove("opening"); title.textContent = text; title.removeAttribute("aria-label"); document.getElementById("open").remove(); }, 6800);
   }
   count(document.querySelectorAll("#popform>*"));
 
+  // A heading comes up word by word, then goes back to plain text
+  const rise = h => {
+    const text = letters(h);
+    h.querySelectorAll(".word").forEach((w, i) => { const s = document.createElement("span"); s.className = "letter"; s.style.setProperty("--i", i); s.textContent = w.textContent; w.replaceChildren(s); });
+    setTimeout(() => { h.textContent = text; h.removeAttribute("aria-label"); }, 2300);
+  };
+  // A number counts up to its value
+  const climb = n => {
+    const end = +n.dataset.n, start = performance.now(), T = 1700;
+    const step = now => { const k = Math.min(1, Math.max(0, now - start) / T); n.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+
   // A part waits only if it is still below the screen
-  const parts = [...document.querySelectorAll("#work,.stage,#about,.steps,.ask")];
+  const parts = [...document.querySelectorAll("#count,#work,.stage,#about,.steps,.ask")];
   const reach = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
     reach.unobserve(target);
     target.classList.add("come");
+    for (const h of target.querySelectorAll("h2")) rise(h);
+    for (const n of target.querySelectorAll("[data-n]")) climb(n);
     target.classList.remove("wait");
     setTimeout(() => target.classList.remove("come"), 2400);
   }), { rootMargin: "0px 0px -18% 0px" });
   parts.forEach((part, n) => {
     if (part.getBoundingClientRect().top < innerHeight * .8 && !part.hidden) return;
-    count(part.querySelectorAll("h2,h2+p,.job,.steps li,dl,#form"));
+    count(part.querySelectorAll("h2,h2+p,.job,li,dl,#form"));
     part.classList.add("wait");
     if (n % 2) part.classList.add("flip");
     reach.observe(part);

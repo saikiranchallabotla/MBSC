@@ -229,6 +229,7 @@ pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
   const bar = document.querySelector(".jump"), links = [...bar.children];
   const parts = links.map(a => document.querySelector(a.hash));
   const mark = () => {
+    bar.style.setProperty("--read", Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
     const line = innerHeight * .4;
     const now = parts.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
     links.forEach((a, i) => {
@@ -293,10 +294,12 @@ function leadForm(form, p) {
       asked = true;
       form.classList.add("sent");
       // The form is now shorter: once the page has settled, keep the thanks in view
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      const keep = () => {
         const r = out.getBoundingClientRect();
         if (r.top < 80 || r.bottom > innerHeight - 80) form.scrollIntoView({ block: "center", behavior: "instant" });
-      }));
+      };
+      requestAnimationFrame(() => requestAnimationFrame(keep));
+      setTimeout(keep, 350); // again, if the page was still moving
     } catch (err) {
       const mail = site.contact.email;
       if (err.field) { mistake(f(err.field), err.message); f(err.field).focus(); out.replaceChildren(); }
@@ -311,7 +314,7 @@ leadForm($("popform"), "p");
 // The enquiry window opens once in a visit, after 10 seconds on the page. It never interrupts someone who is busy with a form or a project.
 {
   const WAIT = 10, pop = $("pop");
-  let seconds = 0;
+  let seconds = document.documentElement.classList.contains("opening") ? -4 : 0; // the opening is not counted
   const before = () => { try { return sessionStorage.getItem("asked"); } catch {} };
   const busy = () => $("view").open || location.hash === "#owner" || document.activeElement?.matches("input,textarea,select");
   const writing = () => asked || [...document.querySelectorAll("#quote input,#form input[type=tel],#form textarea,#name")].some(x => x.value);
