@@ -53,10 +53,10 @@
 </div></section>
 
 <div class="services" id="services">
+ <div class="intro"><h2>What do you need done?</h2><p>Choose a part of the work and see it on the site.</p></div>
  <div class="site">
-  <div class="intro"><h2>A whole building, or one small job</h2><p><span class="slide">Slide the drawing sideways and choose a label, or pick a service from the list.</span><span class="still">Choose a label on the drawing, or a service from the list.</span></p></div>
-  <div class="scene" tabindex="0" role="group" aria-label="Drawing of a construction site with links to services">
-   <div><svg viewBox="0 70 1440 690" aria-hidden="true">
+  <div class="scene">
+   <svg viewBox="0 70 1440 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
   <linearGradient id="gl" x2="1" y2="1"><stop stop-color="#d9f3f7"/><stop offset="1" stop-color="#6fb3c6"/></linearGradient>
   <pattern id="br" width="24" height="16" patternUnits="userSpaceOnUse"><path fill="#dcb8a6" d="M0 0h24v16H0z"/><path fill="#b0644b" d="M0 0h22.500v6.500H0zM12.500 8H24v6.500H12.500zM0 8h10.500v6.500H0z"/></pattern>
@@ -65,6 +65,7 @@
   <g id="fan"><path stroke="#6b5a50" stroke-width="2" d="M0 0v12"/><path fill="#6b5a50" d="M-28 12H28v3H-28zM-5 11H5v7H-5z"/></g>
  </defs>
  <g id="scene">
+  <path fill="#191919" d="M-4000 620h9000v900h-9000z"/><path fill="#292725" d="M-4000 620h9000v70h-9000z"/><path fill="#4a4642" d="M-4000 620h9000v7h-9000z"/>
   <path fill="#e9e5dd" d="M120 620q60-90 150-84 50-60 120-30 90-20 130 114zM930 620q50-130 140-120 70-70 150-10 90 0 120 130z"/>
   <path fill="#dad5cb" d="M300 620v-84h50v-30h54v60h44v-90h60v144zM985 620V470h64v50h38v-90h70v110h40v-50h56v130z"/>
   <path fill="#ebe7df" d="M464 494h12v14h-12zm22 0h12v14h-12zm-22 30h12v14h-12zm22 0h12v14h-12zM1000 488h12v14h-12zm22 0h12v14h-12zm78-38h12v14h-12zm24 0h12v14h-12zm-24 30h12v14h-12zm24 0h12v14h-12zm88 26h12v14h-12z"/>
@@ -139,71 +140,102 @@
   <g><path fill="#cf9b00" d="M1228 576l58-116 18 8-54 122z"/><path fill="#f5b800" d="M1228 576l58-116 9 4-54 120z"/><path fill="#f5b800" d="M1284 456l20 0 44 142-16 6z"/><path fill="#cf9b00" d="M1296 456h8l44 142-8 3z"/><circle cx="1295" cy="463" r="8" fill="#2c120c"/><path stroke="#8e979b" stroke-width="6" d="M1254 542l22-62"/>
   <path fill="#4a4f52" d="M1328 598l26-4q14 34-6 58l-34-8q20-14 14-46z"/><path fill="#a83c20" d="M1316 642q8-18 24-14l8 22z"/></g>
   <path fill="#4a4642" d="M1372 620q16-52 44-46l24-22v68z"/><path fill="#33302e" d="M1398 620q10-34 42-40v40z"/>
+ 
+  <!-- the rest of the street: a plan board, a house with its pipes and wires, a building under repair -->
+  <g transform="translate(-1160 130)"><path fill="#4a4642" d="M40 300h16v190H40zM404 300h16v190h-16z"/><path fill="#191919" d="M-10-10h480v350H-10z"/>
+  <path fill="#1f62b5" d="M0 0h460v330H0z"/><path stroke="#fff" opacity=".13" d="M0 30h460M0 60h460M0 90h460M0 120h460M0 150h460M0 180h460M0 210h460M0 240h460M0 270h460M0 300h460M30 0v330M60 0v330M90 0v330M120 0v330M150 0v330M180 0v330M210 0v330M240 0v330M270 0v330M300 0v330M330 0v330M360 0v330M390 0v330M420 0v330"/>
+  <path stroke="#fff" stroke-width="6" fill="none" d="M150 270H60V60h340v210H190M210 60v80M210 176v14h-40M60 190h74M290 60v44M290 140v50h30M356 190h44M290 190v80"/>
+  <path stroke="#fff" stroke-width="1.5" fill="none" d="M150 270v-40a40 40 0 0 1 40 40M210 140h36a36 36 0 0 1-36 36M170 190v-36a36 36 0 0 0-36 36M320 190v36a36 36 0 0 0 36-36M290 104h-36a36 36 0 0 0 36 36M60 36h340M60 30v12M400 30v12M428 60v210M422 60h12M422 270h12M80 80h54v60H80zM80 96h54M320 80h60v60h-60zM320 96h60M225 68h50v16h-50zM82 214h24v42H82zM302 252h86v12h-86z"/>
+  <g fill="#fff" font-size="15" text-anchor="middle"><text x="168" y="124">Bedroom</text><text x="348" y="166">Bedroom</text><text x="250" y="222">Living</text><text x="238" y="102" font-size="13">Bath</text><text x="345" y="244">Kitchen</text></g></g>
+  <use href="#man" transform="translate(-1230 620) scale(1.7)"/><use href="#man" transform="translate(-640 620) scale(1.7)"/>
+  <g transform="translate(1960 173) scale(1.2)">
+  
+  
+  <path fill="#f3dcc4" d="M80 150h390v222H80z"/><path fill="#fff" d="M330 160h130v212H330z"/><path fill="#d5e9ee" d="M330 272h130v100H330z"/>
+  <path fill="#c9c8c3" d="M62 136h426v18H62zM80 150h12v222H80zM458 150h12v222h-12zM322 150h12v222h-12z"/><path fill="#a3a29c" d="M62 149h426v5H62zM88 154h4v218h-4zM466 154h4v218h-4zM330 154h4v218h-4z"/>
+  <path fill="#4a4f52" d="M130 96h6v40h-6zM236 96h6v40h-6z"/><path fill="#174a8c" d="M108 124l34-62h138l-34 62z"/><path stroke="#a5c8f0" stroke-width="2.5" d="M125 93h138M154 124l34-62M200 124l34-62"/>
+  <path fill="#1f62b5" d="M378 74h62v62h-62z"/><path fill="#174a8c" d="M418 74h22v62h-22zM372 66h74v10h-74z"/>
+  <path stroke="#1f62b5" stroke-width="7" fill="none" d="M408 136v78h-34M408 214v96h28"/><path stroke="#8e979b" stroke-width="6" fill="none" d="M374 214h-10v14M436 310h10v10"/>
+  <path fill="#a5dbe8" d="M358 230h12v36h-12z" opacity=".8"/><path fill="#fff" stroke="#8e979b" stroke-width="2" d="M340 266h52l-7 22h-38z"/><path fill="#8e979b" d="M360 288h12v84h-12z"/><path fill="#fff" stroke="#8e979b" stroke-width="2" d="M412 336h38q0 22-14 24v12h-18v-12q-8-6-6-24zM438 304h14v34h-14z"/>
+  <path fill="#fff" stroke="#8e979b" stroke-width="2" d="M206 172h96v28h-96z"/><path fill="#8e979b" d="M214 190h80v4h-80z"/><path stroke="#7fc4d6" stroke-width="4" stroke-linecap="round" fill="none" d="M222 208q-8 10 0 20M252 208q-8 10 0 20M282 208q-8 10 0 20"/>
+  <path stroke="#cf9b00" stroke-width="4" fill="none" d="M106 262v-90h94M106 172h52v16"/><path fill="#fff" stroke="#2c120c" stroke-width="2" d="M96 262h26v34H96z"/><path fill="#2c120c" d="M102 268h5v10h-5zm9 0h5v10h-5z"/><path fill="#ffe98a" opacity=".6" d="M158 200l-40 100h80z"/><circle cx="158" cy="196" r="10" fill="#f5b800"/>
+  <path fill="#c9583a" d="M140 330q0-22 18-22h86q18 0 18 22v34H140z"/><path fill="#a83c20" d="M130 332q12-6 16 8h110q4-14 16-8v36H130z"/>
+  <path fill="#33302f" d="M470 176h18v7h-18z"/><path fill="#fff" stroke="#33302f" stroke-width="2.5" d="M484 168l40 12-5 18-40-12z"/><circle cx="517" cy="189" r="6" fill="#33302f"/>
+  <path fill="#d43a1c" d="M300 318h14v40h-14zM303 310h8v8h-8z"/><path fill="#fff" d="M300 330h14v10h-14z"/><path fill="#fff" stroke="#8e979b" stroke-width="2" d="M36 322h42v36H36z"/><circle cx="57" cy="340" r="12" fill="#8e979b"/>
+</g>
+  <g transform="translate(2960 126) scale(1.3)">
+  
+  <path fill="#f3dcc4" d="M0 158h560v222H0z"/><path fill="#e6c8a8" d="M0 158h560v14H0z"/>
+  <path fill="#c9c8c3" d="M0 126h560v34H0z"/><path fill="#a3a29c" d="M0 152h560v8H0z"/><path fill="#1f62b5" d="M0 118h258v9H0z"/><path fill="#4b87cf" d="M0 118h258v3H0z"/>
+  <use href="#man" transform="translate(214 118) scale(1.75)"/><path stroke="#7a4a2c" stroke-width="5" stroke-linecap="round" d="M222 62l40 48"/><path fill="#fff" d="M250 106h34v13h-34z"/><path fill="#1f62b5" d="M250 114h34v5h-34z"/>
+  <path fill="#e8e7e3" d="M96 88h34l-4 30h-26z"/><path fill="#1f62b5" d="M96 88h34v7H96z"/>
+  <path stroke="#6c4b38" stroke-width="3" fill="none" d="M428 172l10 26-12 22 16 28-8 24"/><path fill="#fff" d="M418 206h30v12h-30zM422 240h30v12h-30z"/>
+  <path fill="#c9c8c3" d="M250 160h64v220h-64z"/><path fill="#a3a29c" d="M294 160h20v220h-20z"/><path fill="#c9c8c3" d="M226 160h112v18H226z"/>
+  <path fill="#4a4f52" d="M244 178h12v202h-12zM308 178h12v202h-12zM244 196h76v14h-76zM244 240h76v14h-76zM244 284h76v14h-76zM244 328h76v14h-76z"/><g fill="#d9dee0"><circle cx="250" cy="203" r="3"/><circle cx="314" cy="203" r="3"/><circle cx="250" cy="247" r="3"/><circle cx="314" cy="247" r="3"/><circle cx="250" cy="291" r="3"/><circle cx="314" cy="291" r="3"/><circle cx="250" cy="335" r="3"/><circle cx="314" cy="335" r="3"/></g>
+  
+  <use href="#man" transform="translate(384 384) scale(-2.8 2.8)"/><path fill="#f5b800" d="M326 276h36v18h-36zM348 290h12v20h-12z"/><path fill="#2c120c" d="M316 282h12v6h-12z"/><path stroke="#ff7a1a" stroke-width="13" stroke-linecap="round" d="M372 278l-14 18"/>
+  <path fill="#c9c8c3" d="M40 344h120v36H40z"/><path fill="#a3a29c" d="M40 370h120v10H40z"/><path stroke="#7d2814" stroke-width="6" d="M62 344v-92M88 344v-92M114 344v-92M140 344v-92"/><path stroke="#7d2814" stroke-width="4" d="M54 318h94M54 288h94"/>
+</g>
  </g></svg>
-  <a class="tag" href="#s-layout" style="left:35%;top:94.5%">Architectural layouts</a>
-  <a class="tag" href="#s-dismantling" style="left:10%;top:85.7%">Dismantling</a>
-  <a class="tag" href="#s-cutting" style="left:15%;top:43.2%">Cutting and chipping</a>
-  <a class="tag" href="#s-jcb" style="left:28%;top:85.7%">JCB works</a>
-  <a class="tag" href="#s-building" style="left:53.5%;top:15.8%">Building construction</a>
-  <a class="tag" href="#s-electrical" style="left:74%;top:47.1%">Internal electrical</a>
-  <a class="tag" href="#s-interior" style="left:74%;top:60.3%">Interior design</a>
-  <a class="tag" href="#s-civil" style="left:53.5%;top:94.5%">Civil works</a>
-  <a class="tag" href="#s-earth" style="left:91%;top:94.5%">Earthwork</a>
-   </div></div>
+   <a class="tag" href="#s-layout" data-x="504" data-y="722">Architectural layouts</a>
+   <a class="tag" href="#s-dismantling" data-x="144" data-y="661">Dismantling</a>
+   <a class="tag" href="#s-cutting" data-x="216" data-y="368">Cutting and chipping</a>
+   <a class="tag" href="#s-jcb" data-x="403" data-y="661">JCB works</a>
+   <a class="tag" href="#s-building" data-x="770" data-y="179">Building construction</a>
+   <a class="tag" href="#s-electrical" data-x="1066" data-y="395">Internal electrical</a>
+   <a class="tag" href="#s-interior" data-x="1066" data-y="486">Interior design</a>
+   <a class="tag" href="#s-civil" data-x="770" data-y="722">Civil works</a>
+   <a class="tag" href="#s-earth" data-x="1310" data-y="722">Earthwork</a>
+   <button class="btn" type="button" id="whole" hidden>See the whole site</button>
+  </div>
+  <nav class="jump" aria-label="Kinds of work"><a href="#s-plan">Plan</a><a href="#s-clear">Clear the site</a><a href="#s-build">Build</a><a href="#s-repair">Cut and repair</a><a href="#s-services">Electric and water</a><a href="#s-finish">Interiors</a></nav>
+  <div class="index">
+  <section class="group" id="s-plan"><h3>Architecture and planning</h3><ul>
+   <li id="s-layout"><h4><button type="button" aria-expanded="false">Architectural layouts</button></h4><div class="tell"><p>Floor plans, room arrangement and elevations drawn to suit your plot and your needs.</p><a class="btn" href="#contact" data-job="Architectural layouts">Request an estimate<span class="sr"> for Architectural layouts</span></a></div></li>
+   <li id="s-3d-house-designs"><h4><button type="button" aria-expanded="false">3D house designs and Vastu plans</button></h4><div class="tell"><p>See how the house will look before building starts, with rooms placed as per Vastu if you want.</p><a class="btn" href="#contact" data-job="3D house designs">Request an estimate<span class="sr"> for 3D house designs and Vastu plans</span></a></div></li>
+   <li id="s-permissions-and-soil-testing"><h4><button type="button" aria-expanded="false">Permissions and soil testing</button></h4><div class="tell"><p>Help with the papers for building permission, and a soil test before the foundation.</p><a class="btn" href="#contact" data-job="Permissions and soil testing">Request an estimate<span class="sr"> for Permissions and soil testing</span></a></div></li>
+ </ul></section>
+  <section class="group" id="s-build"><h3>Construction</h3><ul>
+   <li id="s-building"><h4><button type="button" aria-expanded="false">Building construction</button></h4><div class="tell"><p>Houses, apartments and commercial buildings, from foundation to finished structure.</p><a class="btn" href="#contact" data-job="Building construction">Request an estimate<span class="sr"> for Building construction</span></a></div></li>
+   <li id="s-civil"><h4><button type="button" aria-expanded="false">Civil works</button></h4><div class="tell"><p>Concrete, brickwork, plastering, flooring, compound walls, drains, and repair or extension of existing buildings.</p><a class="btn" href="#contact" data-job="Civil works">Request an estimate<span class="sr"> for Civil works</span></a></div></li>
+   <li id="s-steel-works"><h4><button type="button" aria-expanded="false">Steel works</button></h4><div class="tell"><p>Steel sheds, gates, grills and railings.</p><a class="btn" href="#contact" data-job="Steel works">Request an estimate<span class="sr"> for Steel works</span></a></div></li>
+   <li id="s-roads-and-paving"><h4><button type="button" aria-expanded="false">Roads and paving</button></h4><div class="tell"><p>Cement roads, driveways, parking areas and paver blocks.</p><a class="btn" href="#contact" data-job="Roads and paving">Request an estimate<span class="sr"> for Roads and paving</span></a></div></li>
+ </ul></section>
+  <section class="group" id="s-clear"><h3>Demolition and earthwork</h3><ul>
+   <li id="s-dismantling"><h4><button type="button" aria-expanded="false">Dismantling</button></h4><div class="tell"><p>Taking down old houses, buildings, walls and slabs, and clearing the debris.</p><a class="btn" href="#contact" data-job="Dismantling">Request an estimate<span class="sr"> for Dismantling</span></a></div></li>
+   <li id="s-jcb"><h4><button type="button" aria-expanded="false">JCB works</button></h4><div class="tell"><p>Digging, loading, trenching and site clearing with machine and operator.</p><a class="btn" href="#contact" data-job="JCB works">Request an estimate<span class="sr"> for JCB works</span></a></div></li>
+   <li id="s-earth"><h4><button type="button" aria-expanded="false">Earthwork</button></h4><div class="tell"><p>Excavation, filling, levelling and compaction for plots, foundations and approach roads.</p><a class="btn" href="#contact" data-job="Earthwork">Request an estimate<span class="sr"> for Earthwork</span></a></div></li>
+   <li id="s-tipper-hire"><h4><button type="button" aria-expanded="false">Tipper hire</button></h4><div class="tell"><p>Tippers to bring soil and sand, and to carry away building debris.</p><a class="btn" href="#contact" data-job="Tipper hire">Request an estimate<span class="sr"> for Tipper hire</span></a></div></li>
+ </ul></section>
+  <section class="group" id="s-repair"><h3>Renovation and repairs</h3><ul>
+   <li id="s-waterproofing"><h4><button type="button" aria-expanded="false">Waterproofing</button></h4><div class="tell"><p>Stopping leaks and closing cracks in roofs, bathrooms, water tanks and walls.</p><a class="btn" href="#contact" data-job="Waterproofing">Request an estimate<span class="sr"> for Waterproofing</span></a></div></li>
+   <li id="s-cutting"><h4><button type="button" aria-expanded="false">Wall cutting</button></h4><div class="tell"><p>Straight openings for doors, windows and ducts in concrete and brick walls.</p><a class="btn" href="#contact" data-job="Wall cutting">Request an estimate<span class="sr"> for Wall cutting</span></a></div></li>
+   <li id="s-saw-cutting"><h4><button type="button" aria-expanded="false">Saw cutting</button></h4><div class="tell"><p>Clean, straight cuts in slabs, floors and concrete roads with a blade saw.</p><a class="btn" href="#contact" data-job="Saw cutting">Request an estimate<span class="sr"> for Saw cutting</span></a></div></li>
+   <li id="s-core-cutting"><h4><button type="button" aria-expanded="false">Core cutting</button></h4><div class="tell"><p>Neat round holes in concrete for pipes, AC lines and cables.</p><a class="btn" href="#contact" data-job="Core cutting">Request an estimate<span class="sr"> for Core cutting</span></a></div></li>
+   <li id="s-chipping"><h4><button type="button" aria-expanded="false">Chipping machine works</button></h4><div class="tell"><p>Breaking and trimming concrete, old plaster and tiles with chipping machines.</p><a class="btn" href="#contact" data-job="Chipping">Request an estimate<span class="sr"> for Chipping machine works</span></a></div></li>
+   <li id="s-strengthening"><h4><button type="button" aria-expanded="false">Strengthening</button></h4><div class="tell"><p>Making old pillars, beams and slabs stronger with steel or fresh concrete.</p><a class="btn" href="#contact" data-job="Strengthening">Request an estimate<span class="sr"> for Strengthening</span></a></div></li>
+   <li id="s-rebar-fixing"><h4><button type="button" aria-expanded="false">Rebar fixing</button></h4><div class="tell"><p>Fixing new steel rods firmly into old concrete, so new work joins the old.</p><a class="btn" href="#contact" data-job="Rebar fixing">Request an estimate<span class="sr"> for Rebar fixing</span></a></div></li>
+ </ul></section>
+  <section class="group" id="s-finish"><h3>Interiors and finishing</h3><ul>
+   <li id="s-interior"><h4><button type="button" aria-expanded="false">Interior design</button></h4><div class="tell"><p>Modular kitchens, wardrobes, false ceilings, painting and furniture layouts for homes and offices.</p><a class="btn" href="#contact" data-job="Interior design">Request an estimate<span class="sr"> for Interior design</span></a></div></li>
+   <li id="s-tiles-and-granite"><h4><button type="button" aria-expanded="false">Tiles and granite</button></h4><div class="tell"><p>Floor and wall tiles, granite and marble laying.</p><a class="btn" href="#contact" data-job="Tiles and granite">Request an estimate<span class="sr"> for Tiles and granite</span></a></div></li>
+   <li id="s-windows-and-doors"><h4><button type="button" aria-expanded="false">Windows and doors</button></h4><div class="tell"><p>Aluminium and uPVC windows, doors and glass work.</p><a class="btn" href="#contact" data-job="Windows and doors">Request an estimate<span class="sr"> for Windows and doors</span></a></div></li>
+ </ul></section>
+  <section class="group" id="s-services"><h3>Electrical and utilities</h3><ul>
+   <li id="s-electrical"><h4><button type="button" aria-expanded="false">Internal electrical works</button></h4><div class="tell"><p>Conduits, wiring, switchboards, distribution boards, lights and fans inside the building.</p><a class="btn" href="#contact" data-job="Internal electrical">Request an estimate<span class="sr"> for Internal electrical works</span></a></div></li>
+   <li id="s-plumbing"><h4><button type="button" aria-expanded="false">Plumbing</button></h4><div class="tell"><p>Water lines, drainage, water tanks and bathroom fittings.</p><a class="btn" href="#contact" data-job="Plumbing">Request an estimate<span class="sr"> for Plumbing</span></a></div></li>
+   <li id="s-solar-and-ac"><h4><button type="button" aria-expanded="false">Solar and AC</button></h4><div class="tell"><p>Solar panels on the roof and air conditioning for rooms and offices.</p><a class="btn" href="#contact" data-job="Solar and AC">Request an estimate<span class="sr"> for Solar and AC</span></a></div></li>
+   <li id="s-cctv-and-fire-safety"><h4><button type="button" aria-expanded="false">CCTV and fire safety</button></h4><div class="tell"><p>Cameras, fire alarms and fire safety systems.</p><a class="btn" href="#contact" data-job="CCTV and fire safety">Request an estimate<span class="sr"> for CCTV and fire safety</span></a></div></li>
+   <li id="s-outdoor"><h4><button type="button" aria-expanded="false">Sumps and septic tanks</button></h4><div class="tell"><p>Underground water sumps, septic tanks and their pipe connections.</p><a class="btn" href="#contact" data-job="Sumps and septic tanks">Request an estimate<span class="sr"> for Sumps and septic tanks</span></a></div></li>
+   <li id="s-borewells-and-gardens"><h4><button type="button" aria-expanded="false">Borewells and gardens</button></h4><div class="tell"><p>Borewell drilling, lawns, plants and garden layouts.</p><a class="btn" href="#contact" data-job="Borewells and gardens">Request an estimate<span class="sr"> for Borewells and gardens</span></a></div></li>
+ </ul></section>
+  </div>
  </div>
- <div class="index in">
- <svg hidden><symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
- <section class="group" id="s-plan"><div><h3>Architecture and planning</h3><p>Drawings, 3D designs and the papers you need before work starts.</p><a class="more" href="#contact" data-job="Architecture and planning">Request estimate<span class="sr"> for Architecture and planning</span></a></div><ul>
-   <li id="s-layout"><a class="job" href="#contact" data-job="Architectural layouts"><h4>Architectural layouts</h4><p>Floor plans, room arrangement and elevations drawn to suit your plot and your needs.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-3d-house-designs"><a class="job" href="#contact" data-job="3D house designs"><h4>3D house designs and Vastu plans</h4><p>See how the house will look before building starts, with rooms placed as per Vastu if you want.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-permissions-and-soil-testing"><a class="job" href="#contact" data-job="Permissions and soil testing"><h4>Permissions and soil testing</h4><p>Help with the papers for building permission, and a soil test before the foundation.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
- </ul></section>
- <section class="group" id="s-build"><div><h3>Construction</h3><p>Homes, apartments and commercial buildings, from the footing to the top slab.</p><a class="more" href="#contact" data-job="Construction">Request estimate<span class="sr"> for Construction</span></a></div><ul>
-   <li id="s-building"><a class="job" href="#contact" data-job="Building construction"><h4>Building construction</h4><p>Houses, apartments and commercial buildings, from foundation to finished structure.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-civil"><a class="job" href="#contact" data-job="Civil works"><h4>Civil works</h4><p>Concrete, brickwork, plastering, flooring, compound walls, drains, and repair or extension of existing buildings.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-steel-works"><a class="job" href="#contact" data-job="Steel works"><h4>Steel works</h4><p>Steel sheds, gates, grills and railings.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-roads-and-paving"><a class="job" href="#contact" data-job="Roads and paving"><h4>Roads and paving</h4><p>Cement roads, driveways, parking areas and paver blocks.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
- </ul></section>
- <section class="group" id="s-clear"><div><h3>Demolition and earthwork</h3><p>Old structures out, ground ready for the foundation.</p><a class="more" href="#contact" data-job="Demolition and earthwork">Request estimate<span class="sr"> for Demolition and earthwork</span></a></div><ul>
-   <li id="s-dismantling"><a class="job" href="#contact" data-job="Dismantling"><h4>Dismantling</h4><p>Taking down old houses, buildings, walls and slabs, and clearing the debris.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-jcb"><a class="job" href="#contact" data-job="JCB works"><h4>JCB works</h4><p>Digging, loading, trenching and site clearing with machine and operator.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-earth"><a class="job" href="#contact" data-job="Earthwork"><h4>Earthwork</h4><p>Excavation, filling, levelling and compaction for plots, foundations and approach roads.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-tipper-hire"><a class="job" href="#contact" data-job="Tipper hire"><h4>Tipper hire</h4><p>Tippers to bring soil and sand, and to carry away building debris.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
- </ul></section>
- <section class="group" id="s-repair"><div><h3>Renovation and repairs</h3><p>For buildings that leak, crack, need an opening or must carry more load.</p><a class="more" href="#contact" data-job="Renovation and repairs">Request estimate<span class="sr"> for Renovation and repairs</span></a></div><ul>
-   <li id="s-waterproofing"><a class="job" href="#contact" data-job="Waterproofing"><h4>Waterproofing</h4><p>Stopping leaks and closing cracks in roofs, bathrooms, water tanks and walls.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-cutting"><a class="job" href="#contact" data-job="Wall cutting"><h4>Wall cutting</h4><p>Straight openings for doors, windows and ducts in concrete and brick walls.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-saw-cutting"><a class="job" href="#contact" data-job="Saw cutting"><h4>Saw cutting</h4><p>Clean, straight cuts in slabs, floors and concrete roads with a blade saw.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-core-cutting"><a class="job" href="#contact" data-job="Core cutting"><h4>Core cutting</h4><p>Neat round holes in concrete for pipes, AC lines and cables.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-chipping"><a class="job" href="#contact" data-job="Chipping"><h4>Chipping machine works</h4><p>Breaking and trimming concrete, old plaster and tiles with chipping machines.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-strengthening"><a class="job" href="#contact" data-job="Strengthening"><h4>Strengthening</h4><p>Making old pillars, beams and slabs stronger with steel or fresh concrete.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-rebar-fixing"><a class="job" href="#contact" data-job="Rebar fixing"><h4>Rebar fixing</h4><p>Fixing new steel rods firmly into old concrete, so new work joins the old.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
- </ul></section>
- <section class="group" id="s-finish"><div><h3>Interiors and finishing</h3><p>Kitchens, wardrobes, floors, windows and doors, ready to move in.</p><a class="more" href="#contact" data-job="Interiors and finishing">Request estimate<span class="sr"> for Interiors and finishing</span></a></div><ul>
-   <li id="s-interior"><a class="job" href="#contact" data-job="Interior design"><h4>Interior design</h4><p>Modular kitchens, wardrobes, false ceilings, painting and furniture layouts for homes and offices.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-tiles-and-granite"><a class="job" href="#contact" data-job="Tiles and granite"><h4>Tiles and granite</h4><p>Floor and wall tiles, granite and marble laying.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-windows-and-doors"><a class="job" href="#contact" data-job="Windows and doors"><h4>Windows and doors</h4><p>Aluminium and uPVC windows, doors and glass work.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
- </ul></section>
- <section class="group" id="s-services"><div><h3>Electrical and utilities</h3><p>Wiring, water, cooling and safety, inside the building and around it.</p><a class="more" href="#contact" data-job="Electrical and utilities">Request estimate<span class="sr"> for Electrical and utilities</span></a></div><ul>
-   <li id="s-electrical"><a class="job" href="#contact" data-job="Internal electrical"><h4>Internal electrical works</h4><p>Conduits, wiring, switchboards, distribution boards, lights and fans inside the building.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-plumbing"><a class="job" href="#contact" data-job="Plumbing"><h4>Plumbing</h4><p>Water lines, drainage, water tanks and bathroom fittings.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-solar-and-ac"><a class="job" href="#contact" data-job="Solar and AC"><h4>Solar and AC</h4><p>Solar panels on the roof and air conditioning for rooms and offices.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-cctv-and-fire-safety"><a class="job" href="#contact" data-job="CCTV and fire safety"><h4>CCTV and fire safety</h4><p>Cameras, fire alarms and fire safety systems.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-outdoor"><a class="job" href="#contact" data-job="Sumps and septic tanks"><h4>Sumps and septic tanks</h4><p>Underground water sumps, septic tanks and their pipe connections.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
-   <li id="s-borewells-and-gardens"><a class="job" href="#contact" data-job="Borewells and gardens"><h4>Borewells and gardens</h4><p>Borewell drilling, lawns, plants and garden layouts.</p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg><span class="sr">Request estimate</span></a></li>
- </ul></section>
- </div>
- <nav class="jump" aria-label="Service groups"><a href="#s-plan">Plan</a><a href="#s-build">Build</a><a href="#s-clear">Clear</a><a href="#s-repair">Repair</a><a href="#s-finish">Finish</a><a href="#s-services">Utilities</a></nav>
 </div>
 
 <section class="about band" id="about"><div class="in">
  <h2>One team, from the first drawing to the handover</h2>
- <div><p id="about-text">MBSC Constructions is a building contractor in Hyderabad. We build homes and commercial buildings, and we also take single jobs in existing buildings, such as waterproofing or wall cutting.</p>
-  <ul class="why">
-   <li><h3>All the work in one place</h3><p>27 services, from layouts and soil testing to wiring and interiors, so you do not need a separate contractor for each.</p></li>
-   <li><h3>You see the cost first</h3><p>We visit, measure and give you an estimate. Work begins only after you agree to it.</p></li>
-   <li><h3>You can see how we work</h3><p>Our projects show the site before, during and after the work, not only the last photo.</p></li>
-  </ul></div></div>
+ <div><p id="about-text">MBSC Constructions is a building contractor in Hyderabad. We build homes and commercial buildings, and we also take single jobs in existing buildings, such as waterproofing or wall cutting.</p></div></div>
  <div class="in" id="team" hidden></div>
 </section>
 

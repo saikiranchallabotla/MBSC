@@ -357,37 +357,72 @@ function route() {
     ownerCode ||= new Promise((ok, no) => document.body.append(el("script", { src: "owner.js", onload: ok, onerror: no })));
     ownerCode.then(() => openOwner());
     scrollTo(0, 0);
-  } else if (was && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } else if (was && location.hash.length > 1) goTo(location.hash);
 }
 addEventListener("hashchange", route);
 loadSite().catch(() => drawWorks()).then(() => {
   route();
   followUrl();
   // The projects appear after the page has moved to the linked part, so go there once more
-  if (location.hash.length > 1 && !$("view").open && !scrolled) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  if (location.hash.length > 1 && !$("view").open && !scrolled) goTo(location.hash, { behavior: "instant" });
 });
 let scrolled = false;
 for (const e of ["wheel", "touchmove", "keydown"]) addEventListener(e, () => scrolled = true, { passive: true, once: true });
 
-// On phones the drawing is wider than the screen. It opens on the building.
-{ const s = document.querySelector(".scene"); s.scrollLeft = s.scrollWidth * .535 - s.clientWidth / 2; }
-
-// The services ribbon: a click goes straight to that group, and the group on screen is marked
-{
-  const bar = document.querySelector(".jump"), links = [...bar.children];
-  const parts = links.map(a => document.querySelector(a.hash));
-  const mark = () => {
-    const line = innerHeight * .25;
-    const now = parts.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
-    links.forEach((a, i) => i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+// Services: the drawing is the menu. Choosing a part moves the picture there and shows its services.
+// Each view is a place in the drawing: x, y, width, height
+const VIEWS = { "s-plan": [-1260, 100, 680, 550], "s-build": [540, 190, 510, 460], "s-clear": [40, 360, 500, 290], "s-repair": [2960, 135, 728, 505], "s-finish": [570, 435, 400, 190], "s-services": [2040, 240, 560, 400] };
+const explorer = document.querySelector(".site"), stage = document.querySelector(".scene"), wide = matchMedia("(min-width:901px)");
+let part = null, camera = null, moving;
+explorer.classList.add("live");
+function lookAt(now) {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W) return;
+  const small = !wide.matches, [x, y, w, h] = part ? VIEWS[part] : small && W < 700 ? [520, 175, 570, 560] : [0, 165, 1440, 590];
+  const free = part && !small ? W - 400 - Math.max(18, W * .04, (W - 1360) / 2) : W; // the part of the picture beside the list
+  const s = Math.max(w / free, h / (part ? H * .8 : H)), to = [x + w / 2 - free * s / 2, part ? y + h - H * s * .86 : y + h - H * s, W * s, H * s];
+  const from = camera, start = performance.now(), time = now || calm || !from ? 0 : 900;
+  cancelAnimationFrame(moving);
+  const step = t => {
+    const k = time ? Math.min(1, (t - start) / time) : 1, e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+    camera = from && time ? to.map((v, i) => from[i] + (v - from[i]) * e) : to;
+    stage.querySelector("svg").setAttribute("viewBox", camera.join(" "));
+    if (k < 1) return moving = requestAnimationFrame(step);
+    if (!part) for (const a of stage.querySelectorAll(".tag")) {
+      const px = (a.dataset.x - to[0]) / s, py = (a.dataset.y - to[1]) / s;
+      a.hidden = false;
+      a.hidden = px - a.offsetWidth / 2 < 4 || px + a.offsetWidth / 2 > W - 4 || py < 24 || py > H - 22;
+      a.style.transform = `translate(${px - a.offsetWidth / 2}px,${py - 22}px)`;
+    }
   };
-  links.forEach((a, i) => a.onclick = e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    history.replaceState(null, "", homeUrl(a.hash));
-    parts[i].scrollIntoView({ behavior: "instant" });
-  });
-  addEventListener("scroll", mark, { passive: true });
-  addEventListener("resize", mark);
-  mark();
+  time ? moving = requestAnimationFrame(step) : step(start);
 }
+function openService(li) {
+  for (const x of li.parentElement.children) { x.classList.toggle("open", x === li); x.querySelector("button").setAttribute("aria-expanded", x === li); }
+}
+function choose(id, li, now) {
+  part = id;
+  explorer.classList.toggle("chosen", !!id);
+  $("whole").hidden = !id;
+  for (const g of document.querySelectorAll(".group")) g.classList.toggle("on", g.id === id);
+  for (const a of document.querySelectorAll(".jump a")) a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  if (id) { openService(li || $(id).querySelector("li")); document.querySelector(".index").scrollTop = 0; }
+  lookAt(now);
+}
+// A link to a service, also an old one, opens it in the drawing. Other links go to their part of the page.
+function goTo(hash, how) {
+  const at = document.getElementById(hash.slice(1)), group = at?.closest(".group");
+  if (group) { choose(group.id, at.closest("li"), true); $("services").scrollIntoView(how); } else at?.scrollIntoView(how);
+}
+explorer.addEventListener("click", e => {
+  const a = e.target.closest(".jump a, .tag"), b = e.target.closest(".group h4 button");
+  if (b) return openService(b.closest("li"));
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  history.replaceState(null, "", homeUrl(a.hash));
+  const at = document.getElementById(a.hash.slice(1));
+  choose(at.closest(".group").id, at.closest("li"));
+  if (a.classList.contains("tag")) at.querySelector("button").focus({ preventScroll: true });
+});
+$("whole").onclick = () => { const a = document.querySelector(".jump [aria-current]"); choose(null); a?.focus({ preventScroll: true }); };
+new ResizeObserver(() => lookAt(true)).observe(stage);

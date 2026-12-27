@@ -80,3 +80,7 @@ Square corners. The ground line is 6 to 10 px. Thin lines (1 px) separate rows i
 - Don't put text over a photograph.
 - Don't build rows of equal cards with an icon, a title and a text.
 - Don't start photos moving on their own.
+
+## Services: the drawing is the menu
+
+The construction drawing holds the whole services section. Six choices move the picture to that part of the work; the short list beside it (under it on phones) opens one service at a time. The owner found a full list of services "like reading a PDF": keep it on one screen, and add to the picture before adding text. Without JavaScript every service is shown.

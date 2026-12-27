@@ -21,7 +21,7 @@ Job: help a homeowner judge the work and ask for a visit; help a person with one
 ## Acceptance criteria
 1. At 1440x900, 820x1180 and 390x844 the first screen shows the title, the main action and a real photo.
 2. No sideways page scrolling at 360, 390, 768, 1024, 1440. No clipped heading.
-3. All 27 services reachable, one click to a form with that service chosen. All old links work.
+3. All 27 services reachable from the drawing: choose a part of the work, then a service, then the form with it chosen. All old links work. No long list to read (owner feedback, 27 Dec 2026).
 4. The page is at least 25% shorter than the first redesign (8932 px at 1440).
 5. No equal-card grid, gradient, shadow or rounded box on the public page.
 6. Text contrast at least 4.5:1, touch targets at least 44 px, everything usable by keyboard.

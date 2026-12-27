@@ -56,23 +56,22 @@ figcaption{min-height:44px;padding:10px 0 0;font-size:16px;font-weight:600;line-
 .blank{padding-bottom:158px}#grid.one .project{grid-column:1/-1}#grid.one .ph{aspect-ratio:2/1}
 #all-work{margin-top:0}.works{padding-bottom:clamp(20px,3vw,48px)}
 
-/* Services: the drawing stands on the page, the list follows */
-.site{position:relative}.intro{padding:0 var(--side) 24px}.intro p{margin-top:14px;color:var(--soft)}
-.slide{display:none}.scene{overflow:auto hidden;scrollbar-width:none}.scene::-webkit-scrollbar{display:none}.scene:focus-visible{outline-offset:-4px}.scene>div{position:relative}.scene>div>svg{width:100%;height:auto}
-.tag{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;min-height:44px;padding:5px 12px;background:#fff;font-size:15px;font-weight:650;line-height:1.15;white-space:nowrap;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s}.tag:hover,.tag:focus-visible{background:var(--yellow)}
-.index{padding:clamp(16px,2vw,28px) var(--side) clamp(56px,7vw,110px);max-width:none}
-.group{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(20px,2.6vw,38px);padding-top:clamp(36px,3.8vw,56px);scroll-margin-top:0}
-.group>div p{margin:10px 0 6px;max-width:32ch;color:var(--soft)}
-.group ul{border-top:2px solid var(--ink)}.group li{border-bottom:1px solid var(--line);scroll-margin-top:40px}
-.job{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr) 24px;gap:4px 24px;align-items:center;min-height:56px;margin:0 -16px;padding:12px 16px;text-decoration:none;transition:background .2s}.job p{color:var(--soft);font-size:16px;line-height:1.45}.job svg{width:24px;height:24px}
-.job:hover,.job:focus-visible,.group li:target .job{background:var(--yellow)}.job:is(:hover,:focus-visible) p,.group li:target .job p{color:var(--ink)}
-.jump{position:sticky;z-index:5;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 max(4vw,2px) var(--foot);background:var(--ink);color:#fff}
-.jump a{display:grid;place-items:center;min-height:56px;text-decoration:none;font-weight:600}.jump a:hover{text-decoration:underline;text-underline-offset:5px}.jump a[aria-current]{background:var(--yellow);color:var(--ink)}.jump :focus-visible{outline-color:var(--yellow);outline-offset:-5px}.jump a[aria-current]:focus-visible{outline-color:var(--ink)}
+/* Services: the drawing is the menu. It moves to the chosen work, and the names appear beside it */
+.intro{padding:clamp(44px,5vw,72px) var(--side) 20px}.intro p{margin-top:12px;color:var(--soft)}
+.site{position:relative}.scene{position:relative;height:clamp(500px,calc(100svh - 330px),660px);overflow:hidden}.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;min-height:44px;padding:5px 12px;background:#fff;font-size:15px;font-weight:650;line-height:1.15;white-space:nowrap;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,opacity .25s,visibility .25s}.tag:hover,.tag:focus-visible{background:var(--yellow)}
+.chosen .tag{opacity:0;visibility:hidden}#whole{position:absolute;left:var(--side);bottom:max(6px,7% - 23px);min-height:46px;padding:6px 18px;background:#fff}#whole:hover{background:var(--yellow);color:var(--ink)}
+.jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 max(4vw,2px);background:var(--ink);color:#fff}
+.jump a{display:grid;place-items:center;min-height:64px;padding:6px;text-align:center;text-decoration:none;font-size:18px;font-weight:600;line-height:1.2;transition:background .2s}.jump a:hover{background:#3a3734}.jump a[aria-current]{background:var(--yellow);color:var(--ink)}.jump :focus-visible{outline-color:var(--yellow);outline-offset:-5px}.jump a[aria-current]:focus-visible{outline-color:var(--ink)}
+.group{padding:24px var(--side)}.live .group{display:none}.live .group.on{display:block}
+.group>h3{margin-bottom:10px}.group h4 button{position:relative;display:block;width:100%;min-height:46px;padding:6px 30px 6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.group h4 button:hover{text-decoration:underline var(--yellow) 3px;text-underline-offset:5px}
+.group h4 button:after{content:"";position:absolute;right:6px;top:15px;width:9px;height:9px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.open h4 button:after{transform:translateY(5px) rotate(225deg)}.group li{border-top:1px solid var(--line)}.live .tell{display:none}.live li.open .tell{display:block;padding:0 0 18px}.tell p{margin-bottom:14px;color:var(--soft);font-size:16px}.tell .btn{min-height:46px;padding:8px 20px}
+@media(min-width:901px){.live .index{position:absolute;z-index:2;top:0;right:0;bottom:64px;width:calc(400px + var(--side));overflow:hidden auto;background:#fff;visibility:hidden}.live.chosen .index{visibility:visible}.live.chosen .index{animation:in .5s cubic-bezier(.16,1,.3,1)}@keyframes in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}.group{padding:14px var(--side) 0 32px}.group h4 button{min-height:44px}.live li.open .tell{padding-bottom:14px}.tell p{margin-bottom:10px}}
+@media(max-width:900px){.scene{height:min(60vw,540px)}}
 
 /* About, process, reviews, questions */
 .about>.in:first-child{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,6vw,96px)}
 #about-text{font-size:clamp(21px,2vw,28px);line-height:1.4;letter-spacing:-.01em;white-space:pre-line}
-.why{margin-top:clamp(32px,4vw,56px)}.why li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}.why h3{font-size:19px;font-stretch:100%;font-weight:650;letter-spacing:0;line-height:1.35}.why p{color:var(--soft)}
 #team{margin-top:clamp(56px,7vw,100px)}.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px;margin-top:28px}.people img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:12px}.people p{color:var(--soft)}
 .steps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--ink);color:#fff;scroll-margin-top:0}.steps>img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
 .steps>div{padding:clamp(56px,7vw,104px) var(--side) clamp(56px,7vw,104px) clamp(28px,6vw,96px)}
@@ -143,27 +142,20 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff}dialog::backdrop{back
 @media(max-width:960px){
  .burger{display:block}header nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--warm);border-bottom:var(--ground);padding:8px var(--side) 20px}.menu header nav{display:grid;gap:0}header nav a{padding:13px 0;font-size:20px;border-bottom:1px solid var(--line)}
  .about>.in:first-child,.ask>.in,.calc>.in,#owner .cols{grid-template-columns:minmax(0,1fr)}
- .group{grid-template-columns:minmax(0,1fr)}.group>div p{max-width:60ch}
  .steps{grid-template-columns:minmax(0,1fr)}.steps>img{height:min(62vw,460px)}.steps>div{padding-inline:var(--side)}
  footer .in{grid-template-columns:minmax(0,1fr) auto}footer dl{grid-row:2;grid-column:1/-1}
  .gbody{grid-template-columns:minmax(0,1fr)}.gleft{position:static;height:auto;grid-template-rows:auto}.stagepic{height:min(62dvh,72vw)}
  .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:none}.hero .say{grid-area:auto/1/auto/-1;padding-block:20px 26px}.hero .say p{max-width:62ch}
  .now{grid-area:3/1/4/3;margin:0!important}.now>:first-child{padding:0!important}.now figcaption{padding-left:0!important}.now img{height:clamp(300px,58vw,480px)}.was{grid-area:4/1;margin-top:22px}.plan{grid-area:4/2;margin-top:22px}
 }
-@media(min-width:1000px){.intro{position:absolute;z-index:1;top:0;left:0;width:min(46vw,760px);padding-right:0}.intro p{max-width:31vw}.site{padding-top:clamp(56px,6vw,96px)}.intro{top:clamp(56px,6vw,96px)}}
-@media(max-width:999px){.site{padding-top:clamp(56px,8vw,90px)}}
 @media(max-width:820px){
- .scene>div{width:1120px}.scene{margin-top:-24px}.scene .tag{font-size:14px}
- .slide{display:inline}.still{display:none}
- body.quick{padding-bottom:calc(67px + var(--foot))}body.quick .jump{bottom:calc(67px + var(--foot));padding-bottom:0}
+ body.quick{padding-bottom:calc(67px + var(--foot))}
  body:has(form :is(input,textarea,select):focus) #quick{display:none}
 }
 @media(max-width:700px){
  .hero h1{font-size:clamp(44px,14vw,92px)}.hero h1 span{display:block}
  #grid{display:block}.project{display:block}.blank{padding-bottom:180px}#grid.one .ph{aspect-ratio:3/2}
- .job{grid-template-columns:minmax(0,1fr) 24px;gap:2px 16px;padding-block:14px}.job p{grid-area:2/1}.job svg{grid-area:1/2/3/3}
- .why li{grid-template-columns:minmax(0,1fr)}
- .jump a{font-size:clamp(12.5px,3.6vw,15px)}
+ .jump{grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.jump a{min-height:58px;font-size:16px;border:solid #ffffff40;border-width:0 1px 1px 0}.scene{height:min(92vw,400px)}.tag{font-size:14px}
  form,#owner form{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
