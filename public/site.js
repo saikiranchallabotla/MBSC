@@ -99,34 +99,31 @@ function drawWorks() {
   $("all-work").setAttribute("aria-expanded", opened);
   $("grid").className = list.length === 1 ? "one" : "";
   $("grid").replaceChildren(...list.map(projectCard));
+  // The villa on the first screen opens its own project
+  const top = $("hero-project"), w = site.works.find(x => x.id === top.dataset.project);
+  if (w) Object.assign(top, { textContent: w.title, href: projectUrl(w), onclick: byLink(() => openWork(w)) });
 }
 $("all-work").onclick = () => { opened = !opened; drawWorks(); if (!opened) $("work").scrollIntoView(); };
 
+const byLink = open => e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(); };
 function projectCard(w) {
-  const s = stagesOf(w), img = el("img", { loading: "lazy", width: 1200, height: 800 }), label = el("span", { className: "badge" });
-  const show = (id, name) => { img.src = photoUrl(id); img.alt = `${w.title}, ${name.toLowerCase()}`; label.textContent = name; };
-  const cover = shotsOf(w).find(x => x.id === coverOf(w));
-  show(cover.id, cover.name);
-  const pic = el("div", { className: "ph" }, img);
-  if (s.before[0] && s.final[0]) {
-    const pair = [["Before", s.before[0]], ["Final", s.final[0]]].map(([name, id]) => {
-      const b = el("button", { type: "button", onclick() { show(id, name); pair.forEach(x => x.setAttribute("aria-pressed", x === b)); } }, name);
-      b.setAttribute("aria-pressed", name === "Final");
-      return b;
-    });
-    const group = el("div", { className: "swap" }, ...pair);
-    group.setAttribute("role", "group"); group.setAttribute("aria-label", "Compare before and final");
-    pic.append(group);
-  } else pic.append(label);
-  const link = el("a", { href: projectUrl(w), onclick(e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openWork(w); } }, "View project", el("span", { className: "sr" }, ": " + w.title));
-  const card = el("article", { className: "project" }, pic, el("div", { className: "about-it" }, el("h3", {}, w.title), el("p", {}, details(w)), el("p", {}, w.summary || w.type), link));
+  const s = stagesOf(w), cover = shotsOf(w).find(x => x.id === coverOf(w));
+  const pic = el("div", { className: "ph" }, el("img", { src: photoUrl(cover.id), alt: `${w.title}, ${cover.name.toLowerCase()}`, loading: "lazy", width: 1200, height: 800 }));
+  const link = el("a", { href: projectUrl(w), onclick: byLink(() => openWork(w)) }, w.title);
+  // Each stage opens the project at its first photo
+  const parts = STAGES.filter(([key]) => s[key].length).map(([key, name]) => {
+    const b = el("button", { type: "button", onclick: () => openWork(w, true, key) }, el("span", {}, name), el("small", {}, String(s[key].length)));
+    b.setAttribute("aria-label", `${name}, ${s[key].length} ${s[key].length > 1 ? "photos" : "photo"} of ${w.title}`);
+    return b;
+  });
+  const card = el("article", { className: "project" }, pic, el("div", { className: "about-it" }, el("h3", {}, link), el("p", {}, w.summary || w.type), el("p", {}, details(w)), el("div", { className: "parts" }, ...parts)));
   card.dataset.id = w.id;
   return card;
 }
 
 // One project: all photos by stage, then the facts. The buttons stay in view.
 let pushed = false;
-function openWork(w, push = true) {
+function openWork(w, push = true, stage) {
   const shots = shotsOf(w), steps = STAGES.filter(([key]) => shots.some(s => s.key === key));
   const reel = el("div", { className: "reel", tabIndex: 0 }, ...shots.map((s, i) =>
     el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name.toLowerCase()}, photo ${s.i + 1}` })));
@@ -186,6 +183,7 @@ function openWork(w, push = true) {
   document.title = w.title + " | MBSC Constructions";
   $("view").showModal();
   $("view").scrollTop = 0;
+  if (stage) show(shots.findIndex(s => s.key === stage), "instant");
   mark();
 }
 const TITLE = "MBSC Constructions | Building contractor in Hyderabad";
@@ -371,12 +369,15 @@ loadSite().catch(() => drawWorks()).then(() => {
 let scrolled = false;
 for (const e of ["wheel", "touchmove", "keydown"]) addEventListener(e, () => scrolled = true, { passive: true, once: true });
 
+// On phones the drawing is wider than the screen. It opens on the building.
+{ const s = document.querySelector(".scene"); s.scrollLeft = s.scrollWidth * .535 - s.clientWidth / 2; }
+
 // The services ribbon: a click goes straight to that group, and the group on screen is marked
 {
   const bar = document.querySelector(".jump"), links = [...bar.children];
   const parts = links.map(a => document.querySelector(a.hash));
   const mark = () => {
-    const line = innerHeight * .4;
+    const line = innerHeight * .25;
     const now = parts.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
     links.forEach((a, i) => i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   };
