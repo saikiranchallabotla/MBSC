@@ -55,7 +55,10 @@ function drawWays() {
     askBy(p);
   }
 }
-for (const p of ["q", "p", "f"]) $(p + "-by").addEventListener("change", () => askBy(p));
+for (const p of ["q", "p", "f"]) $(p + "-by").addEventListener("change", () => {
+  askBy(p);
+  for (const id of ["tel", "email"]) $((p === "f" ? "" : p + "-") + id).parentNode.style.animation = "none"; // the other field is there at once
+});
 
 function drawContact() {
   const { phone, address } = site.contact, email = mailbox(), wa = whatsapp(), info = $("info"), quick = $("quick");
