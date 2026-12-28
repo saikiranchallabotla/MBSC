@@ -235,6 +235,48 @@ loadSite().catch(() => {}).then(route);
 
 const pan = document.querySelector(".pan");
 pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * .55;
+// On a small screen only a part of the drawing fits, so it slowly moves to show the whole site, until someone touches it
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let seen = false, last = 0, dir = -1, at = pan.scrollLeft, still = performance.now() + (document.documentElement.classList.contains("opening") ? 7500 : 2500), frame;
+  const go = now => {
+    const most = pan.scrollWidth - pan.clientWidth, step = Math.min(50, now - last);
+    last = now;
+    if (most > 8 && now > still) {
+      at = Math.max(0, Math.min(most, at + dir * step * .03));
+      pan.scrollLeft = at;
+      if (at === 0 || at === most) { dir = -dir; still = now + 2200; }
+    }
+    frame = requestAnimationFrame(go);
+  };
+  const watch = new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) { last = performance.now(); at = pan.scrollLeft; frame = requestAnimationFrame(go); } });
+  watch.observe(pan);
+  for (const e of ["pointerdown", "touchstart", "wheel", "focusin"]) pan.addEventListener(e, () => { watch.disconnect(); cancelAnimationFrame(frame); }, { passive: true, once: true });
+}
+
+// The menu on small screens
+{
+  const menu = $("menu"), nav = $("nav");
+  const open = on => { nav.classList.toggle("open", on); menu.setAttribute("aria-expanded", on); };
+  menu.onclick = () => open(!nav.classList.contains("open"));
+  document.addEventListener("click", e => { if (!menu.contains(e.target) && (!nav.contains(e.target) || e.target.closest("a"))) open(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { open(false); menu.focus(); } });
+}
+
+// On small screens each service is one line that opens when it is tapped
+{
+  const small = matchMedia("(max-width: 820px)"), jobs = [...document.querySelectorAll(".job")];
+  const set = (job, on) => { job.classList.toggle("shown", on); job.querySelector("button")?.setAttribute("aria-expanded", on); };
+  const arrange = () => jobs.forEach(job => {
+    const h = job.querySelector("h3"), b = h.querySelector("button");
+    job.classList.toggle("fold", small.matches);
+    if (small.matches && !b) { const button = el("button", { type: "button", onclick: () => set(job, !job.classList.contains("shown")) }, h.textContent); h.replaceChildren(button); set(job, false); }
+    else if (!small.matches && b) h.textContent = b.textContent;
+  });
+  const show = () => { const job = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (job && job.matches(".fold")) set(job, true); };
+  arrange(); show();
+  small.addEventListener("change", arrange);
+  addEventListener("hashchange", show);
+}
 
 // The services ribbon: a click goes straight to that part, and the part on screen is marked
 {
@@ -323,18 +365,16 @@ function leadForm(form, p) {
 leadForm($("quote"), "q");
 leadForm($("popform"), "p");
 
-// The enquiry window opens once in a visit, after 10 seconds on the page. It never interrupts someone who is busy with a form or a project.
+// The enquiry window opens once each time the page is loaded, after 10 seconds. It never interrupts someone who is busy with a form or a project.
 {
   const WAIT = 10, pop = $("pop");
   let seconds = document.documentElement.classList.contains("opening") ? -4 : 0; // the opening is not counted
-  const before = () => { try { return sessionStorage.getItem("asked"); } catch {} };
-  const busy = () => $("view").open || location.hash === "#owner" || document.activeElement?.matches("input,textarea,select");
+  const busy = () => $("view").open || $("nav").classList.contains("open") || location.hash === "#owner" || document.activeElement?.matches("input,textarea,select");
   const writing = () => asked || [...document.querySelectorAll("#quote input,#form input[type=tel],#form textarea,#name")].some(x => x.value);
   const clock = setInterval(() => {
-    if (before() || writing()) return clearInterval(clock);
+    if (writing()) return clearInterval(clock);
     if (document.hidden || busy() || ++seconds < WAIT) return;
     clearInterval(clock);
-    try { sessionStorage.setItem("asked", "1"); } catch {}
     pop.showModal();
   }, 1000);
   $("p-shut").onclick = () => pop.close();

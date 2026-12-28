@@ -216,7 +216,26 @@ footer{padding-left:var(--side);padding-right:var(--side)}
 .pop .btn,.pop .more{font-family:Outfit,Arial,sans-serif}.pop .btn{min-height:52px;border-radius:10px;background:var(--yellow);color:var(--ink);font-size:18px}.pop .btn:hover{background:var(--dark);color:#fff}
 .shut{position:absolute;z-index:4;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font:400 28px/1 Arial,sans-serif;cursor:pointer}.shut:hover{background:var(--yellow)}
 .yes{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 11px;align-items:start;font-size:15px;line-height:1.4;cursor:pointer}.yes input{width:22px;height:22px;margin:0;accent-color:var(--ink)}.yes .wrong{grid-column:2;grid-row:2}
-@media(max-width:760px){.pop[open]{display:block}.pop .side{display:none}}
+@media(max-width:760px){.pop[open]{display:block}.pop{max-height:calc(100dvh - 24px)}.pop .side{height:122px}.side svg{inset:0 0 0 auto;width:52%;height:100%}.side div{width:54%;height:100%;padding:0 0 0 16px;display:grid;align-content:center}
+ .side .name{gap:9px;margin-bottom:8px;font-size:20px}.side .name img{width:42px;height:auto}.side .name small{font-size:14px}.side b{font-size:16px;line-height:1.2}.pop .quote{padding-top:20px}.pop h2{padding-right:0}
+ .side svg{width:46%}.side div{width:60%}}
+@media(max-width:380px){.pop .side{height:104px}.side .name{font-size:17px}.side .name img{width:34px}.side .name small{font-size:12px}.side b{font-size:14px}.pop .quote p{font-size:15px}}
+@media(max-width:760px){.pop .quote textarea{min-height:0;height:62px}}
+
+/* Small screens: a menu, and services that open one by one */
+#menu,#nav .small{display:none}
+@media(max-width:820px){
+ #menu{display:grid;gap:5px;place-content:center;flex:none;width:46px;height:46px;margin-right:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}#menu i{width:25px;height:3px;background:currentColor;transition:transform .25s,opacity .2s}
+ #menu[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}#menu[aria-expanded=true] i:nth-child(2){opacity:0}#menu[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ header .own{display:none}header .btn{margin-left:auto}
+ #nav{position:absolute;left:0;right:0;top:100%;padding:4px var(--side) 14px;background:var(--bg);box-shadow:0 18px 30px #33130b2e;border-top:1px solid #33130b1f}#nav.open{display:grid;gap:0}#nav a,#nav .small{display:block;padding:13px 2px;font-size:19px;border-bottom:1px solid #33130b1f}#nav a[hidden]{display:none}#nav a:last-child{border:0}
+ .job.fold{padding:0}.fold h3 button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:54px;padding:8px 2px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+ .fold h3 button:after{content:"+";flex:none;width:30px;font:400 29px/1 Outfit,Arial,sans-serif;text-align:center;color:#c2502c;transition:transform .25s}:is(.earth,.deep) .fold h3 button:after{color:var(--yellow)}.fold.shown h3 button:after{transform:rotate(45deg)}
+ .job.fold p{display:none}.job.fold.shown p{display:block;margin:-2px 0 0;padding:0 44px 16px 2px}
+ .stage .in{gap:22px}
+}
+@media(max-width:820px) and (prefers-reduced-motion:no-preference){#nav.open{animation:drop .25s ease-out}.job.fold.shown p{animation:up .35s both}.job:hover h3{translate:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
 
 /* Movement. Everything below is off for people who ask their device for less movement. */
 .btn,.tag{transition:background .2s,color .2s}
