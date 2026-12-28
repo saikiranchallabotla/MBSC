@@ -60,6 +60,7 @@ function stroll(t, a, b, speed, rest) {
 const bits = (into, n, fill, shape) => Array.from({ length: n }, () => make(shape, shape === "circle" ? { fill } : { fill, d: "M-3-2l5-1 2 4-5 2z" }, parts[into]));
 parts.dust.replaceChildren(); parts.dust.setAttribute("opacity", 1);
 const smoke = bits("dust", 9, "#fff", "circle"), jackDust = bits("dust", 5, "#fff", "circle"), fumes = bits("dust", 4, "#a9a39a", "circle");
+const water = bits("coredust", 6, "#fff", "circle");
 const chips = bits("chips", 7, "#c4593a", "path"), soil = bits("soil", 9, "#a83c20", "path");
 function cloud(list, t, x, y, size, wide, rise, strength) {
   list.forEach((c, i) => {
@@ -147,6 +148,21 @@ function roof(t) {
   pose("raker", 898, 250, 1, null, [911 + pull * .6, 215], [905 + pull * .6, 209]);
   parts.rake.setAttribute("d", `M${902 + pull * .6} 205L${930 + pull} 247`);
 }
+function core(t) {
+  // drill into the wall, pull back with the round piece of concrete, let it drop
+  const [deep, on] = keys(t, [[0, 0, 0], [.5, 0, 1], [5, 17, 1], [5.3, 17, .3], [6.5, 0, 0], [9, 0, 0]]), u = t % 9;
+  const drop = max(0, min(1, (u - 6.8) / .5)), gone = max(0, min(1, (u - 8.2) / .6)), jolt = sin(t * 60) * .35 * on;
+  move("corerig", `translate(${-deep} ${jolt})`);
+  move("corewheel", `translate(${-deep} 0) rotate(${-deep * 40} 655 397)`);
+  parts.corespin.setAttribute("d", [0, 1, 2].map(i => { const x = 609 + (t * 40 * on + i * 7.5) % 22; return `M${x} 389v16`; }).join(""));
+  parts.corehole.setAttribute("opacity", u > .5 ? 1 - gone : 0);
+  const cut = u < 5 ? deep : 17; parts.corehole.setAttribute("d", `M${604 - cut} 389h${cut}v16h${-cut}z`);
+  parts.coreplug.setAttribute("opacity", u > 5 ? 1 - gone : 0);
+  move("coreplug", `translate(${-1 - drop * 2} ${drop * drop * 31}) rotate(${drop * -8} 605 397)`);
+  const a = -deep * .7, hand = [655 - deep + cos(a) * 6, 397 + sin(a) * 6];
+  pose("corer", 676 - deep * .5, 435, -1, null, hand, [660 - deep, 393]);
+  cloud(water, t, 604, 398, 5, 10, 14, on);
+}
 function building(t) {
   // wiring, painting, brickwork
   pose("electrician", 769, 420, 1, null, [793 + cos(t * 5) * 2.5, 384 + sin(t * 5) * 2.5], [782, 366]);
@@ -154,6 +170,7 @@ function building(t) {
   pose("painter", 930, 530, -1, null, grip, [921, grip[1] + 7]);
   parts.pole.setAttribute("d", `M923 ${grip[1] + 8}L894 ${roll}`); move("roller", `translate(0 ${roll - 464})`);
   if (walls) { roof(t); for (const w of masons) build(w, t); }
+  core(t);
   document.getElementById("blades").setAttribute("transform", `scale(${cos(t * 7)} 1)`);
 }
 

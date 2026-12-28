@@ -195,7 +195,7 @@ header .btn,.hero .btn{border-radius:0;font-family:inherit;background:var(--yell
  .hero .g1,.hero .g2,.hero .g3{display:none}
  .quote{grid-area:1/2/3/3;align-self:start;margin-top:20px;padding:22px 24px 24px}
 }
-@media(max-width:700px){.tag[href="#s-building"]{left:62%!important;top:41%!important}.tag[href="#s-layout"]{left:43%!important;top:18%!important}.tag[href="#s-civil"]{left:65%!important;top:18%!important}.tag[href="#s-electrical"]{left:62%!important;top:53%!important}.tag[href="#s-interior"]{left:62%!important;top:65%!important}}
+@media(max-width:700px){.tag[href="#s-building"]{left:62%!important;top:41%!important}.tag[href="#s-layout"]{left:43%!important;top:18%!important}.tag[href="#s-core"]{left:39%!important;top:41%!important}.tag[href="#s-civil"]{left:65%!important;top:18%!important}.tag[href="#s-electrical"]{left:62%!important;top:53%!important}.tag[href="#s-interior"]{left:62%!important;top:65%!important}}
 
 /* One style for the whole page */
 h1,h2{font-weight:600;font-stretch:118%;letter-spacing:-.03em}h2{font-size:clamp(30px,3.3vw,46px)}h3{font-size:21px}
