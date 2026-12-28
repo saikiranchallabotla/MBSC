@@ -122,10 +122,18 @@ const plays = {
     };
   },
   house: () => t => {
+    // the electrician screws the wires in, the light comes on, and he points at it
+    const u = t % 9, on = u > 5 ? 1 : 0, point = keys(u, [[0, 0], [5.1, 0], [5.6, 1], [8, 1], [8.6, 0], [9.001, 0]])[0], twist = on ? 0 : sin(t * 9) * 2.5;
+    const hand = [124 + 12 * point, 280 + twist - 48 * point];
+    pose("electrician2", 154, 372, -1, null, hand, [118 + 14 * point, 291 + 12 * point]);
+    move("screw", `translate(${12 * point} ${twist - 48 * point})`); parts.screw.setAttribute("opacity", point > .3 ? 0 : 1);
+    parts.spark.setAttribute("opacity", !on && sin(t * 17) + sin(t * 5.3) > .9 ? 1 : 0);
+    parts.live.setAttribute("stroke-dashoffset", -t * 60); parts.live.setAttribute("opacity", on);
+    parts.bulb.setAttribute("fill", on ? "#ffc21a" : "#cfc7ba");
     move("camera", `rotate(${sin(t * .9) * 11} 484 178)`); parts.led.setAttribute("opacity", t % 1.2 < .6 ? 1 : .15);
     move("fan", `rotate(${t * 300} 57 340)`);
     move("air", `translate(${sin(t * 3) * 3} ${(t * 12) % 14})`); parts.air.setAttribute("opacity", 1 - (t * 12) % 14 / 16);
-    parts.flow.setAttribute("stroke-dashoffset", -t * 60); parts.beam.setAttribute("opacity", .5 + sin(t * 1.6) * .16);
+    parts.flow.setAttribute("stroke-dashoffset", -t * 60); parts.beam.setAttribute("opacity", on ? .62 + sin(t * 3) * .06 : 0);
   },
   outdoor() {
     const fumes = bits("dust", 5, "#fff", "circle"), soil = bits("soil", 9, "#7d2814", "path");

@@ -31,11 +31,12 @@ function el(tag, props = {}, ...kids) {
   return node;
 }
 const tenDigits = s => String(s || "").replace(/\D/g, "").slice(-10);
-// The owner chooses in the owner area how customers may reach them. Until then both ways are open.
-const ways = () => site.contact.by && site.contact.by.length ? site.contact.by : ["whatsapp", "email"];
-const whatsapp = () => ways().includes("whatsapp") ? tenDigits(site.contact.whatsapp || site.contact.phone) : "";
-const mailbox = () => ways().includes("email") ? site.contact.email || "" : "";
-const waLink = text => whatsapp() && `https://wa.me/91${whatsapp()}?text=` + encodeURIComponent(text);
+// The owner chooses in the owner area how customers may reach them: WhatsApp, unless they add email.
+// The page never gets the WhatsApp number, only whether there is one. The server opens the chat (/api/wa).
+const ways = () => site.contact.by && site.contact.by.length ? site.contact.by : ["whatsapp"];
+const whatsapp = () => ways().includes("whatsapp") && !!site.contact.whatsapp;
+const mailbox = () => ways().includes("email") || !whatsapp() ? site.contact.email || "" : "";
+const waLink = text => whatsapp() && "/api/wa?text=" + encodeURIComponent(text);
 const mailLink = text => mailbox() && `mailto:${mailbox()}?subject=${encodeURIComponent("Work enquiry")}&body=` + encodeURIComponent(text);
 
 // WhatsApp or email: the customer picks one, and only that field is asked. p is "q", "p" or "f" (the full form).
@@ -43,12 +44,11 @@ const byOf = p => $(p + "-by").querySelector("input:checked").value;
 function askBy(p) {
   const by = byOf(p), k = p === "f" ? "" : p + "-";
   for (const [id, on] of [["tel", by === "whatsapp"], ["email", by === "email"]]) { const f = $(k + id); f.disabled = !on; f.parentNode.hidden = !on; }
-  if (p === "f") $("send").textContent = by === "email" ? "Send by email" : "Send on WhatsApp";
+  if (p === "f") $("send").textContent = by === "email" ? "Send by email" : whatsapp() ? "Send on WhatsApp" : "Send enquiry";
 }
 function drawWays() {
   for (const p of ["q", "p", "f"]) {
-    // The full form is sent straight from the customer's own app, so it offers only what can be reached
-    const open = p === "f" ? [whatsapp() && "whatsapp", mailbox() && "email"].filter(Boolean) : ways();
+    const open = ways();
     const radios = [...$(p + "-by").querySelectorAll("input")];
     $(p + "-by").hidden = open.length < 2;
     if (open.length && !open.includes(byOf(p))) radios.find(r => open.includes(r.value)).checked = true;
@@ -60,18 +60,34 @@ for (const p of ["q", "p", "f"]) $(p + "-by").addEventListener("change", () => {
   for (const id of ["tel", "email"]) $((p === "f" ? "" : p + "-") + id).parentNode.style.animation = "none"; // the other field is there at once
 });
 
+// A long email address gets smaller letters instead of a second line
+function oneLine() {
+  for (const a of document.querySelectorAll("#info a:not(.chat)")) {
+    a.style.fontSize = "";
+    const room = a.parentNode.clientWidth, full = a.offsetWidth;
+    if (room && full > room) a.style.fontSize = Math.floor(parseFloat(getComputedStyle(a).fontSize) * room / full * 10) / 10 + "px";
+  }
+}
+addEventListener("resize", oneLine);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(oneLine);
+
 function drawContact() {
   const { phone, address } = site.contact, email = mailbox(), wa = whatsapp(), info = $("info"), quick = $("quick");
   info.replaceChildren();
   const add = (label, text, href) => text && info.append(el("dt", {}, label), el("dd", {}, href ? el("a", { href }, text) : text));
   add("Phone", phone, "tel:+91" + tenDigits(phone));
-  if (wa) info.append(el("dt", {}, "WhatsApp"), el("dd", {}, el("a", { href: "https://wa.me/91" + wa }, "Message us"))); // the number itself is not written on the page
+  if (wa) {
+    const chat = el("a", { className: "btn chat", href: waLink("Hello MBSC Constructions, I have an enquiry."), target: "_blank", rel: "noopener" });
+    chat.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.300 14.700l-.4-.2-2.700.7.7-2.600-.2-.4A8 8 0 0 1 12 4zM8.700 7.500c-.3 0-.7.1-1 .5-.4.4-1.100 1-1.100 2.400s1 2.700 1.200 2.900c.1.200 2 3.100 4.900 4.200 2.400 1 2.900.8 3.400.7.600 0 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400l-.6-.4-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.200-.3.200-.6.100a7 7 0 0 1-3.500-3.100c-.1-.3 0-.4.1-.6l.6-.8c.1-.2.1-.3 0-.5l-.9-2.100c-.2-.6-.5-.6-.7-.6z"/></svg>Chat on WhatsApp';
+    info.append(el("dt", {}, "WhatsApp"), el("dd", {}, chat));
+  }
   add("Email", email, "mailto:" + email);
   add("Office", address);
   drawWays();
+  oneLine();
   quick.replaceChildren();
   if (phone) quick.append(el("a", { className: "btn", href: "tel:+91" + tenDigits(phone) }, "Call"));
-  if (wa && phone) quick.append(el("a", { className: "btn line", href: "https://wa.me/91" + wa }, "WhatsApp"));
+  if (wa && phone) quick.append(el("a", { className: "btn line", href: waLink("Hello MBSC Constructions, I have an enquiry.") }, "WhatsApp"));
   quick.hidden = !quick.children.length;
   document.body.classList.toggle("quick", !quick.hidden);
 }
@@ -231,18 +247,29 @@ $("more").addEventListener("click", () => { showAll(true); chips[FIRST].firstChi
 $("form").addEventListener("input", () => {
   try { sessionStorage.setItem("enquiry3", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.type === "checkbox" ? f.checked : f.value])))); } catch {}
 });
-$("form").addEventListener("submit", e => {
+let formId = crypto.randomUUID();
+$("form").addEventListener("submit", async e => {
   e.preventDefault();
   const picked = fields.filter(f => f.type === "checkbox" && f.checked).map(f => f.value).join(", ");
   const text = ["Hello MBSC Constructions,", picked && "Work needed: " + picked, "Name: " + $("name").value, byOf("f") === "email" ? "Email: " + $("email").value : "Phone: " + $("tel").value,
     $("place").value && "Site: " + $("place").value, $("note").value && "Details: " + $("note").value].filter(Boolean).join("\n");
-  const href = waLink(text), mail = mailbox();
-  if (mail && byOf("f") === "email") {
-    location.href = mailLink(text);
-    $("out").textContent = `Your email app should open with this message. If it does not, please send it to ${mail}:\n\n` + text;
-  } else if (!href) $("out").textContent = "Not sent: our contact details are not available right now. Your message was:\n\n" + text;
-  else if (window.previewApi) $("out").replaceChildren(el("a", { href, target: "_blank" }, "Open WhatsApp to send this message"), "\n\n" + text);
-  else location.href = href;
+  const by = byOf("f"), href = by === "email" ? mailLink(text) : waLink(text), out = $("out"), button = $("send"), say = (...x) => out.replaceChildren(el("h3", {}, "We have your request"), ...x);
+  if (window.previewApi) return say(el("p", {}, "This is a trial copy, so nothing is sent."));
+  button.disabled = true;
+  // It is stored for the owner first, then the customer's WhatsApp or email opens with the same text
+  try {
+    await api("POST", "enquiry", { id: formId, kind: "form", name: $("name").value.trim(), phone: by === "email" ? "" : $("tel").value, email: by === "email" ? $("email").value : "", by, jobs: fields.filter(f => f.type === "checkbox" && f.checked).map(f => f.value), place: $("place").value, note: $("note").value });
+    formId = crypto.randomUUID();
+    const app = by === "email" ? "your email" : "WhatsApp";
+    say(el("p", {}, href ? `Now ${app} opens with your details. Press send there, so our team sees them at once.` : `Thank you. Our team will ${by === "email" ? "write to " + $("email").value : "message you on WhatsApp at " + $("tel").value}.`),
+      ...(href ? [el("a", { className: "btn", href }, "Open " + app)] : []));
+    if (href) location.href = href;
+  } catch (err) {
+    if (err.field && $(err.field)) $(err.field).focus();
+    const other = href || (mailbox() && mailLink(text));
+    out.replaceChildren(el("p", {}, "Not sent. " + (err.status ? err.message : "Please check your internet connection and try again.")), ...(other && !err.field ? [el("a", { href: other }, href && by !== "email" ? "Or send it on WhatsApp" : "Or write to " + mailbox())] : []));
+  }
+  button.disabled = false;
 });
 
 // The owner area opens at #owner. Its code loads only then.

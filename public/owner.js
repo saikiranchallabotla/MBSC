@@ -162,12 +162,17 @@ function drawDesk(editing) {
   // Contact details
   const c = site.contact, csay = status();
   const inp = (id, value, type = "text") => el("input", { id: "c" + id, type, maxLength: 200, value: value || "" });
-  const cp = inp("phone", c.phone, "tel"), cw = inp("whatsapp", c.whatsapp, "tel"), ce = inp("email", c.email, "email"), ca = inp("address", c.address);
+  const cp = inp("phone", c.phone, "tel"), cw = inp("whatsapp", "", "tel"), ce = inp("email", c.email, "email"), ca = inp("address", c.address);
+  // The number is kept private, so it is asked from the server only here
+  const known = window.previewApi ? Promise.resolve({ contact: c }) : api("GET", "contact");
+  cw.disabled = true;
+  known.then(d => { cw.value = d.contact.whatsapp || ""; cw.disabled = false; }).catch(err => failed(csay, err));
   const way = (id, text) => el("label", {}, el("input", { type: "checkbox", id: "by-" + id, checked: ways().includes(id) }), el("span", {}, text));
   const byWa = way("whatsapp", "WhatsApp"), byMail = way("email", "Email");
   const contact = el("form", { className: "box full", id: "reach", async onsubmit(e) {
     e.preventDefault();
     const by = [byWa, byMail].map(x => x.firstChild).filter(x => x.checked).map(x => x.id.slice(3));
+    if (cw.disabled) return tell(csay, "Please wait a moment and try again.", true);
     if (!by.length) return tell(csay, "Choose WhatsApp, email or both.", true);
     if (by.includes("whatsapp") && !cw.value && !cp.value) { cw.focus(); return tell(csay, "Write your WhatsApp number, or untick WhatsApp.", true); }
     if (by.includes("email") && !ce.value) { ce.focus(); return tell(csay, "Write your email, or untick Email.", true); }
@@ -176,7 +181,7 @@ function drawDesk(editing) {
     catch (err) { failed(csay, err); }
   } }, el("h3", { className: "wide" }, "How customers contact you"),
     el("fieldset", { className: "wide" }, el("legend", {}, "Receive enquiries by"), el("div", { className: "chips" }, byWa, byMail)),
-    field("Your WhatsApp number", cw), field("Your email", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), csay,
+    field("Your WhatsApp number (not shown on the website)", cw), field("Your email", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), csay,
     el("div", { className: "wide" }, el("button", { className: "btn" }, "Save details")));
 
   $("owner").replaceChildren(el("div", { className: "in" },

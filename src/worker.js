@@ -14,7 +14,7 @@ export default {
     // One address for everyone: the old and www addresses lead to the main one
     if (url.hostname === "www." + MAIN || url.hostname.endsWith(".workers.dev") || (req.headers.get("cf-visitor") || "").includes('"http"')) return Response.redirect(`https://${MAIN}${url.pathname}${url.search}`, 301);
     // Tells search engines which page to read, using whatever address the site is on
-    if (url.pathname === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/login\nSitemap: ${url.origin}/sitemap.xml\n`);
+    if (url.pathname === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/login\nDisallow: /api/wa\nSitemap: ${url.origin}/sitemap.xml\n`);
     if (url.pathname === "/sitemap.xml") return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url></urlset>`, { headers: { "content-type": "application/xml" } });
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     const photo = req.method === "GET" && url.pathname.startsWith("/api/photo/");
@@ -78,6 +78,12 @@ export class Store extends DurableObject {
   }
   setMain(id) { this.sql.exec("INSERT INTO settings VALUES('main', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", id); }
 
+  waNumber(c) {
+    if (c.by && !c.by.includes("whatsapp")) return "";
+    const n = String(c.whatsapp || c.phone || "").replace(/\D/g, "").slice(-10);
+    return n.length === 10 ? "91" + n : "";
+  }
+
   // A visitor's enquiry. It is confirmed only after it is stored.
   async enquire(req) {
     if (Number(req.headers.get("content-length")) > 2e4) return no(413, "This message is too long.");
@@ -85,12 +91,12 @@ export class Store extends DurableObject {
     if (!b || typeof b !== "object") return no(400, "Nothing was sent.");
     if (b.website) return json({ ok: true }); // a field people cannot see: only spam programs fill it
     const text = (k, max) => String(b[k] ?? "").trim().slice(0, max), wrong = (field, error) => json({ error, field }, 400);
-    const e = { kind: ["visit", "window"].includes(b.kind) ? b.kind : "callback", name: text("name", 80), phone: text("phone", 20), jobs: (Array.isArray(b.jobs) ? b.jobs : []).slice(0, 10).map(j => String(j).slice(0, 60)),
+    const e = { kind: ["visit", "window", "form"].includes(b.kind) ? b.kind : "callback", name: text("name", 80), phone: text("phone", 20), jobs: (Array.isArray(b.jobs) ? b.jobs : []).slice(0, 10).map(j => String(j).slice(0, 60)),
       place: text("place", 120), project: text("project", 120), email: text("email", 200), by: b.by === "email" ? "email" : "whatsapp", note: text("note", 2000) };
     if (e.name.length < 2) return wrong("name", "Please write your name.");
     if (e.by === "email") { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return wrong("email", "Please write your email."); }
     else if (!/^\d{10,15}$/.test(e.phone.replace(/[\s()+.-]/g, ""))) return wrong("tel", "Please write a phone number with at least 10 digits.");
-    if (!e.place && e.kind !== "window") return wrong("place", "Please write the area where the work is.");
+    if (!e.place && e.kind !== "window" && e.kind !== "form") return wrong("place", "Please write the area where the work is.");
     const now = Date.now(), id = /^[0-9a-f-]{36}$/.test(b.id) ? b.id : crypto.randomUUID(), data = JSON.stringify(e);
     // The same enquiry sent twice is kept once
     if (this.sql.exec("SELECT 1 FROM enquiries WHERE id = ? OR (data = ? AND made > ?)", id, data, now - HOUR).toArray().length) return json({ ok: true });
@@ -108,11 +114,22 @@ export class Store extends DurableObject {
     if (go === "GET site") {
       const contact = this.sql.exec("SELECT v FROM settings WHERE k = 'contact'").toArray()[0];
       const main = this.mainId();
-      return json({ contact: contact ? JSON.parse(contact.v) : {}, works: this.sql.exec("SELECT id, data FROM works ORDER BY id = ? DESC, made DESC", main || "").toArray().map(r => ({ ...JSON.parse(r.data), id: r.id, main: r.id === main })) });
+      const c = contact ? JSON.parse(contact.v) : {};
+      // The WhatsApp number is private: visitors only learn that there is one
+      return json({ contact: { ...c, whatsapp: !!this.waNumber(c) }, works: this.sql.exec("SELECT id, data FROM works ORDER BY id = ? DESC, made DESC", main || "").toArray().map(r => ({ ...JSON.parse(r.data), id: r.id, main: r.id === main })) });
     }
     if (go === "GET photo") {
       const row = this.sql.exec("SELECT data FROM photos WHERE id = ?", id || "").toArray()[0];
       return row ? new Response(row.data, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } }) : no(404, "Photo not found.");
+    }
+    if (go === "GET wa") { // opens a chat with the owner, with the visitor's text already written
+      const contact = this.sql.exec("SELECT v FROM settings WHERE k = 'contact'").toArray()[0], n = contact && this.waNumber(JSON.parse(contact.v));
+      return new Response(null, { status: 302, headers: { location: n ? `https://wa.me/${n}?text=${encodeURIComponent((url.searchParams.get("text") || "").slice(0, 3000))}` : "/#contact", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+    }
+    if (go === "GET contact") {
+      if (!await this.isOwner(req)) return no(401, "Please sign in.");
+      const contact = this.sql.exec("SELECT v FROM settings WHERE k = 'contact'").toArray()[0];
+      return json({ contact: contact ? JSON.parse(contact.v) : {} });
     }
     if (go === "GET me") return json({ owner: await this.isOwner(req) });
 
@@ -152,7 +169,7 @@ export class Store extends DurableObject {
     if (!body || typeof body !== "object") return no(400, "Nothing to save.");
     const text = (k, max) => String(body[k] ?? "").trim().slice(0, max);
     if (go === "PUT contact") {
-      const by = ["whatsapp", "email"].filter(w => !Array.isArray(body.by) || body.by.includes(w));
+      const by = Array.isArray(body.by) ? ["whatsapp", "email"].filter(w => body.by.includes(w)) : ["whatsapp"];
       if (!by.length) return no(400, "Choose WhatsApp, email or both.");
       const c = JSON.stringify({ by, phone: text("phone", 20), whatsapp: text("whatsapp", 20), email: text("email", 200), address: text("address", 200) });
       this.sql.exec("INSERT INTO settings VALUES('contact', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", c);
