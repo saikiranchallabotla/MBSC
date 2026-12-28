@@ -18,9 +18,14 @@ export default {
     if (url.pathname === "/sitemap.xml") return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url></urlset>`, { headers: { "content-type": "application/xml" } });
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     const photo = req.method === "GET" && url.pathname.startsWith("/api/photo/");
-    const key = url.origin + url.pathname;
+    const hd = url.search === "?hd", key = url.origin + url.pathname + (hd ? "?hd" : "");
     if (photo) { const hit = await caches.default.match(key); if (hit) return hit; }
-    const res = await env.STORE.get(env.STORE.idFromName("main")).fetch(req);
+    let res = await env.STORE.get(env.STORE.idFromName("main")).fetch(req);
+    // Some small photos have a sharper copy in public/photos. The owner's own photo stays stored as it was.
+    if (photo && hd && res.ok) {
+      const sharp = await env.ASSETS.fetch(new Request(`${url.origin}/photos/${url.pathname.slice(11)}.jpg`));
+      if (sharp.ok && sharp.headers.get("content-type") === "image/jpeg") res = new Response(sharp.body, { headers: res.headers });
+    }
     if (photo && res.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
     return res;
   }

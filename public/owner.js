@@ -28,7 +28,7 @@ function drawLogin(message = "") {
 async function shrink(file) {
   let bmp;
   try { bmp = await createImageBitmap(file); } catch { throw new Error(`"${file.name}" could not be opened. Please use a JPG or PNG photo.`); }
-  for (let side = 1600, q = .82; ; side *= .8, q -= .05) {
+  for (let side = 2200, q = .86; ; side *= .8, q -= .05) {
     const k = Math.min(1, side / Math.max(bmp.width, bmp.height));
     const c = el("canvas", { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
     const g = c.getContext("2d");

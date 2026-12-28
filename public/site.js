@@ -5,7 +5,7 @@ const JOBS = ["Building construction", "Interior design", "Civil works", "Disman
   "Steel works", "Plumbing", "Solar and AC", "CCTV and fire safety", "Tiles and granite", "Windows and doors", "Roads and paving", "Sumps and septic tanks", "Borewells and gardens"];
 const FIRST = 8; // services shown in the enquiry form before "Show all services"
 // Every project is shown in this order. A project without stages counts as finished photos only.
-const SLIDE = 2000, REST = 6000; // time on each photo, and the wait after someone moves the photos by hand
+const SLIDE = 3000, REST = 6000; // time on each photo, and the wait after someone moves the photos by hand
 const STAGES = [["before", "Before"], ["planning", "Planning"], ["execution", "Execution"], ["final", "Final"]];
 const stagesOf = w => Object.fromEntries(STAGES.map(([key]) => [key, [...(w.stages ? w.stages[key] || [] : key === "final" ? w.photos || [] : [])]]));
 const coverOf = w => { const s = stagesOf(w); return (s.final[0] || s.execution[0] || s.planning[0] || s.before[0]); };
@@ -22,7 +22,7 @@ const api = window.previewApi || (async (method, path, body) => {
   if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong. Please try again."), { status: res.status, field: data.field });
   return data;
 });
-const photoUrl = id => window.previewPhoto ? window.previewPhoto(id) : "/api/photo/" + id;
+const photoUrl = id => window.previewPhoto ? window.previewPhoto(id) : `/api/photo/${id}?hd`;
 
 // el("a", {href}, child, child): text is always added as text, never as HTML
 function el(tag, props = {}, ...kids) {
@@ -89,30 +89,29 @@ const seen = new IntersectionObserver(list => list.forEach(e => e.target.onSeen(
 function projectCard(w) {
   const shots = shotsOf(w);
   let at = moving ? 0 : Math.max(0, shots.findIndex(s => s.id === coverOf(w))), timer, onScreen = false;
-  const track = el("div", { className: "track" }, ...shots.map(s => el("img", { alt: "", loading: "lazy" })));
-  const load = i => { const img = track.children[i]; if (!img.src) img.src = photoUrl(shots[i].id); return img; };
-  const label = el("span", {});
-  const draw = jump => {
+  const track = el("div", { className: "track" }, ...shots.map(s => el("div", {}, el("img", { alt: "" }), el("span", {}, s.name))));
+  const load = i => { const img = track.children[i].firstChild; if (!img.src) img.src = photoUrl(shots[i].id); return img; };
+  const draw = () => {
     load(at);
-    track.style.transition = jump ? "none" : "";
-    track.style.transform = `translateX(${-100 * at}%)`;
-    label.textContent = shots[at].name;
+    const old = track.querySelector(".on");
+    track.querySelector(".was")?.classList.remove("was");
+    old?.classList.replace("on", "was");
+    track.children[at].classList.add("on");
   };
   const tick = () => {
     clearTimeout(timer);
     if (!onScreen || !moving || shots.length < 2 || !card.isConnected) return;
     const next = (at + 1) % shots.length, img = load(next);
-    img.loading = "eager";
     timer = setTimeout(() => {
-      if (!document.hidden && !$("view").open && img.complete) { at = next; draw(!next); }
+      if (!document.hidden && !$("view").open && img.complete) { at = next; draw(); }
       tick();
     }, SLIDE);
   };
-  const card = el("button", { type: "button", onclick: () => doubleClick() || openWork(w) }, el("div", { className: "ph" }, track, label),
+  const card = el("button", { type: "button", onclick: () => doubleClick() || openWork(w) }, el("div", { className: "ph" }, track),
     el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", { className: "note" }, w.note) : null, el("b", {}, "View project")));
   card.onSeen = on => { if (on !== onScreen) { onScreen = on; tick(); } };
   card.restart = tick;
-  draw(true);
+  draw();
   return card;
 }
 $("still").textContent = moving ? "Pause photos" : "Play photos";
@@ -127,20 +126,33 @@ function openWork(w) {
   const shots = shotsOf(w);
   const steps = STAGES.filter(([key]) => shots.some(s => s.key === key));
   const reel = el("div", { className: "reel", tabIndex: 0 }, ...shots.map((s, i) =>
-    el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name}, photo ${s.i + 1}` })));
+    el("div", {}, el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name}, photo ${s.i + 1}`, onload() { this.parentNode.style.setProperty("--photo", `url("${this.src}")`); } }))));
+  const film = el("div", { className: "film" }, reel);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let at = 0;
-  const show = (i, behavior = "smooth") => { if (shots[i]) reel.scrollTo({ left: i * reel.clientWidth, behavior }); };
+  // The next photo appears under a copy of the old one, which fades away. A finger can still swipe.
+  const show = i => {
+    if (!shots[i]) return;
+    film.querySelector(".old")?.remove();
+    if (!calm && i !== at) {
+      const old = el("div", { className: "reel old", ariaHidden: "true" }, reel.children[at].cloneNode(true));
+      old.querySelector("img").alt = "";
+      film.append(old);
+      old.animate({ opacity: [1, 0] }, { duration: 700, easing: "ease", fill: "forwards" }).onfinish = () => old.remove();
+    }
+    reel.scrollTo({ left: i * reel.clientWidth, behavior: "instant" });
+  };
 
   // Photos move on by themselves, and start again from the first after the last
   let timer, playing = shots.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = ms => { clearTimeout(timer); if (playing) timer = setTimeout(slide, ms); };
   const slide = () => {
     if (!$("view").open || !reel.isConnected) return;
-    const next = (at + 1) % shots.length, img = reel.children[next];
+    const next = (at + 1) % shots.length, img = reel.children[next].firstChild;
     img.loading = "eager";
     if (document.hidden || !img.complete) return wait(300);
-    show(next, next ? "smooth" : "instant");
-    wait(SLIDE + (next ? 500 : 0));
+    show(next);
+    wait(SLIDE + 700);
   };
   const hand = i => { show(i); wait(REST); };
   for (const e of ["pointerdown", "touchstart", "wheel"]) reel.addEventListener(e, () => wait(REST), { passive: true });
@@ -160,7 +172,7 @@ function openWork(w) {
   const row = el("div", { className: "row" });
   if (shots.length > 1) row.append(prev, next, play);
   row.append(el("button", { className: "btn", type: "button", onclick: () => $("view").close() }, "Close"));
-  $("view").replaceChildren(...(steps.length > 1 ? [tabs] : []), reel, el("div", { className: "cap" }, where, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
+  $("view").replaceChildren(...(steps.length > 1 ? [tabs] : []), film, el("div", { className: "cap" }, where, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
   $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); hand(at + (e.key === "ArrowRight" ? 1 : -1)); } };
   $("view").showModal();
   mark();
