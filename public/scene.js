@@ -12,7 +12,7 @@ for (const svg of document.querySelectorAll("svg")) if (svg.querySelector("[data
 
 function bringToLife(svg) {
 const parts = {}, men = {};
-const make = (name, attrs, into) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); into?.append(e); return e; };
+const make = (name, attrs, into) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (into) into.append(e); return e; };
 const move = (name, value) => parts[name].setAttribute("transform", value);
 const { sin, cos, PI, abs, min, max, hypot } = Math;
 for (const e of svg.querySelectorAll("[data-a]")) parts[e.dataset.a] = e;

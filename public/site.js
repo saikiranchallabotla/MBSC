@@ -32,7 +32,7 @@ function el(tag, props = {}, ...kids) {
 }
 const tenDigits = s => String(s || "").replace(/\D/g, "").slice(-10);
 // The owner chooses in the owner area how customers may reach them. Until then both ways are open.
-const ways = () => site.contact.by?.length ? site.contact.by : ["whatsapp", "email"];
+const ways = () => site.contact.by && site.contact.by.length ? site.contact.by : ["whatsapp", "email"];
 const whatsapp = () => ways().includes("whatsapp") ? tenDigits(site.contact.whatsapp || site.contact.phone) : "";
 const mailbox = () => ways().includes("email") ? site.contact.email || "" : "";
 const waLink = text => whatsapp() && `https://wa.me/91${whatsapp()}?text=` + encodeURIComponent(text);
@@ -113,6 +113,8 @@ const shotsOf = w => STAGES.flatMap(([key, name]) => stagesOf(w)[key].map((id, i
 // A project's card. Its photos move by themselves while the card is on screen.
 let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seen = new IntersectionObserver(list => list.forEach(e => e.target.onSeen(e.intersectionRatio >= .5)), { threshold: [0, .5] });
+// The card shows the start of the description. The whole of it is in the project itself.
+const brief = s => s.length <= 170 ? s : s.slice(0, 160).replace(/[\s,.;:–-]*\s\S*$/, "") + "…";
 function projectCard(w) {
   const shots = shotsOf(w);
   let at = moving ? 0 : Math.max(0, shots.findIndex(s => s.id === coverOf(w))), timer, onScreen = false;
@@ -121,8 +123,8 @@ function projectCard(w) {
   const draw = () => {
     load(at);
     const old = track.querySelector(".on");
-    track.querySelector(".was")?.classList.remove("was");
-    old?.classList.replace("on", "was");
+    track.querySelectorAll(".was").forEach(x => x.classList.remove("was"));
+    if (old) { old.classList.remove("on"); old.classList.add("was"); }
     track.children[at].classList.add("on");
   };
   const tick = () => {
@@ -135,7 +137,7 @@ function projectCard(w) {
     }, SLIDE);
   };
   const card = el("button", { type: "button", onclick: () => doubleClick() || openWork(w) }, el("div", { className: "ph" }, track),
-    el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", { className: "note" }, w.note) : null, el("b", {}, "View project")));
+    el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", { className: "note" }, brief(w.note)) : null, el("b", {}, "View project")));
   card.onSeen = on => { if (on !== onScreen) { onScreen = on; tick(); } };
   card.restart = tick;
   draw();
@@ -160,7 +162,7 @@ function openWork(w) {
   // The next photo appears under a copy of the old one, which fades away. A finger can still swipe.
   const show = i => {
     if (!shots[i]) return;
-    film.querySelector(".old")?.remove();
+    film.querySelectorAll(".old").forEach(x => x.remove());
     if (!calm && i !== at) {
       const old = el("div", { className: "reel old", ariaHidden: "true" }, reel.children[at].cloneNode(true));
       old.querySelector("img").alt = "";
@@ -251,10 +253,10 @@ function route() {
   $("top").hidden = owner;
   $("owner").hidden = !owner;
   if (owner) {
-    ownerCode ||= new Promise((ok, no) => document.body.append(el("script", { src: "owner.js", onload: ok, onerror: no })));
+    ownerCode = ownerCode || new Promise((ok, no) => document.body.append(el("script", { src: "owner.js", onload: ok, onerror: no })));
     ownerCode.then(() => openOwner());
     scrollTo(0, 0);
-  } else if (was && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } else if (was && location.hash.length > 1) { const to = $(location.hash.slice(1)); if (to) to.scrollIntoView(); }
 }
 addEventListener("hashchange", route);
 loadSite().catch(() => {}).then(route);
@@ -290,8 +292,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // On small screens each service is one line that opens when it is tapped
 {
-  const small = matchMedia("(max-width: 820px)"), jobs = [...document.querySelectorAll(".job")];
-  const set = (job, on) => { job.classList.toggle("shown", on); job.querySelector("button")?.setAttribute("aria-expanded", on); };
+  const small = matchMedia("(max-width: 960px)"), jobs = [...document.querySelectorAll(".job")];
+  const set = (job, on) => { job.classList.toggle("shown", on); const b = job.querySelector("button"); if (b) b.setAttribute("aria-expanded", on); };
   const arrange = () => jobs.forEach(job => {
     const h = job.querySelector("h3"), b = h.querySelector("button");
     job.classList.toggle("fold", small.matches);
@@ -349,7 +351,8 @@ function leadForm(form, p) {
   f("job").append(el("option", { value: "" }, "Help me choose"), ...JOBS.map(j => el("option", {}, j)));
   let id = crypto.randomUUID(); // the same for every try of one request, so it is stored once
   const mistake = (input, text) => {
-    $(input.id + "-wrong")?.remove();
+    const last = $(input.id + "-wrong");
+    if (last) last.remove();
     input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby");
     if (!text) return;
     input.after(el("span", { id: input.id + "-wrong", className: "wrong" }, text));
@@ -360,7 +363,7 @@ function leadForm(form, p) {
     e.preventDefault();
     const by = byOf(p), v = k => f(k) && !f(k).disabled ? f(k).value.trim() : "";
     const checks = [["name", v("name").length < 2, "Please write your name."], ["tel", by === "whatsapp" && !/^\d{10,15}$/.test(v("tel").replace(/[\s()+.-]/g, "")), "Please write 10 digits."], ["place", !v("place"), "Please write the area."],
-      ["email", by === "email" && (!v("email") || !f("email").validity.valid), "Please write your email."], ["yes", !f("yes")?.checked, "Please tick this so we can contact you."]].filter(([k]) => f(k));
+      ["email", by === "email" && (!v("email") || !f("email").validity.valid), "Please write your email."], ["yes", !(f("yes") || {}).checked, "Please tick this so we can contact you."]].filter(([k]) => f(k));
     checks.forEach(([k, bad, text]) => mistake(f(k), bad && text));
     const wrong = checks.find(c => c[1]);
     if (wrong) return f(wrong[0]).focus();
@@ -403,7 +406,7 @@ leadForm($("popform"), "p");
 {
   const WAIT = 10, pop = $("pop");
   let seconds = document.documentElement.classList.contains("opening") ? -4 : 0; // the opening is not counted
-  const busy = () => $("view").open || $("nav").classList.contains("open") || location.hash === "#owner" || document.activeElement?.matches("input,textarea,select");
+  const busy = () => $("view").open || $("nav").classList.contains("open") || location.hash === "#owner" || (document.activeElement && document.activeElement.matches("input,textarea,select"));
   const writing = () => asked || [...document.querySelectorAll("#quote input:not([type=radio]),#form :is([type=tel],[type=email]),#form textarea,#name")].some(x => x.value);
   const clock = setInterval(() => {
     if (writing()) return clearInterval(clock);
