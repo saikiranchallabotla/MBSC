@@ -156,11 +156,13 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
  <form id="quote" class="quote" novalidate>
   <h2>Contact us</h2>
   <label class="f">Your name<input id="q-name" autocomplete="name" maxlength="80" required></label>
-  <label class="f">Phone number<input id="q-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
+  <label class="f">WhatsApp number<input id="q-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
+  <label class="f" hidden>Your email<input id="q-email" type="email" autocomplete="email" maxlength="200" disabled required></label>
+  <fieldset class="wide by" id="q-by"><legend>How should we contact you?</legend><div class="chips"><label><input type="radio" name="q-by" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="q-by" value="email"><span>Email</span></label></div></fieldset>
   <label class="f wide">Which service do you need?<select id="q-job"></select></label>
   <label class="f wide">Where is the site?<input id="q-place" autocomplete="address-level2" maxlength="120" placeholder="Area and town" required></label>
   <label class="trap" aria-hidden="true">Leave this empty<input id="q-website" tabindex="-1" autocomplete="off"></label>
-  <div class="wide ways"><button class="btn" id="q-send">Request a callback</button><button class="more" type="button" id="q-more">Add more details</button></div>
+  <div class="wide ways"><button class="btn" id="q-send">Send enquiry</button><button class="more" type="button" id="q-more">Add more details</button></div>
   <div class="wide out" id="q-out" role="status"></div>
  </form>
 </div>
@@ -323,7 +325,9 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
  <form id="form">
   <fieldset class="wide"><legend>What do you need?</legend><div class="chips" id="chips"></div><button type="button" class="more" id="more">Show all services</button></fieldset>
   <label class="f">Your name<input id="name" autocomplete="name" required></label>
-  <label class="f">Phone number<input id="tel" type="tel" autocomplete="tel" required></label>
+  <label class="f">WhatsApp number<input id="tel" type="tel" autocomplete="tel" maxlength="20" required></label>
+  <label class="f" hidden>Your email<input id="email" type="email" autocomplete="email" maxlength="200" disabled required></label>
+  <fieldset class="wide by" id="f-by"><legend>How should we contact you?</legend><div class="chips"><label><input type="radio" name="f-by" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="f-by" value="email"><span>Email</span></label></div></fieldset>
   <label class="f wide">Site location<input id="place" placeholder="Area and town"></label>
   <label class="f wide">About the work<textarea id="note" rows="3" placeholder="Plot size, number of floors, when you want to start"></textarea></label>
   <div class="wide"><button class="btn" id="send">Send enquiry</button></div>
@@ -339,13 +343,14 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
  <button class="shut" type="button" id="p-shut" aria-label="Close">&times;</button>
  <form id="popform" class="quote" novalidate>
   <h2 id="p-title" tabindex="-1" autofocus>Send an enquiry</h2>
-  <p class="wide">Fill in this form and our team will call you.</p>
+  <p class="wide">Fill in this form and our team will contact you.</p>
   <label class="f">Your name<input id="p-name" autocomplete="name" maxlength="80" required></label>
-  <label class="f">Phone number<input id="p-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
-  <label class="f wide">Email, if you like<input id="p-email" type="email" autocomplete="email" maxlength="200"></label>
+  <label class="f">WhatsApp number<input id="p-tel" type="tel" autocomplete="tel" maxlength="20" required></label>
+  <label class="f" hidden>Your email<input id="p-email" type="email" autocomplete="email" maxlength="200" disabled required></label>
+  <fieldset class="wide by" id="p-by"><legend>How should we contact you?</legend><div class="chips"><label><input type="radio" name="p-by" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="p-by" value="email"><span>Email</span></label></div></fieldset>
   <label class="f wide">Which service do you need?<select id="p-job"></select></label>
   <label class="f wide">Message<textarea id="p-note" rows="3" maxlength="2000"></textarea></label>
-  <label class="wide yes"><input id="p-yes" type="checkbox" required><span>MBSC Constructions may call, message or email me about this enquiry.</span></label>
+  <label class="wide yes"><input id="p-yes" type="checkbox" required><span>MBSC Constructions may contact me about this enquiry.</span></label>
   <label class="trap" aria-hidden="true">Leave this empty<input id="p-website" tabindex="-1" autocomplete="off"></label>
   <button class="btn wide" id="p-send">Connect with us</button>
   <div class="wide out" id="p-out" role="status"></div>

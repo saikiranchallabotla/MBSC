@@ -50,10 +50,19 @@ function drawEnquiries() {
     } catch (err) { failed(say, err); }
   };
   const act = (text, run) => { const b = el("button", { type: "button", async onclick() { b.disabled = true; try { await run(b); await load(); } catch (err) { failed(say, err); } b.disabled = false; } }, text); return b; };
+  // The way the customer asked for comes first
+  const reply = e => {
+    const n = e.phone.replace(/\D/g, ""), to = n.length === 10 ? "91" + n : n.length === 11 && n[0] === "0" ? "91" + n.slice(1) : n;
+    const hello = encodeURIComponent(`Hello ${e.name}, this is MBSC Constructions. Thank you for your enquiry.`), out = [];
+    if (n) out.push(el("a", { className: "btn", href: `https://wa.me/${to}?text=${hello}`, target: "_blank", rel: "noopener" }, "WhatsApp"), el("a", { className: "btn line", href: "tel:+" + to }, "Call"));
+    if (e.email) out.push(el("a", { className: n ? "btn line" : "btn", href: `mailto:${e.email}?subject=${encodeURIComponent("Your enquiry to MBSC Constructions")}&body=${hello}` }, "Email"));
+    return out;
+  };
   const card = e => el("div", { className: "lead-item" + (e.done ? " done" : "") }, el("h4", {}, e.name + (e.done ? " (done)" : "")),
     el("small", {}, new Date(e.made).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })),
-    el("p", {}, el("a", { href: "tel:" + e.phone.replace(/[^\d+]/g, "") }, e.phone)),
-    el("p", {}, [e.kind === "visit" ? "Wants a site visit" : "Wants a call", (e.jobs || []).length && "Work: " + e.jobs.join(", "), e.place && "Site: " + e.place, e.email && "Email: " + e.email, e.project && "Similar to: " + e.project, e.note].filter(Boolean).join("\n")),
+    el("p", {}, e.phone || e.email),
+    el("div", { className: "row" }, ...reply(e)),
+    el("p", {}, [e.by ? `Wants a reply ${e.by === "email" ? "by email" : "on WhatsApp"}` : e.kind === "visit" ? "Wants a site visit" : "Wants a call", (e.jobs || []).length && "Work: " + e.jobs.join(", "), e.place && "Site: " + e.place, e.phone && e.email && "Email: " + e.email, e.project && "Similar to: " + e.project, e.note].filter(Boolean).join("\n")),
     act(e.done ? "Mark as new" : "Mark as done", () => api("PUT", "enquiries/" + e.id, { done: !e.done })),
     act("Delete", async b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Yes, delete it"; b.disabled = false; return new Promise(() => {}); } await api("DELETE", "enquiries/" + e.id); }));
   box.append(say, list);
@@ -154,12 +163,20 @@ function drawDesk(editing) {
   const c = site.contact, csay = status();
   const inp = (id, value, type = "text") => el("input", { id: "c" + id, type, maxLength: 200, value: value || "" });
   const cp = inp("phone", c.phone, "tel"), cw = inp("whatsapp", c.whatsapp, "tel"), ce = inp("email", c.email, "email"), ca = inp("address", c.address);
-  const contact = el("form", { async onsubmit(e) {
+  const way = (id, text) => el("label", {}, el("input", { type: "checkbox", id: "by-" + id, checked: ways().includes(id) }), el("span", {}, text));
+  const byWa = way("whatsapp", "WhatsApp"), byMail = way("email", "Email");
+  const contact = el("form", { className: "box full", id: "reach", async onsubmit(e) {
     e.preventDefault();
+    const by = [byWa, byMail].map(x => x.firstChild).filter(x => x.checked).map(x => x.id.slice(3));
+    if (!by.length) return tell(csay, "Choose WhatsApp, email or both.", true);
+    if (by.includes("whatsapp") && !cw.value && !cp.value) { cw.focus(); return tell(csay, "Write your WhatsApp number, or untick WhatsApp.", true); }
+    if (by.includes("email") && !ce.value) { ce.focus(); return tell(csay, "Write your email, or untick Email.", true); }
     for (const n of [cp, cw]) if (n.value && tenDigits(n.value).length !== 10) return tell(csay, "Phone numbers need 10 digits.", true);
-    try { await api("PUT", "contact", { phone: cp.value, whatsapp: cw.value, email: ce.value, address: ca.value }); await loadSite(); tell(csay, "Contact details saved."); }
+    try { await api("PUT", "contact", { by, phone: cp.value, whatsapp: cw.value, email: ce.value, address: ca.value }); await loadSite(); tell(csay, "Saved. Customers now see this on the website."); }
     catch (err) { failed(csay, err); }
-  } }, el("h3", { className: "wide" }, "Contact details"), field("Phone", cp, true), field("WhatsApp, if different", cw, true), field("Email", ce, true), field("Office address", ca, true), csay,
+  } }, el("h3", { className: "wide" }, "How customers contact you"),
+    el("fieldset", { className: "wide" }, el("legend", {}, "Receive enquiries by"), el("div", { className: "chips" }, byWa, byMail)),
+    field("Your WhatsApp number", cw), field("Your email", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), csay,
     el("div", { className: "wide" }, el("button", { className: "btn" }, "Save details")));
 
   $("owner").replaceChildren(el("div", { className: "in" },
@@ -167,6 +184,6 @@ function drawDesk(editing) {
       el("a", { className: "btn line", href: "#top" }, "View website"),
       window.previewApi ? null : el("button", { className: "btn", type: "button", async onclick() { await api("POST", "logout").catch(() => {}); drawLogin(); } }, "Sign out")),
     window.previewApi ? el("p", { className: "note" }, "This is a trial copy. What you add here is kept only in this browser, and no password is asked. The live website will ask for your password.") : null,
-    drawEnquiries(),
-    el("div", { className: "cols" }, form, el("div", { className: "side" }, list, contact))));
+    drawEnquiries(), contact,
+    el("div", { className: "cols" }, form, el("div", { className: "side" }, list))));
 }

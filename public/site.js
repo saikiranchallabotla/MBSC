@@ -31,17 +31,41 @@ function el(tag, props = {}, ...kids) {
   return node;
 }
 const tenDigits = s => String(s || "").replace(/\D/g, "").slice(-10);
-const whatsapp = () => tenDigits(site.contact.whatsapp || site.contact.phone);
+// The owner chooses in the owner area how customers may reach them. Until then both ways are open.
+const ways = () => site.contact.by?.length ? site.contact.by : ["whatsapp", "email"];
+const whatsapp = () => ways().includes("whatsapp") ? tenDigits(site.contact.whatsapp || site.contact.phone) : "";
+const mailbox = () => ways().includes("email") ? site.contact.email || "" : "";
+const waLink = text => whatsapp() && `https://wa.me/91${whatsapp()}?text=` + encodeURIComponent(text);
+const mailLink = text => mailbox() && `mailto:${mailbox()}?subject=${encodeURIComponent("Work enquiry")}&body=` + encodeURIComponent(text);
+
+// WhatsApp or email: the customer picks one, and only that field is asked. p is "q", "p" or "f" (the full form).
+const byOf = p => $(p + "-by").querySelector("input:checked").value;
+function askBy(p) {
+  const by = byOf(p), k = p === "f" ? "" : p + "-";
+  for (const [id, on] of [["tel", by === "whatsapp"], ["email", by === "email"]]) { const f = $(k + id); f.disabled = !on; f.parentNode.hidden = !on; }
+  if (p === "f") $("send").textContent = by === "email" ? "Send by email" : "Send on WhatsApp";
+}
+function drawWays() {
+  for (const p of ["q", "p", "f"]) {
+    // The full form is sent straight from the customer's own app, so it offers only what can be reached
+    const open = p === "f" ? [whatsapp() && "whatsapp", mailbox() && "email"].filter(Boolean) : ways();
+    const radios = [...$(p + "-by").querySelectorAll("input")];
+    $(p + "-by").hidden = open.length < 2;
+    if (open.length && !open.includes(byOf(p))) radios.find(r => open.includes(r.value)).checked = true;
+    askBy(p);
+  }
+}
+for (const p of ["q", "p", "f"]) $(p + "-by").addEventListener("change", () => askBy(p));
 
 function drawContact() {
-  const { phone, email, address } = site.contact, wa = whatsapp(), info = $("info"), quick = $("quick");
+  const { phone, address } = site.contact, email = mailbox(), wa = whatsapp(), info = $("info"), quick = $("quick");
   info.replaceChildren();
   const add = (label, text, href) => text && info.append(el("dt", {}, label), el("dd", {}, href ? el("a", { href }, text) : text));
   add("Phone", phone, "tel:+91" + tenDigits(phone));
   if (wa) info.append(el("dt", {}, "WhatsApp"), el("dd", {}, el("a", { href: "https://wa.me/91" + wa }, "Message us"))); // the number itself is not written on the page
   add("Email", email, "mailto:" + email);
   add("Office", address);
-  $("send").textContent = wa ? "Send on WhatsApp" : "Send by email";
+  drawWays();
   quick.replaceChildren();
   if (phone) quick.append(el("a", { className: "btn", href: "tel:+91" + tenDigits(phone) }, "Call"));
   if (wa && phone) quick.append(el("a", { className: "btn line", href: "https://wa.me/91" + wa }, "WhatsApp"));
@@ -190,7 +214,7 @@ async function loadSite() {
 
 // Enquiry form
 $("chips").replaceChildren(...JOBS.map((j, i) => el("label", {}, el("input", { type: "checkbox", id: "job" + i, value: j }), el("span", {}, j))));
-const fields = [...$("form").querySelectorAll("input,textarea")];
+const fields = [...$("form").querySelectorAll("input:not([type=radio]),textarea")];
 try {
   const old = JSON.parse(sessionStorage.getItem("enquiry3") || "{}");
   for (const f of fields) if (f.id in old) f.type === "checkbox" ? f.checked = old[f.id] : f.value = old[f.id];
@@ -204,15 +228,14 @@ $("form").addEventListener("input", () => {
 });
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  const picked = fields.filter(f => f.checked).map(f => f.value).join(", ");
-  const text = ["Hello MBSC Constructions,", picked && "Work needed: " + picked, "Name: " + $("name").value, "Phone: " + $("tel").value,
+  const picked = fields.filter(f => f.type === "checkbox" && f.checked).map(f => f.value).join(", ");
+  const text = ["Hello MBSC Constructions,", picked && "Work needed: " + picked, "Name: " + $("name").value, byOf("f") === "email" ? "Email: " + $("email").value : "Phone: " + $("tel").value,
     $("place").value && "Site: " + $("place").value, $("note").value && "Details: " + $("note").value].filter(Boolean).join("\n");
-  const href = "https://wa.me/91" + whatsapp() + "?text=" + encodeURIComponent(text);
-  const mail = site.contact.email;
-  if (!whatsapp() && mail) {
-    location.href = "mailto:" + mail + "?subject=" + encodeURIComponent("Work enquiry") + "&body=" + encodeURIComponent(text);
+  const href = waLink(text), mail = mailbox();
+  if (mail && byOf("f") === "email") {
+    location.href = mailLink(text);
     $("out").textContent = `Your email app should open with this message. If it does not, please send it to ${mail}:\n\n` + text;
-  } else if (!whatsapp()) $("out").textContent = "Not sent: our contact details are not available right now. Your message was:\n\n" + text;
+  } else if (!href) $("out").textContent = "Not sent: our contact details are not available right now. Your message was:\n\n" + text;
   else if (window.previewApi) $("out").replaceChildren(el("a", { href, target: "_blank" }, "Open WhatsApp to send this message"), "\n\n" + text);
   else location.href = href;
 });
@@ -311,9 +334,11 @@ function leadForm(form, p) {
   const out = $(p + "-out"), f = k => $(p + "-" + k), label = f("send").textContent;
   // "Add more details" carries on in the full form, with what is already written
   if (f("more")) f("more").onclick = () => {
-    for (const [from, to] of [["name", "name"], ["tel", "tel"], ["place", "place"]]) if (f(from).value) $(to).value = f(from).value;
+    for (const [from, to] of [["name", "name"], ["tel", "tel"], ["email", "email"], ["place", "place"]]) if (f(from).value) $(to).value = f(from).value;
     const box = fields.find(x => x.type === "checkbox" && x.value === f("job").value);
     if (box) { box.checked = true; if (box.parentNode.hidden) showAll(true); }
+    const same = $("f-by").hidden ? null : $("f-by").querySelector(`[value=${byOf(p)}]`);
+    if (same) { same.checked = true; askBy("f"); }
     $("form").dispatchEvent(new Event("input"));
     $("form").scrollIntoView();
     $("note").focus({ preventScroll: true });
@@ -330,22 +355,22 @@ function leadForm(form, p) {
   form.addEventListener("input", e => mistake(e.target));
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const v = k => f(k)?.value.trim() || "";
-    const checks = [["name", v("name").length < 2, "Please write your name."], ["tel", !/^\d{10,15}$/.test(v("tel").replace(/[\s()+.-]/g, "")), "Please write 10 digits."], ["place", !v("place"), "Please write the area."],
-      ["email", v("email") && !f("email").validity.valid, "Please check the email."], ["yes", !f("yes")?.checked, "Please tick this so we can contact you."]].filter(([k]) => f(k));
+    const by = byOf(p), v = k => f(k) && !f(k).disabled ? f(k).value.trim() : "";
+    const checks = [["name", v("name").length < 2, "Please write your name."], ["tel", by === "whatsapp" && !/^\d{10,15}$/.test(v("tel").replace(/[\s()+.-]/g, "")), "Please write 10 digits."], ["place", !v("place"), "Please write the area."],
+      ["email", by === "email" && (!v("email") || !f("email").validity.valid), "Please write your email."], ["yes", !f("yes")?.checked, "Please tick this so we can contact you."]].filter(([k]) => f(k));
     checks.forEach(([k, bad, text]) => mistake(f(k), bad && text));
     const wrong = checks.find(c => c[1]);
     if (wrong) return f(wrong[0]).focus();
     const button = f("send");
     button.disabled = true; button.textContent = "Sending";
     try {
-      const wa = whatsapp(), line = (name, text) => text && `${name}: ${text}`;
-      const href = wa && "https://wa.me/91" + wa + "?text=" + encodeURIComponent(["Hello MBSC Constructions, I have an enquiry.", "", line("Name", v("name")), line("Phone", v("tel")), line("Work", v("job")), line("Site", v("place")), line("Email", v("email")), line("Message", v("note"))].filter((x, i) => x || i === 1).join("\n"));
-      await api("POST", "enquiry", { id, name: v("name"), phone: v("tel"), jobs: [v("job")].filter(Boolean), place: v("place"), email: v("email"), note: v("note"), kind: p === "p" ? "window" : "callback", website: v("website") });
+      const line = (name, text) => text && `${name}: ${text}`;
+      const href = (by === "email" ? mailLink : waLink)(["Hello MBSC Constructions, I have an enquiry.", "", line("Name", v("name")), line("Phone", v("tel")), line("Work", v("job")), line("Site", v("place")), line("Email", v("email")), line("Message", v("note"))].filter((x, i) => x || i === 1).join("\n")), app = by === "email" ? "your email" : "WhatsApp";
+      await api("POST", "enquiry", { id, name: v("name"), phone: v("tel"), jobs: [v("job")].filter(Boolean), place: v("place"), email: v("email"), by, note: v("note"), kind: p === "p" ? "window" : "callback", website: v("website") });
       id = crypto.randomUUID();
-      out.replaceChildren(...[el("h3", {}, "We have your request"), el("p", {}, `Thank you, ${v("name")}. Our team will call you on ${v("tel")}.`),
-        href ? el("p", {}, "WhatsApp opens with your details. Press send there, so our team sees them at once.") : null,
-        href ? el("a", { className: "btn", href, target: "_blank", rel: "noopener" }, "Open WhatsApp") : null,
+      out.replaceChildren(...[el("h3", {}, "We have your request"), el("p", {}, `Thank you, ${v("name")}. Our team will ${by === "email" ? "write to " + v("email") : "message you on WhatsApp at " + v("tel")}.`),
+        href ? el("p", {}, `Now ${app} opens with your details. Press send there, so our team sees them at once.`) : null,
+        href ? el("a", { className: "btn", href, target: by === "email" ? "" : "_blank", rel: "noopener" }, "Open " + app) : null,
         el("button", { type: "button", className: "more", onclick() { form.classList.remove("sent"); out.replaceChildren(); f("name").focus(); } }, "Send another request")].filter(Boolean));
       for (const k of ["name", "tel", "job", "place", "email", "note"]) if (f(k)) f(k).value = "";
       if (f("yes")) f("yes").checked = false;
@@ -358,10 +383,10 @@ function leadForm(form, p) {
       };
       requestAnimationFrame(() => requestAnimationFrame(keep));
       setTimeout(keep, 350); // again, if the page was still moving
-      // The request is stored by now. WhatsApp opens beside the page, or in its place where a browser blocks that.
-      if (href && !window.previewApi && !window.open(href, "_blank")) location.href = href;
+      // The request is stored by now. WhatsApp or email opens beside the page, or in its place where a browser blocks that.
+      if (href && !window.previewApi && (by === "email" || !window.open(href, "_blank"))) location.href = href;
     } catch (err) {
-      const mail = site.contact.email;
+      const mail = mailbox();
       if (err.field) { mistake(f(err.field), err.message); f(err.field).focus(); out.replaceChildren(); }
       else out.replaceChildren(el("p", {}, "Not sent. " + (err.status ? err.message : "Please check your internet connection and try again.")), mail ? el("a", { href: "mailto:" + mail }, "Or write to " + mail) : "");
     }
@@ -376,7 +401,7 @@ leadForm($("popform"), "p");
   const WAIT = 10, pop = $("pop");
   let seconds = document.documentElement.classList.contains("opening") ? -4 : 0; // the opening is not counted
   const busy = () => $("view").open || $("nav").classList.contains("open") || location.hash === "#owner" || document.activeElement?.matches("input,textarea,select");
-  const writing = () => asked || [...document.querySelectorAll("#quote input,#form input[type=tel],#form textarea,#name")].some(x => x.value);
+  const writing = () => asked || [...document.querySelectorAll("#quote input:not([type=radio]),#form :is([type=tel],[type=email]),#form textarea,#name")].some(x => x.value);
   const clock = setInterval(() => {
     if (writing()) return clearInterval(clock);
     if (document.hidden || busy() || ++seconds < WAIT) return;

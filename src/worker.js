@@ -86,9 +86,10 @@ export class Store extends DurableObject {
     if (b.website) return json({ ok: true }); // a field people cannot see: only spam programs fill it
     const text = (k, max) => String(b[k] ?? "").trim().slice(0, max), wrong = (field, error) => json({ error, field }, 400);
     const e = { kind: ["visit", "window"].includes(b.kind) ? b.kind : "callback", name: text("name", 80), phone: text("phone", 20), jobs: (Array.isArray(b.jobs) ? b.jobs : []).slice(0, 10).map(j => String(j).slice(0, 60)),
-      place: text("place", 120), project: text("project", 120), email: text("email", 200), note: text("note", 2000) };
+      place: text("place", 120), project: text("project", 120), email: text("email", 200), by: b.by === "email" ? "email" : "whatsapp", note: text("note", 2000) };
     if (e.name.length < 2) return wrong("name", "Please write your name.");
-    if (!/^\d{10,15}$/.test(e.phone.replace(/[\s()+.-]/g, ""))) return wrong("tel", "Please write a phone number with at least 10 digits.");
+    if (e.by === "email") { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return wrong("email", "Please write your email."); }
+    else if (!/^\d{10,15}$/.test(e.phone.replace(/[\s()+.-]/g, ""))) return wrong("tel", "Please write a phone number with at least 10 digits.");
     if (!e.place && e.kind !== "window") return wrong("place", "Please write the area where the work is.");
     const now = Date.now(), id = /^[0-9a-f-]{36}$/.test(b.id) ? b.id : crypto.randomUUID(), data = JSON.stringify(e);
     // The same enquiry sent twice is kept once
@@ -151,7 +152,9 @@ export class Store extends DurableObject {
     if (!body || typeof body !== "object") return no(400, "Nothing to save.");
     const text = (k, max) => String(body[k] ?? "").trim().slice(0, max);
     if (go === "PUT contact") {
-      const c = JSON.stringify({ phone: text("phone", 20), whatsapp: text("whatsapp", 20), email: text("email", 200), address: text("address", 200) });
+      const by = ["whatsapp", "email"].filter(w => !Array.isArray(body.by) || body.by.includes(w));
+      if (!by.length) return no(400, "Choose WhatsApp, email or both.");
+      const c = JSON.stringify({ by, phone: text("phone", 20), whatsapp: text("whatsapp", 20), email: text("email", 200), address: text("address", 200) });
       this.sql.exec("INSERT INTO settings VALUES('contact', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", c);
       return json({ ok: true });
     }
