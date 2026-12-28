@@ -38,13 +38,13 @@ function drawContact() {
   info.replaceChildren();
   const add = (label, text, href) => text && info.append(el("dt", {}, label), el("dd", {}, href ? el("a", { href }, text) : text));
   add("Phone", phone, "tel:+91" + tenDigits(phone));
-  add("WhatsApp", wa, "https://wa.me/91" + wa);
+  if (wa) info.append(el("dt", {}, "WhatsApp"), el("dd", {}, el("a", { href: "https://wa.me/91" + wa }, "Message us"))); // the number itself is not written on the page
   add("Email", email, "mailto:" + email);
   add("Office", address);
   $("send").textContent = wa ? "Send on WhatsApp" : "Send by email";
   quick.replaceChildren();
   if (phone) quick.append(el("a", { className: "btn", href: "tel:+91" + tenDigits(phone) }, "Call"));
-  if (wa) quick.append(el("a", { className: "btn line", href: "https://wa.me/91" + wa }, "WhatsApp"));
+  if (wa && phone) quick.append(el("a", { className: "btn line", href: "https://wa.me/91" + wa }, "WhatsApp"));
   quick.hidden = !quick.children.length;
   document.body.classList.toggle("quick", !quick.hidden);
 }
@@ -339,10 +339,14 @@ function leadForm(form, p) {
     const button = f("send");
     button.disabled = true; button.textContent = "Sending";
     try {
+      const wa = whatsapp(), line = (name, text) => text && `${name}: ${text}`;
+      const href = wa && "https://wa.me/91" + wa + "?text=" + encodeURIComponent(["Hello MBSC Constructions, I have an enquiry.", "", line("Name", v("name")), line("Phone", v("tel")), line("Work", v("job")), line("Site", v("place")), line("Email", v("email")), line("Message", v("note"))].filter((x, i) => x || i === 1).join("\n"));
       await api("POST", "enquiry", { id, name: v("name"), phone: v("tel"), jobs: [v("job")].filter(Boolean), place: v("place"), email: v("email"), note: v("note"), kind: p === "p" ? "window" : "callback", website: v("website") });
       id = crypto.randomUUID();
-      out.replaceChildren(el("h3", {}, "We have your request"), el("p", {}, `Thank you, ${v("name")}. Our team will call you on ${v("tel")}.`),
-        el("button", { type: "button", className: "more", onclick() { form.classList.remove("sent"); out.replaceChildren(); f("name").focus(); } }, "Send another request"));
+      out.replaceChildren(...[el("h3", {}, "We have your request"), el("p", {}, `Thank you, ${v("name")}. Our team will call you on ${v("tel")}.`),
+        href ? el("p", {}, "WhatsApp opens with your details. Press send there, so our team sees them at once.") : null,
+        href ? el("a", { className: "btn", href, target: "_blank", rel: "noopener" }, "Open WhatsApp") : null,
+        el("button", { type: "button", className: "more", onclick() { form.classList.remove("sent"); out.replaceChildren(); f("name").focus(); } }, "Send another request")].filter(Boolean));
       for (const k of ["name", "tel", "job", "place", "email", "note"]) if (f(k)) f(k).value = "";
       if (f("yes")) f("yes").checked = false;
       asked = true;
@@ -354,6 +358,8 @@ function leadForm(form, p) {
       };
       requestAnimationFrame(() => requestAnimationFrame(keep));
       setTimeout(keep, 350); // again, if the page was still moving
+      // The request is stored by now. WhatsApp opens beside the page, or in its place where a browser blocks that.
+      if (href && !window.previewApi && !window.open(href, "_blank")) location.href = href;
     } catch (err) {
       const mail = site.contact.email;
       if (err.field) { mistake(f(err.field), err.message); f(err.field).focus(); out.replaceChildren(); }
