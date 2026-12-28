@@ -319,6 +319,9 @@ dialog.old{position:fixed;z-index:30;top:12px;left:0;right:0;margin:auto;max-hei
 .steps ol{counter-reset:step}.steps li{counter-increment:step;padding-top:36px}.steps li:before{content:counter(step);display:grid;place-items:center;top:-24px;width:42px;height:42px;border-width:4px;font:700 18px/1 Archivo,Arial,sans-serif}
 @media(max-width:820px){.steps li{padding:6px 0 30px 36px;margin-left:20px}.steps li:before{left:-24px;top:0}.steps li:last-child{padding-bottom:0}}
 /* An email address always stays on one line; the script makes long ones smaller */
-#info a{white-space:nowrap}#info .chat{display:inline-flex;align-items:center;gap:10px;margin-top:6px;background:var(--ink);color:#fff;font-size:18px}#info .chat svg{width:24px;height:24px}
+#info a{white-space:nowrap}.ask .chat{display:inline-flex;align-items:center;gap:10px;margin-top:6px;background:var(--ink);color:#fff;font-size:18px}.ask .chat svg{width:24px;height:24px}
 /* A phone's own "bigger letters" setting must not push these past the edge of the screen */
 #info dd,header{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Instagram */
+.ask .in>div>.insta{margin:0;font-size:15px}.ig{display:inline-flex;align-items:center;gap:8px}.ig svg{width:22px;height:22px}
+footer nav{row-gap:0}
