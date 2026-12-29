@@ -268,7 +268,7 @@ function drawDesk(editing) {
     catch (err) { failed(csay, err); }
   } }, el("h3", { className: "wide" }, "How customers contact you"),
     el("fieldset", { className: "wide" }, el("legend", {}, "Receive enquiries by"), el("div", { className: "chips" }, byWa, byMail)),
-    field("Your WhatsApp number (not shown on the website)", cw), field("Your email", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), field("Instagram ID or link", ci), csay,
+    field("Your WhatsApp number (not shown on the website)", cw), field("Your email (for the Gmail button on the website)", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), field("Instagram ID or link", ci), csay,
     el("div", { className: "wide" }, el("button", { className: "btn" }, "Save details")));
 
   $("owner").replaceChildren(el("div", { className: "in" },

@@ -91,6 +91,13 @@ function drawContact() {
   // The round WhatsApp button that stays on the screen
   $("wa").href = wa ? waLink("Hello MBSC Constructions, I have an enquiry.") : "";
   $("wa").hidden = !wa;
+  // The Gmail button: a phone opens its own mail app, a computer opens Gmail
+  const box = site.contact.email, hello = encodeURIComponent("Hello MBSC Constructions,\n\n"), desk = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  $("gm").hidden = !box;
+  if (box) {
+    $("gm").href = desk ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(box)}&su=Work%20enquiry&body=${hello}` : `mailto:${box}?subject=Work%20enquiry&body=${hello}`;
+    $("gm").target = desk ? "_blank" : "";
+  }
   // Instagram, if the owner has one
   const insta = site.contact.instagram;
   if (insta != null) {
@@ -121,7 +128,6 @@ function drawWorks() {
   seen.disconnect();
   $("grid").replaceChildren(...list.map(w => projectCard(w)));
   for (const card of $("grid").children) seen.observe(card);
-  $("still").hidden = !list.some(w => shotsOf(w).length > 1);
 }
 let toggled = 0;
 const doubleClick = () => performance.now() - toggled < 600; // the second click of a double click must do nothing
@@ -136,6 +142,18 @@ $("all-work").onclick = () => {
 const shotsOf = w => STAGES.flatMap(([key, name]) => stagesOf(w)[key].map((id, i, all) => ({ id, key, name, i, n: all.length })));
 
 // A project's card. Its photos move by themselves while the card is on screen.
+// Thin lines on the photo show how many there are and which one is on. The round button on the photo stops and starts them.
+const lines = shots => el("div", { className: "lines", ariaHidden: "true" }, ...(shots.length > 1 ? shots.map(() => el("i")) : []));
+function fill(box, at, run) {
+  [...box.children].forEach((x, i) => { x.className = i < at ? "past" : ""; if (i === at) { void x.offsetWidth; x.className = run ? "now" : "past"; } });
+}
+function holder(onclick) {
+  const text = el("span", { className: "sr" }), b = el("button", { type: "button", className: "hold", onclick });
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg>';
+  b.append(text);
+  b.show = on => { b.classList.toggle("off", !on); text.textContent = on ? "Pause photos" : "Play photos"; };
+  return b;
+}
 let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seen = new IntersectionObserver(list => list.forEach(e => e.target.onSeen(e.intersectionRatio >= .5)), { threshold: [0, .5] });
 // The card shows the start of the description. The whole of it is in the project itself.
@@ -143,6 +161,7 @@ const brief = s => s.length <= 170 ? s : s.slice(0, 160).replace(/[\s,.;:–-]*\
 function projectCard(w) {
   const shots = shotsOf(w);
   let at = moving ? 0 : Math.max(0, shots.findIndex(s => s.id === coverOf(w))), timer, onScreen = false;
+  const bars = lines(shots);
   const track = el("div", { className: "track" }, ...shots.map(s => el("div", {}, el("img", { alt: "" }), el("span", {}, s.name))));
   const load = i => { const img = track.children[i].firstChild; if (!img.src) img.src = photoUrl(shots[i].id); return img; };
   const draw = () => {
@@ -151,6 +170,7 @@ function projectCard(w) {
     track.querySelectorAll(".was").forEach(x => x.classList.remove("was"));
     if (old) { old.classList.remove("on"); old.classList.add("was"); }
     track.children[at].classList.add("on");
+    fill(bars, at, moving && onScreen);
   };
   const tick = () => {
     clearTimeout(timer);
@@ -161,19 +181,16 @@ function projectCard(w) {
       tick();
     }, SLIDE);
   };
-  const card = el("button", { type: "button", onclick: () => doubleClick() || openWork(w) }, el("div", { className: "ph" }, track),
+  const open = el("button", { type: "button", className: "open", onclick: () => doubleClick() || openWork(w) }, el("div", { className: "ph" }, track, bars),
     el("div", { className: "about" }, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", { className: "note" }, brief(w.note)) : null, el("b", {}, "View project")));
-  card.onSeen = on => { if (on !== onScreen) { onScreen = on; tick(); } };
-  card.restart = tick;
-  draw();
+  const hold = shots.length > 1 ? holder(() => { moving = !moving; for (const c of $("grid").children) c.restart(); }) : null;
+  const card = el("div", { className: "card" }, open, hold);
+  const start = () => { if (hold) hold.show(moving); fill(bars, at, moving && onScreen); tick(); };
+  card.onSeen = on => { if (on !== onScreen) { onScreen = on; start(); } };
+  card.restart = start;
+  draw(); start();
   return card;
 }
-$("still").textContent = moving ? "Pause photos" : "Play photos";
-$("still").onclick = () => {
-  moving = !moving;
-  $("still").textContent = moving ? "Pause photos" : "Play photos";
-  for (const card of $("grid").children) card.restart();
-};
 
 // One project: a step for each stage that has photos, one photo on screen at a time
 function openWork(w) {
@@ -181,7 +198,8 @@ function openWork(w) {
   const steps = STAGES.filter(([key]) => shots.some(s => s.key === key));
   const reel = el("div", { className: "reel", tabIndex: 0 }, ...shots.map((s, i) =>
     el("div", {}, el("img", { src: photoUrl(s.id), loading: i > 1 ? "lazy" : "eager", alt: `${w.title}, ${s.name}, photo ${s.i + 1}`, onload() { this.parentNode.style.setProperty("--photo", `url("${this.src}")`); } }))));
-  const film = el("div", { className: "film" }, reel);
+  const bars = lines(shots), hold = holder(() => { playing = !playing; hold.show(playing); wait(SLIDE); });
+  const film = el("div", { className: "film" }, reel, bars, shots.length > 1 ? hold : null);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let at = 0;
   // The next photo appears under a copy of the old one, which fades away. A finger can still swipe.
@@ -199,24 +217,26 @@ function openWork(w) {
 
   // Photos move on by themselves, and start again from the first after the last
   let timer, playing = shots.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = ms => { clearTimeout(timer); if (playing) timer = setTimeout(slide, ms); };
+  const wait = ms => { clearTimeout(timer); film.style.setProperty("--t", ms + "ms"); fill(bars, at, playing); if (playing) timer = setTimeout(slide, ms); };
   const slide = () => {
     if (!$("view").open || !reel.isConnected) return;
     const next = (at + 1) % shots.length, img = reel.children[next].firstChild;
     img.loading = "eager";
-    if (document.hidden || !img.complete) return wait(300);
+    if (document.hidden || !img.complete) return timer = setTimeout(slide, 300);
     show(next);
     wait(SLIDE + 700);
   };
   const hand = i => { show(i); wait(REST); };
   for (const e of ["pointerdown", "touchstart", "wheel"]) reel.addEventListener(e, () => wait(REST), { passive: true });
-  const play = el("button", { className: "btn line", type: "button", onclick() { playing = !playing; play.textContent = playing ? "Pause" : "Play"; wait(playing ? 300 : 0); } }, playing ? "Pause" : "Play");
+  hold.show(playing);
   const tabs = el("div", { className: "stages" }, ...steps.map(([key, name]) => el("button", { type: "button", onclick: () => hand(shots.findIndex(s => s.key === key)) }, name)));
   const where = el("p", { className: "where" });
   const prev = el("button", { className: "btn line", type: "button", onclick: () => hand(at - 1) }, "Previous");
   const next = el("button", { className: "btn line", type: "button", onclick: () => hand(at + 1) }, "Next");
   const mark = () => {
+    const before = at;
     at = Math.max(0, Math.min(shots.length - 1, Math.round(reel.scrollLeft / (reel.clientWidth || 1))));
+    if (at !== before) fill(bars, at, playing);
     const s = shots[at];
     steps.forEach(([key], i) => tabs.children[i].setAttribute("aria-current", key === s.key ? "step" : "false"));
     where.textContent = s.name + (s.n > 1 ? `, photo ${s.i + 1} of ${s.n}` : "");
@@ -224,9 +244,11 @@ function openWork(w) {
   };
   reel.addEventListener("scroll", mark, { passive: true });
   const row = el("div", { className: "row" });
-  if (shots.length > 1) row.append(prev, next, play);
-  row.append(el("button", { className: "btn", type: "button", onclick: () => $("view").close() }, "Close"));
-  $("view").replaceChildren(...(steps.length > 1 ? [tabs] : []), film, el("div", { className: "cap" }, where, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
+  if (shots.length > 1) row.append(prev, next);
+  const shut = el("button", { className: "x", type: "button", onclick: () => $("view").close() }, "×");
+  shut.setAttribute("aria-label", "Close");
+  const top = el("div", { className: "bar" }, steps.length > 1 ? tabs : el("p", {}, w.title), shut); // stays at the top while the window is scrolled
+  $("view").replaceChildren(top, film, el("div", { className: "cap" }, where, el("h3", {}, w.title), el("p", {}, details(w)), w.note ? el("p", {}, w.note) : null, row));
   $("view").onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); hand(at + (e.key === "ArrowRight" ? 1 : -1)); } };
   $("view").showModal();
   mark();
