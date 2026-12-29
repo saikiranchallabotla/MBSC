@@ -343,3 +343,4 @@ footer nav{row-gap:0}
 .lang{position:relative;z-index:2;pointer-events:auto}.lang [lang=te]{font-family:"Noto Sans Telugu","Nirmala UI","Telugu Sangam MN",sans-serif}
 :lang(te) *{letter-spacing:0!important}
 #alerts .row{margin-top:14px}
+#info .chat{white-space:normal;max-width:100%}
