@@ -7,6 +7,8 @@ const DAYS = 30, MAX_PHOTO = 1.9e6, TRIES = 8, WAIT = 15 * 60e3;
 const MAIN = "mbscconstructions.com";
 const HOUR = 36e5, ASKS = 6, ASKS_DAY = 300; // enquiries allowed from one visitor in an hour, and from everyone in a day
 const enc = new TextEncoder();
+const b64 = data => btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const PUSH = /^(fcm\.googleapis\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*notify\.windows\.com)$/; // the alert services of the browsers
 
 export default {
   async fetch(req, env, ctx) {
@@ -40,7 +42,8 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY, data BLOB, work TEXT, made INTEGER);
       CREATE TABLE IF NOT EXISTS tries(ip TEXT PRIMARY KEY, n INTEGER, since INTEGER);
       CREATE TABLE IF NOT EXISTS enquiries(id TEXT PRIMARY KEY, data TEXT, made INTEGER, done INTEGER DEFAULT 0);
-      CREATE TABLE IF NOT EXISTS sent(ip TEXT, at INTEGER);`);
+      CREATE TABLE IF NOT EXISTS sent(ip TEXT, at INTEGER);
+      CREATE TABLE IF NOT EXISTS alerts(endpoint TEXT PRIMARY KEY, made INTEGER);`);
   }
 
   async mac(text) {
@@ -84,6 +87,31 @@ export class Store extends DurableObject {
     return n.length === 10 ? "91" + n : "";
   }
 
+  // Alerts on the owner's own phones. The keys that prove an alert comes from this website are made once and stay here.
+  async alertKeys() {
+    const row = this.sql.exec("SELECT v FROM settings WHERE k = 'alertkeys'").toArray()[0];
+    if (row) return JSON.parse(row.v);
+    const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const made = { open: b64(await crypto.subtle.exportKey("raw", pair.publicKey)), closed: await crypto.subtle.exportKey("jwk", pair.privateKey) };
+    this.sql.exec("INSERT INTO settings VALUES('alertkeys', ?) ON CONFLICT(k) DO NOTHING", JSON.stringify(made));
+    return JSON.parse(this.sql.exec("SELECT v FROM settings WHERE k = 'alertkeys'").one().v);
+  }
+  // The alert itself is empty: no customer details pass through Google's or Apple's alert service. The phone then asks this server (GET alert).
+  async alertAll(only) {
+    const list = this.sql.exec("SELECT endpoint FROM alerts").toArray().map(r => r.endpoint).filter(e => !only || e === only);
+    if (!list.length) return 0;
+    const keys = await this.alertKeys(), key = await crypto.subtle.importKey("jwk", keys.closed, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+    const sent = await Promise.all(list.map(async endpoint => {
+      const part = x => b64(enc.encode(JSON.stringify(x)));
+      const text = part({ typ: "JWT", alg: "ES256" }) + "." + part({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "https://" + MAIN });
+      const sign = b64(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc.encode(text)));
+      const res = await fetch(endpoint, { method: "POST", headers: { ttl: "86400", urgency: "high", authorization: `vapid t=${text}.${sign}, k=${keys.open}` }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+      if (res && (res.status === 404 || res.status === 410)) this.sql.exec("DELETE FROM alerts WHERE endpoint = ?", endpoint); // this phone turned alerts off
+      return !!res && res.ok;
+    }));
+    return sent.filter(Boolean).length;
+  }
+
   // A visitor's enquiry. It is confirmed only after it is stored.
   async enquire(req) {
     if (Number(req.headers.get("content-length")) > 2e4) return no(413, "This message is too long.");
@@ -106,6 +134,7 @@ export class Store extends DurableObject {
       return no(429, "Too many enquiries were sent just now. Please try again after an hour, or contact us directly.");
     this.sql.exec("INSERT INTO sent VALUES(?, ?)", ip, now);
     this.sql.exec("INSERT INTO enquiries(id, data, made) VALUES(?, ?, ?)", id, data, now);
+    this.ctx.waitUntil(this.alertAll().catch(() => {}));
     return json({ ok: true });
   }
 
@@ -136,6 +165,18 @@ export class Store extends DurableObject {
     if (go === "GET enquiries") return await this.isOwner(req)
       ? json({ enquiries: this.sql.exec("SELECT id, data, made, done FROM enquiries ORDER BY done, made DESC LIMIT 200").toArray().map(r => ({ ...JSON.parse(r.data), id: r.id, made: r.made, done: !!r.done })) })
       : no(401, "Please sign in.");
+
+    if (go === "GET alert" || go === "GET alertkey") {
+      if (!await this.isOwner(req)) return no(401, "Please sign in.");
+      if (what === "alertkey") return json({ key: (await this.alertKeys()).open });
+      // What the phone shows when an alert reaches it
+      const test = this.sql.exec("SELECT v FROM settings WHERE k = 'alerttest'").toArray()[0];
+      const last = this.sql.exec("SELECT id, data, made FROM enquiries ORDER BY made DESC LIMIT 1").toArray()[0];
+      if (test && Date.now() - test.v < 6e4 && !(last && last.made > test.v)) return json({ test: true });
+      if (!last) return json({});
+      const e = JSON.parse(last.data);
+      return json({ id: last.id, name: e.name, work: [e.jobs.join(", "), e.place].filter(Boolean).join(". ") });
+    }
 
     // Everything below changes something: it must come from this website itself
     if (req.headers.get("origin") !== url.origin) return no(403, "Not allowed.");
@@ -168,6 +209,21 @@ export class Store extends DurableObject {
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") return no(400, "Nothing to save.");
     const text = (k, max) => String(body[k] ?? "").trim().slice(0, max);
+    if (what === "alert" || what === "alerttest") {
+      const endpoint = text("endpoint", 1000);
+      let from; try { from = new URL(endpoint); } catch {}
+      if (!from || from.protocol !== "https:" || !PUSH.test(from.host)) return no(400, "This browser cannot receive alerts.");
+      if (go === "DELETE alert") { this.sql.exec("DELETE FROM alerts WHERE endpoint = ?", endpoint); return json({ ok: true }); }
+      if (go === "POST alert") {
+        this.sql.exec("INSERT INTO alerts VALUES(?, ?) ON CONFLICT(endpoint) DO UPDATE SET made = excluded.made", endpoint, Date.now());
+        this.sql.exec("DELETE FROM alerts WHERE endpoint NOT IN (SELECT endpoint FROM alerts ORDER BY made DESC LIMIT 10)");
+        return json({ ok: true });
+      }
+      if (go === "POST alerttest") {
+        this.sql.exec("INSERT INTO settings VALUES('alerttest', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", String(Date.now()));
+        return await this.alertAll(endpoint) ? json({ ok: true }) : no(502, "The test alert could not be sent. Please turn alerts off and on again.");
+      }
+    }
     if (go === "PUT contact") {
       const by = Array.isArray(body.by) ? ["whatsapp", "email"].filter(w => body.by.includes(w)) : ["whatsapp"];
       if (!by.length) return no(400, "Choose WhatsApp, email or both.");

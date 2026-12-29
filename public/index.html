@@ -42,8 +42,8 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
 
 <header><div class="in">
  <a class="logo" href="#top"><img src="logo.png" width="51" height="44" alt="">MBSC <span>Constructions</span></a>
- <nav aria-label="Main" id="nav"><a href="#work" data-work hidden>Projects</a><a href="#services">Services</a><a href="#about">About us</a><a href="#process">Our process</a><a class="small" href="#contact">Contact us</a><a class="small" href="#owner">Owner login</a></nav>
- <a class="own" href="#owner" aria-label="Owner login"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7" r="4.5" fill="currentColor"/><path fill="currentColor" d="M2 21q0-8 9-8t9 8z"/></svg><span>Owner login</span></a>
+ <nav aria-label="Main" id="nav"><a href="#work" data-work hidden>Projects</a><a href="#services">Services</a><a href="#about">About us</a><a href="#process">Our process</a><a class="small" href="#contact">Contact us</a></nav>
+ <div class="lang" role="group" aria-label="Language"><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="te" aria-pressed="false">తెలుగు</button></div>
  <a class="btn" href="#contact">Get a quote</a>
  <button id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
 </div></header>
@@ -51,6 +51,7 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
 <main id="top">
 <div class="hero">
  <div class="say">
+  <div class="lang first" role="group" aria-label="Language"><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="te" aria-pressed="false">తెలుగు</button></div>
   <h1>From Blueprint to Reality.</h1>
   <p>MBSC Constructions builds homes and commercial buildings in Hyderabad. Tap any work to see it.</p>
  </div>
@@ -378,9 +379,11 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
 </dialog>
 <div id="quick" hidden></div>
 
-<footer><div class="in"><a class="logo" href="#top">MBSC <span>Constructions</span></a><nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact us</a><a class="ig" href="https://www.instagram.com/mbscconstructionss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.300" cy="6.700" r="1.300" fill="currentColor"/></svg>Instagram</a></nav></div></footer>
+<footer><div class="in"><a class="logo" href="#top">MBSC <span>Constructions</span></a><nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact us</a><a class="ig" href="https://www.instagram.com/mbscconstructionss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.300" cy="6.700" r="1.300" fill="currentColor"/></svg>Instagram</a></nav><a class="login-link" href="#owner">Owner login</a></div></footer>
+<a id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.300 14.700l-.4-.2-2.700.7.7-2.600-.2-.4A8 8 0 0 1 12 4zM8.700 7.500c-.3 0-.7.1-1 .5-.4.4-1.100 1-1.100 2.400s1 2.700 1.200 2.900c.1.200 2 3.100 4.900 4.200 2.400 1 2.900.8 3.400.7.600 0 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400l-.6-.4-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.200-.3.200-.6.100a7 7 0 0 1-3.500-3.100c-.1-.3 0-.4.1-.6l.6-.8c.1-.2.1-.3 0-.5l-.9-2.100c-.2-.6-.5-.6-.7-.6z"/></svg></a>
 
 <script src="site.js"></script>
+<script src="lang.js"></script>
 <script src="scene.js"></script>
 <script src="motion.js"></script>
 </body>

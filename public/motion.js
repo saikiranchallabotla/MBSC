@@ -10,7 +10,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const words = text.split(" ").map(word => {
       const w = document.createElement("span");
       w.className = "word";
-      for (const c of word) { const s = document.createElement("span"); s.className = "letter"; s.style.setProperty("--i", i++); s.textContent = c; w.append(s); }
+      for (const c of root.lang === "te" ? [word] : word) { const s = document.createElement("span"); s.className = "letter"; s.style.setProperty("--i", i++); s.textContent = c; w.append(s); }
       return w;
     });
     const all = document.createElement("span");

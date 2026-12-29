@@ -163,7 +163,8 @@ body:has(main:not([hidden])) footer{padding-bottom:calc(100px + env(safe-area-in
 #owner .full{margin-top:24px}
 
 /* Front page: header, headline, the working site and the contact form */
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 500;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:501 700;font-stretch:100% 125%;font-display:swap}
 header,.hero,.jump{font-family:Archivo,"Segoe UI",Arial,sans-serif}header,.say{color:var(--top)}.jump{color:#fff}
 header{background:var(--bg);padding:0 var(--side)}header .in{max-width:none;min-height:72px}header nav{gap:32px;font-weight:500}
 header .logo{font-size:23px;font-weight:700;font-stretch:118%}header .logo span{font-size:18px;font-stretch:100%}
@@ -205,7 +206,8 @@ footer{padding-left:var(--side);padding-right:var(--side)}
 @media(max-width:700px){.tag[href="#s-jcb"]{left:25%!important}}
 
 /* Enquiry window that opens by itself after 10 seconds */
-@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:501 700;font-display:swap}
 .pop{width:min(860px,calc(100vw - 28px));border-radius:18px;font-family:Outfit,Arial,sans-serif}.pop[open]{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}
 .pop .side{position:relative;overflow:hidden;background:var(--dark);color:#fff}.pop .side svg{position:absolute;top:auto;right:0;bottom:0;left:0;width:100%;height:62%;border-radius:0}
 .pop .side div{position:relative;padding:28px 26px}.name{display:flex;align-items:center;gap:12px;margin-bottom:22px;font:700 27px/1.05 Archivo,Arial,sans-serif;font-stretch:118%}.name small{display:block;font-size:18px;font-weight:500;font-stretch:100%}.pop .side b{display:block;font-size:27px;line-height:1.12;font-weight:600;text-wrap:balance}
@@ -225,7 +227,7 @@ footer{padding-left:var(--side);padding-right:var(--side)}
 @media(max-width:960px){
  #menu{display:grid;gap:5px;place-content:center;flex:none;width:46px;height:46px;margin-right:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}#menu i{width:25px;height:3px;background:currentColor;transition:transform .25s,opacity .2s}
  #menu[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}#menu[aria-expanded=true] i:nth-child(2){opacity:0}#menu[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
- header .own{display:none}header .btn{margin-left:auto}
+ header .lang{display:none}header .btn{margin-left:auto}
  #nav{position:absolute;left:0;right:0;top:100%;padding:4px var(--side) 14px;background:var(--bg);box-shadow:0 18px 30px #33130b2e;border-top:1px solid #33130b1f}#nav:not(.open){display:none}#nav.open{display:grid;gap:0}#nav a,#nav .small{display:block;padding:13px 2px;font-size:19px;border-bottom:1px solid #33130b1f}#nav a[hidden]{display:none}#nav a:last-child{border:0}
  .job.fold{padding:0}.fold h3 button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:54px;padding:8px 2px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
  .fold h3 button:after{content:"+";flex:none;width:30px;font:400 29px/1 Outfit,Arial,sans-serif;text-align:center;color:#c2502c;transition:transform .25s}:is(.earth,.deep) .fold h3 button:after{color:var(--yellow)}.fold.shown h3 button:after{transform:rotate(45deg)}
@@ -325,3 +327,19 @@ dialog.old{position:fixed;z-index:30;top:12px;left:0;right:0;margin:auto;max-hei
 /* Instagram */
 .ask .in>div>.insta{margin:0;font-size:15px}.ig{display:inline-flex;align-items:center;gap:8px}.ig svg{width:22px;height:22px}
 footer nav{row-gap:0}
+
+/* English or Telugu. The Telugu letters load only when they are needed. Their weights must match the English fonts above, or the browser drops the English letters. */
+@font-face{font-family:Archivo;src:url(fonts/telugu-400.woff2) format("woff2");font-weight:400 500;font-stretch:100% 125%;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D}
+@font-face{font-family:Archivo;src:url(fonts/telugu-700.woff2) format("woff2");font-weight:501 700;font-stretch:100% 125%;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D}
+@font-face{font-family:Outfit;src:url(fonts/telugu-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D}
+@font-face{font-family:Outfit;src:url(fonts/telugu-700.woff2) format("woff2");font-weight:501 700;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D}
+.lang{display:flex;flex:none;border:2px solid var(--ink)}.lang button{min-height:40px;padding:4px 12px;border:0;border-radius:0;background:#fff;color:var(--ink);font:600 15px/1.2 Archivo,Arial,sans-serif;cursor:pointer}.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lang.first{display:none}@media(max-width:960px){.lang.first{display:flex;width:max-content;margin:0 0 14px auto}}
+.login-link{flex-basis:100%;padding:10px 0 0;font-size:15px;color:#fff;opacity:.8;text-align:center}
+:lang(te) :is(h1,h2,h3,.lead){line-height:1.4;letter-spacing:0}:lang(te) h1{font-size:clamp(28px,3.300vw,50px)}:lang(te) h2{font-size:clamp(26px,3vw,44px)}:lang(te) p{line-height:1.65}:lang(te) .word{padding-block:.2em .4em;margin-block:-.2em -.4em}:lang(te) :is(.btn,.tag,.chips span,.jump a){line-height:1.45}
+/* The round WhatsApp button */
+#wa{position:fixed;z-index:4;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#128c4a;color:#fff;box-shadow:0 6px 18px #0005;transition:opacity .3s,transform .3s,visibility 0s}#wa[hidden]{display:none}#wa svg{width:34px;height:34px}
+#wa.away,body:has(main :is(input,textarea,select):focus) #wa{opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.lang{position:relative;z-index:2;pointer-events:auto}.lang [lang=te]{font-family:"Noto Sans Telugu","Nirmala UI","Telugu Sangam MN",sans-serif}
+:lang(te) *{letter-spacing:0!important}
+#alerts .row{margin-top:14px}

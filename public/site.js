@@ -88,6 +88,9 @@ function drawContact() {
   quick.replaceChildren();
   if (phone) quick.append(el("a", { className: "btn", href: "tel:+91" + tenDigits(phone) }, "Call"));
   if (wa && phone) quick.append(el("a", { className: "btn line", href: waLink("Hello MBSC Constructions, I have an enquiry.") }, "WhatsApp"));
+  // The round WhatsApp button that stays on the screen
+  $("wa").href = wa ? waLink("Hello MBSC Constructions, I have an enquiry.") : "";
+  $("wa").hidden = !wa;
   quick.hidden = !quick.children.length;
   document.body.classList.toggle("quick", !quick.hidden);
 }
@@ -308,6 +311,15 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   for (const e of ["pointerdown", "touchstart", "wheel", "focusin"]) pan.addEventListener(e, () => { watch.disconnect(); cancelAnimationFrame(frame); }, { passive: true, once: true });
 }
 
+// The round WhatsApp button makes room where the page already has a form or a WhatsApp button
+{
+  const near = new Set(), look = new IntersectionObserver(list => {
+    for (const e of list) e.isIntersecting ? near.add(e.target) : near.delete(e.target);
+    $("wa").classList.toggle("away", !!near.size);
+  });
+  for (const x of [document.querySelector(".hero"), $("contact"), $("owner"), document.querySelector("footer")]) look.observe(x);
+}
+
 // The menu on small screens
 {
   const menu = $("menu"), nav = $("nav");
@@ -375,7 +387,7 @@ function leadForm(form, p) {
     $("form").scrollIntoView();
     $("note").focus({ preventScroll: true });
   };
-  f("job").append(el("option", { value: "" }, "Help me choose"), ...JOBS.map(j => el("option", {}, j)));
+  f("job").append(el("option", { value: "" }, "Help me choose"), ...JOBS.map(j => el("option", { value: j }, j)));
   let id = crypto.randomUUID(); // the same for every try of one request, so it is stored once
   const mistake = (input, text) => {
     const last = $(input.id + "-wrong");

@@ -2,6 +2,9 @@
 // The server checks the sign-in on every change; this file only draws the screens.
 const MAX_PHOTOS = 10; // in each stage
 
+// Lets the owner put this page on the phone's home screen. Customers are not asked to.
+document.head.append(el("link", { rel: "manifest", href: "owner.webmanifest" }), el("meta", { name: "apple-mobile-web-app-capable", content: "yes" }), el("meta", { name: "apple-mobile-web-app-title", content: "MBSC" }));
+
 async function openOwner() {
   const { owner } = await api("GET", "me").catch(() => ({}));
   owner ? drawDesk() : drawLogin();
@@ -67,6 +70,39 @@ function drawEnquiries() {
     act("Delete", async b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Yes, delete it"; b.disabled = false; return new Promise(() => {}); } await api("DELETE", "enquiries/" + e.id); }));
   box.append(say, list);
   load();
+  return box;
+}
+
+// Alerts on this phone or computer when a customer sends an enquiry
+function drawAlerts() {
+  const say = status(), text = el("p", {}), row = el("div", { className: "row" }), box = el("div", { className: "box full", id: "alerts" }, el("h3", {}, "Alerts on this phone"), text, row, say);
+  const put = (words, ...buttons) => { text.textContent = words; row.replaceChildren(...buttons.map(([name, run, line]) => { const b = el("button", { type: "button", className: "btn" + (line ? " line" : ""), async onclick() { b.disabled = true; tell(say, ""); try { await run(); } catch (err) { failed(say, err); } b.disabled = false; } }, name); return b; })); };
+  if (window.previewApi) { put("On the live website, a button here turns on alerts. Your phone then shows a message for every new enquiry."); return box; }
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    put(iphone ? "On an iPhone, first tap the Share button of Safari and choose \"Add to Home Screen\". Then open MBSC from your home screen, sign in, and turn on alerts here." : "This browser cannot show alerts. Please open this page in Chrome on your phone.");
+    return box;
+  }
+  const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const on = sub => put("Alerts are on. This phone shows a message for every new enquiry.",
+    ["Send a test alert", async () => { await api("POST", "alerttest", { endpoint: sub.endpoint }); tell(say, "Sent. It should appear on this phone in a few seconds."); }],
+    ["Turn off", async () => { await api("DELETE", "alert", { endpoint: sub.endpoint }); await sub.unsubscribe(); off(); }, true]);
+  const off = () => put("Turn this on once, and this phone shows a message as soon as a customer sends an enquiry.", ["Turn on alerts", async () => {
+    if (await Notification.requestPermission() !== "granted") return tell(say, "Alerts are blocked for this website. Please allow notifications for mbscconstructions.com in your phone's browser settings, then try again.", true);
+    const reg = await navigator.serviceWorker.register("/sw.js");
+    await navigator.serviceWorker.ready;
+    let sub;
+    try { sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes((await api("GET", "alertkey")).key) }); }
+    catch (err) { if (err.status) throw err; throw new Error("This phone could not turn on alerts. Please check your internet and try again."); }
+    await api("POST", "alert", { endpoint: sub.endpoint });
+    on(sub);
+  }]);
+  text.textContent = "Checking";
+  navigator.serviceWorker.getRegistration().then(reg => reg && reg.pushManager.getSubscription()).then(async sub => {
+    if (!sub || Notification.permission !== "granted") return off();
+    on(sub);
+    await api("POST", "alert", { endpoint: sub.endpoint }); // keeps the server's list right
+  }).catch(err => { if (!row.children.length) off(); if (err.status === 401) failed(say, err); });
   return box;
 }
 
@@ -189,6 +225,6 @@ function drawDesk(editing) {
       el("a", { className: "btn line", href: "#top" }, "View website"),
       window.previewApi ? null : el("button", { className: "btn", type: "button", async onclick() { await api("POST", "logout").catch(() => {}); drawLogin(); } }, "Sign out")),
     window.previewApi ? el("p", { className: "note" }, "This is a trial copy. What you add here is kept only in this browser, and no password is asked. The live website will ask for your password.") : null,
-    drawEnquiries(), contact,
+    drawAlerts(), drawEnquiries(), contact,
     el("div", { className: "cols" }, form, el("div", { className: "side" }, list))));
 }
