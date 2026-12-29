@@ -337,10 +337,17 @@ footer nav{row-gap:0}
 .lang.first{display:none}@media(max-width:960px){.lang.first{display:flex;width:max-content;margin:0 0 14px auto}}
 .login-link{flex-basis:100%;padding:10px 0 0;font-size:15px;color:#fff;opacity:.8;text-align:center}
 :lang(te) :is(h1,h2,h3,.lead){line-height:1.4;letter-spacing:0}:lang(te) h1{font-size:clamp(28px,3.300vw,50px)}:lang(te) h2{font-size:clamp(26px,3vw,44px)}:lang(te) p{line-height:1.65}:lang(te) .word{padding-block:.2em .4em;margin-block:-.2em -.4em}:lang(te) :is(.btn,.tag,.chips span,.jump a){line-height:1.45}
-/* The round WhatsApp button */
-#wa{position:fixed;z-index:4;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#128c4a;color:#fff;box-shadow:0 6px 18px #0005;transition:opacity .3s,transform .3s,visibility 0s}#wa[hidden]{display:none}#wa svg{width:34px;height:34px}
-#wa.away,body:has(main :is(input,textarea,select):focus) #wa{opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .3s,transform .3s,visibility 0s .3s}
+/* The round Instagram and WhatsApp buttons */
+#float{position:fixed;z-index:4;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;transition:opacity .3s,visibility 0s}#float[hidden],#float [hidden],.ig[hidden],#insta[hidden]{display:none}
+#float a{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;color:#fff;box-shadow:0 5px 16px #0005}#float svg{width:31px;height:31px}#wa{background:#128c4a}#ig{background:linear-gradient(45deg,#d9681d,#c62f5b 45%,#8a34b5)}
+body:has(main :is(input,textarea,select):focus) #float{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}body.quick #float{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+@media(max-height:420px){#float{grid-auto-flow:column}}
+@media(prefers-reduced-motion:no-preference){#float a{transition:transform .2s}#float a:hover{transform:scale(1.08)}}
 .lang{position:relative;z-index:2;pointer-events:auto}.lang [lang=te]{font-family:"Noto Sans Telugu","Nirmala UI","Telugu Sangam MN",sans-serif}
 :lang(te) *{letter-spacing:0!important}
 #alerts .row{margin-top:14px}
 #info .chat{white-space:normal;max-width:100%}
+/* Owner area: jump buttons and the words of the website */
+#owner .goto{margin:18px 0 0;gap:8px}#owner .goto button{min-height:44px;padding:6px 16px}
+#owner details{border-top:1px solid #33130b30}#owner summary{padding:14px 0;font-weight:650;cursor:pointer}#owner .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:0 0 18px}#owner .pair textarea{min-height:0;resize:vertical;field-sizing:content}
+@media(max-width:620px){#owner .pair{grid-template-columns:minmax(0,1fr)}}

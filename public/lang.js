@@ -67,6 +67,8 @@ const TE_LINES = [
   [/^(.+)…$/, m => { const full = Object.keys(TE).find(k => k.startsWith(m[1])); return full && TE[full]; }],
   [/^(.+?), (.+)$/, m => JOBS.includes(m[1]) && [m[1], ...m[2].split(", ")].map(x => TE[x] || x).join(", ")]
 ];
+// Words that the owner has changed in the owner area come with the page
+for (const { en, te } of Object.values(window.WORDS || {})) if (te) TE[en] = te;
 const toTelugu = text => {
   const t = text.replace(/\s+/g, " ").trim();
   if (Object.prototype.hasOwnProperty.call(TE, t)) return TE[t];
@@ -75,6 +77,7 @@ const toTelugu = text => {
 
 {
   const root = document.documentElement, back = new Map(Object.entries(TE).map(([en, te]) => [te, en])), was = new WeakMap(), ATTRS = ["placeholder", "aria-label"];
+  window.newWord = (en, te) => { if (te) { TE[en] = te; back.set(te, en); } }; // used by the owner area
   const skip = "#owner,script,style,svg,.lang,.name,.logo";
   let telugu = false;
   const word = node => {

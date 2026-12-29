@@ -91,6 +91,12 @@ function drawContact() {
   // The round WhatsApp button that stays on the screen
   $("wa").href = wa ? waLink("Hello MBSC Constructions, I have an enquiry.") : "";
   $("wa").hidden = !wa;
+  // Instagram, if the owner has one
+  const insta = site.contact.instagram;
+  if (insta != null) {
+    for (const a of document.querySelectorAll("#insta,.ig,#ig")) { a.href = `https://www.instagram.com/${insta}/`; a.hidden = !insta; }
+    $("insta-name").hidden = !insta;
+  }
   quick.hidden = !quick.children.length;
   document.body.classList.toggle("quick", !quick.hidden);
 }
@@ -282,6 +288,7 @@ function route() {
   const was = !$("owner").hidden;
   $("top").hidden = owner;
   $("owner").hidden = !owner;
+  $("float").hidden = owner;
   if (owner) {
     ownerCode = ownerCode || new Promise((ok, no) => document.body.append(el("script", { src: "owner.js", onload: ok, onerror: no })));
     ownerCode.then(() => openOwner());
@@ -309,15 +316,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const watch = new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) { last = performance.now(); at = pan.scrollLeft; frame = requestAnimationFrame(go); } });
   watch.observe(pan);
   for (const e of ["pointerdown", "touchstart", "wheel", "focusin"]) pan.addEventListener(e, () => { watch.disconnect(); cancelAnimationFrame(frame); }, { passive: true, once: true });
-}
-
-// The round WhatsApp button makes room where the page already has a form or a WhatsApp button
-{
-  const near = new Set(), look = new IntersectionObserver(list => {
-    for (const e of list) e.isIntersecting ? near.add(e.target) : near.delete(e.target);
-    $("wa").classList.toggle("away", !!near.size);
-  });
-  for (const x of [document.querySelector(".hero"), $("contact"), $("owner"), document.querySelector("footer")]) look.observe(x);
 }
 
 // The menu on small screens

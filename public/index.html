@@ -52,8 +52,8 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
 <div class="hero">
  <div class="say">
   <div class="lang first" role="group" aria-label="Language"><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="te" aria-pressed="false">తెలుగు</button></div>
-  <h1>From Blueprint to Reality.</h1>
-  <p>MBSC Constructions builds homes and commercial buildings in Hyderabad. Tap any work to see it.</p>
+  <h1 data-w="top-1">From Blueprint to Reality.</h1>
+  <p data-w="top-2">MBSC Constructions builds homes and commercial buildings in Hyderabad. Tap any work to see it.</p>
  </div>
  <div class="pan" tabindex="0" role="group" aria-label="Illustrated construction site with links to each service"><div class="scene">
  <svg viewBox="0 0 1440 760" aria-hidden="true">
@@ -179,9 +179,9 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
 </div>
 
 <section class="count band" id="count" aria-label="MBSC in numbers"><ul>
- <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 32L32 9L58 32M13 27V56H51V27M26 56V39H38V56M44 19V11H50V25"/></svg><b><span data-n="250">250</span> homes</b><p>Built and handed over</p></li>
- <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 14a21 21 0 1 0 .1 0M26 6H38M32 6V14M49 17L53 13M32 24V36L40 41"/></svg><b><span data-n="8">8</span> months</b><p>Fast execution</p></li>
- <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 10H46V56H8zM8 30H24M32 30H46M27 10V20M27 40V56M58 8L36 34L34 41L41 39L62 13z"/></svg><b><span data-n="250">250</span> house plans</b><p>Designed and ready to build</p></li>
+ <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 32L32 9L58 32M13 27V56H51V27M26 56V39H38V56M44 19V11H50V25"/></svg><b><span data-n="250" data-w="num-1">250</span> <span data-w="num-1-name">homes</span></b><p data-w="num-1-text">Built and handed over</p></li>
+ <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 14a21 21 0 1 0 .1 0M26 6H38M32 6V14M49 17L53 13M32 24V36L40 41"/></svg><b><span data-n="8" data-w="num-2">8</span> <span data-w="num-2-name">months</span></b><p data-w="num-2-text">Fast execution</p></li>
+ <li><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 10H46V56H8zM8 30H24M32 30H46M27 10V20M27 40V56M58 8L36 34L34 41L41 39L62 13z"/></svg><b><span data-n="250" data-w="num-3">250</span> <span data-w="num-3-name">house plans</span></b><p data-w="num-3-text">Designed and ready to build</p></li>
 </ul></section>
 
 <section class="works band" id="work" data-work hidden><div class="in">
@@ -200,19 +200,19 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
   <path stroke="#fff" stroke-width="6" fill="none" d="M150 270H60V60h340v210H190M210 60v80M210 176v14h-40M60 190h74M290 60v44M290 140v50h30M356 190h44M290 190v80"/>
   <path stroke="#fff" stroke-width="1.5" fill="none" d="M150 270v-40a40 40 0 0 1 40 40M210 140h36a36 36 0 0 1-36 36M170 190v-36a36 36 0 0 0-36 36M320 190v36a36 36 0 0 0 36-36M290 104h-36a36 36 0 0 0 36 36M60 36h340M60 30v12M400 30v12M428 60v210M422 60h12M422 270h12M80 80h54v60H80zM80 96h54M320 80h60v60h-60zM320 96h60M225 68h50v16h-50zM82 214h24v42H82zM302 252h86v12h-86z"/>
   <g fill="#fff" font-size="15" text-anchor="middle"><text x="168" y="124">Bedroom</text><text x="348" y="166">Bedroom</text><text x="250" y="222">Living</text><text x="238" y="102" font-size="13">Bath</text><text x="345" y="244">Kitchen</text></g></svg></div>
- <div><h2>Plan the building</h2><p>Get the drawing right first, so the work on site has fewer surprises.</p>
-  <div class="job" id="s-layout"><h3>Architectural layouts</h3><p>Floor plans, room arrangement and elevations drawn to suit your plot and your needs.</p></div>
-  <div class="job"><h3>3D house designs and Vastu plans</h3><p>See how the house will look before building starts, with rooms placed as per Vastu if you want.</p></div>
-  <div class="job"><h3>Permissions and soil testing</h3><p>Help with the papers for building permission, and a soil test before the foundation.</p></div></div>
+ <div><h2 data-w="s-plan-1">Plan the building</h2><p data-w="s-plan-2">Get the drawing right first, so the work on site has fewer surprises.</p>
+  <div class="job" id="s-layout"><h3 data-w="s-plan-3">Architectural layouts</h3><p data-w="s-plan-4">Floor plans, room arrangement and elevations drawn to suit your plot and your needs.</p></div>
+  <div class="job"><h3 data-w="s-plan-5">3D house designs and Vastu plans</h3><p data-w="s-plan-6">See how the house will look before building starts, with rooms placed as per Vastu if you want.</p></div>
+  <div class="job"><h3 data-w="s-plan-7">Permissions and soil testing</h3><p data-w="s-plan-8">Help with the papers for building permission, and a soil test before the foundation.</p></div></div>
 </div></section>
 
 <section class="stage band earth two" id="s-clear"><div class="in">
  <div class="pic"><svg viewBox="40 336 455 290" role="img" aria-label="Excavator breaking down an old house"><use href="#scene"/></svg><svg viewBox="1035 440 400 250" role="img" aria-label="JCB digging a foundation trench"><use href="#scene"/></svg></div>
- <div><h2>Clear and level the site</h2><p>Old structures out, ground ready for the foundation.</p>
-  <div class="job" id="s-dismantling"><h3>Dismantling</h3><p>Taking down old houses, buildings, walls and slabs, and clearing the debris.</p></div>
-  <div class="job" id="s-jcb"><h3>JCB works</h3><p>Digging, loading, trenching and site clearing with machine and operator.</p></div>
-  <div class="job" id="s-earth"><h3>Earthwork</h3><p>Excavation, filling, levelling and compaction for plots, foundations and approach roads.</p></div>
-  <div class="job"><h3>Tipper hire</h3><p>Tippers to bring soil and sand, and to carry away building debris.</p></div></div>
+ <div><h2 data-w="s-clear-1">Clear and level the site</h2><p data-w="s-clear-2">Old structures out, ground ready for the foundation.</p>
+  <div class="job" id="s-dismantling"><h3 data-w="s-clear-3">Dismantling</h3><p data-w="s-clear-4">Taking down old houses, buildings, walls and slabs, and clearing the debris.</p></div>
+  <div class="job" id="s-jcb"><h3 data-w="s-clear-5">JCB works</h3><p data-w="s-clear-6">Digging, loading, trenching and site clearing with machine and operator.</p></div>
+  <div class="job" id="s-earth"><h3 data-w="s-clear-7">Earthwork</h3><p data-w="s-clear-8">Excavation, filling, levelling and compaction for plots, foundations and approach roads.</p></div>
+  <div class="job"><h3 data-w="s-clear-9">Tipper hire</h3><p data-w="s-clear-10">Tippers to bring soil and sand, and to carry away building debris.</p></div></div>
 </div></section>
 
 <section class="stage band cut two" id="s-cutting"><div class="in">
@@ -228,11 +228,11 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
   <use href="#man" data-man="sawman" data-s="2.8" transform="translate(72 382) scale(2.800)"/><g data-a="floorsaw"><g data-a="puff"></g><path stroke="#4a4f52" stroke-width="7" stroke-linecap="round" fill="none" d="M92 290l58 14 10 42"/><path fill="#ffc21a" d="M124 334h84v34h-84z"/><path fill="#e0a200" d="M124 354h84v14h-84z"/><g data-a="disc"><circle cx="226" cy="384" r="23" fill="#e9eef0" stroke="#4a4f52" stroke-width="4" stroke-dasharray="7 5"/><path stroke="#aab4b8" stroke-width="5" d="M226 366v36M208 384h36"/></g><path fill="#4a4f52" d="M196 382a30 30 0 0 1 60 0z"/><circle cx="142" cy="372" r="13" fill="#33302f"/><circle cx="142" cy="372" r="5" fill="#ffe08a"/><path fill="#8e979b" d="M146 322h34v12h-34z"/></g>
   <use href="#man" data-man="chipper" data-s="2.8" transform="translate(478 396) scale(-2.800 2.800)"/><g data-a="chisel"><path stroke="#2c120c" stroke-width="7" stroke-linecap="round" d="M412 296h36"/><path fill="#ffc21a" d="M418 298h24v52h-24z"/><path fill="#e0a200" d="M432 298h10v52h-10z"/><path fill="#4a4f52" d="M424 350h12v34l-6 12-6-12z"/></g>
   <path fill="#6c6a66" d="M392 400l18-14 20 8 22-8 16 14-10 8h-58z"/><g data-a="dust" fill="#fff"></g><g data-a="chips" transform="scale(2)"></g></svg><svg viewBox="570 350 140 88" role="img" aria-label="Worker core cutting a round hole through a concrete wall with a drill on a stand"><use href="#scene"/></svg></div>
- <div><h2>Cut and chip concrete</h2><p>For changes in an existing building, where only a part has to come out.</p>
-  <div class="job"><h3>Wall cutting</h3><p>Straight openings for doors, windows and ducts in concrete and brick walls.</p></div>
-  <div class="job"><h3>Saw cutting</h3><p>Clean, straight cuts in slabs, floors and concrete roads with a blade saw.</p></div>
-  <div class="job" id="s-core"><h3>Core cutting</h3><p>Neat round holes in concrete for pipes, AC lines and cables.</p></div>
-  <div class="job"><h3>Chipping machine works</h3><p>Breaking and trimming concrete, old plaster and tiles with chipping machines.</p></div></div>
+ <div><h2 data-w="s-cutting-1">Cut and chip concrete</h2><p data-w="s-cutting-2">For changes in an existing building, where only a part has to come out.</p>
+  <div class="job"><h3 data-w="s-cutting-3">Wall cutting</h3><p data-w="s-cutting-4">Straight openings for doors, windows and ducts in concrete and brick walls.</p></div>
+  <div class="job"><h3 data-w="s-cutting-5">Saw cutting</h3><p data-w="s-cutting-6">Clean, straight cuts in slabs, floors and concrete roads with a blade saw.</p></div>
+  <div class="job" id="s-core"><h3 data-w="s-cutting-7">Core cutting</h3><p data-w="s-cutting-8">Neat round holes in concrete for pipes, AC lines and cables.</p></div>
+  <div class="job"><h3 data-w="s-cutting-9">Chipping machine works</h3><p data-w="s-cutting-10">Breaking and trimming concrete, old plaster and tiles with chipping machines.</p></div></div>
 </div></section>
 
 <section class="stage band " id="s-repair"><div class="in">
@@ -249,18 +249,18 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
   <use href="#man" data-man="fixer" data-s="2.8" transform="translate(384 384) scale(-2.8 2.8)"/><g data-a="dust" fill="#fff"></g><g data-a="drill"><path fill="#ffc21a" d="M326 276h36v18h-36zM348 290h12v20h-12z"/><path fill="#2c120c" d="M316 282h12v6h-12z"/><path data-a="bit" stroke="#d9dee0" stroke-width="2" d="M318 282v6M324 282v6"/></g>
   <path fill="#c9c8c3" d="M40 344h120v36H40z"/><path fill="#a3a29c" d="M40 370h120v10H40z"/><path stroke="#7d2814" stroke-width="6" d="M62 344v-92M88 344v-92M114 344v-92M140 344v-92"/><path stroke="#7d2814" stroke-width="4" d="M54 318h94M54 288h94"/>
 </svg></div>
- <div><h2>Repair and strengthen</h2><p>For older buildings that leak, crack or need to carry more load.</p>
-  <div class="job"><h3>Waterproofing</h3><p>Stopping leaks and closing cracks in roofs, bathrooms, water tanks and walls.</p></div>
-  <div class="job"><h3>Strengthening</h3><p>Making old pillars, beams and slabs stronger with steel or fresh concrete.</p></div>
-  <div class="job"><h3>Rebar fixing</h3><p>Fixing new steel rods firmly into old concrete, so new work joins the old.</p></div></div>
+ <div><h2 data-w="s-repair-1">Repair and strengthen</h2><p data-w="s-repair-2">For older buildings that leak, crack or need to carry more load.</p>
+  <div class="job"><h3 data-w="s-repair-3">Waterproofing</h3><p data-w="s-repair-4">Stopping leaks and closing cracks in roofs, bathrooms, water tanks and walls.</p></div>
+  <div class="job"><h3 data-w="s-repair-5">Strengthening</h3><p data-w="s-repair-6">Making old pillars, beams and slabs stronger with steel or fresh concrete.</p></div>
+  <div class="job"><h3 data-w="s-repair-7">Rebar fixing</h3><p data-w="s-repair-8">Fixing new steel rods firmly into old concrete, so new work joins the old.</p></div></div>
 </div></section>
 
 <section class="stage band conc" id="s-build"><div class="in">
  <div class="pic"><svg viewBox="545 175 500 350" role="img" aria-label="Upper floors of a building under construction"><use href="#scene"/></svg></div>
- <div><h2>Build the structure</h2><p>From the footing to the top slab.</p>
-  <div class="job" id="s-building"><h3>Building construction</h3><p>Houses, apartments and commercial buildings, from foundation to finished structure.</p></div>
-  <div class="job" id="s-civil"><h3>Civil works</h3><p>Concrete, brickwork, plastering, flooring, compound walls, drains, and repair or extension of existing buildings.</p></div>
-  <div class="job"><h3>Steel works</h3><p>Steel sheds, gates, grills and railings.</p></div></div>
+ <div><h2 data-w="s-build-1">Build the structure</h2><p data-w="s-build-2">From the footing to the top slab.</p>
+  <div class="job" id="s-building"><h3 data-w="s-build-3">Building construction</h3><p data-w="s-build-4">Houses, apartments and commercial buildings, from foundation to finished structure.</p></div>
+  <div class="job" id="s-civil"><h3 data-w="s-build-5">Civil works</h3><p data-w="s-build-6">Concrete, brickwork, plastering, flooring, compound walls, drains, and repair or extension of existing buildings.</p></div>
+  <div class="job"><h3 data-w="s-build-7">Steel works</h3><p data-w="s-build-8">Steel sheds, gates, grills and railings.</p></div></div>
 </div></section>
 
 <section class="stage band sky" id="s-services"><div class="in">
@@ -280,19 +280,19 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
   <path fill="#33302f" d="M470 176h18v7h-18z"/><g data-a="camera"><path fill="#fff" stroke="#33302f" stroke-width="2.5" d="M484 168l40 12-5 18-40-12z"/><circle cx="517" cy="189" r="6" fill="#33302f"/><circle data-a="led" cx="492" cy="178" r="2.500" fill="#d43a1c"/></g>
   <path fill="#d43a1c" d="M300 318h14v40h-14zM303 310h8v8h-8z"/><path fill="#fff" d="M300 330h14v10h-14z"/><path fill="#fff" stroke="#8e979b" stroke-width="2" d="M36 322h42v36H36z"/><circle cx="57" cy="340" r="13" fill="#8e979b"/><path data-a="fan" fill="#fff" d="M57 340q-7-6 0-12q5 5 0 12q7-6 12 0q-5 6-12 0q7 6 0 12q-5-6 0-12q-7 6-12 0q5-6 12 0z"/>
 </svg></div>
- <div><h2>Wire, pipe and protect</h2><p>Everything that runs inside the walls and on the roof.</p>
-  <div class="job" id="s-electrical"><h3>Internal electrical works</h3><p>Conduits, wiring, switchboards, distribution boards, lights and fans inside the building.</p></div>
-  <div class="job"><h3>Plumbing</h3><p>Water lines, drainage, water tanks and bathroom fittings.</p></div>
-  <div class="job"><h3>Solar and AC</h3><p>Solar panels on the roof and air conditioning for rooms and offices.</p></div>
-  <div class="job"><h3>CCTV and fire safety</h3><p>Cameras, fire alarms and fire safety systems.</p></div></div>
+ <div><h2 data-w="s-services-1">Wire, pipe and protect</h2><p data-w="s-services-2">Everything that runs inside the walls and on the roof.</p>
+  <div class="job" id="s-electrical"><h3 data-w="s-services-3">Internal electrical works</h3><p data-w="s-services-4">Conduits, wiring, switchboards, distribution boards, lights and fans inside the building.</p></div>
+  <div class="job"><h3 data-w="s-services-5">Plumbing</h3><p data-w="s-services-6">Water lines, drainage, water tanks and bathroom fittings.</p></div>
+  <div class="job"><h3 data-w="s-services-7">Solar and AC</h3><p data-w="s-services-8">Solar panels on the roof and air conditioning for rooms and offices.</p></div>
+  <div class="job"><h3 data-w="s-services-9">CCTV and fire safety</h3><p data-w="s-services-10">Cameras, fire alarms and fire safety systems.</p></div></div>
 </div></section>
 
 <section class="stage band" id="s-finish"><div class="in">
  <div class="pic"><svg viewBox="562 436 416 190" role="img" aria-label="Finished rooms: living room, kitchen, bedroom and study"><use href="#scene"/></svg></div>
- <div><h2>Finish the inside</h2><p>The last stage, ready for you to move in.</p>
-  <div class="job" id="s-interior"><h3>Interior design</h3><p>Modular kitchens, wardrobes, false ceilings, painting and furniture layouts for homes and offices.</p></div>
-  <div class="job"><h3>Tiles and granite</h3><p>Floor and wall tiles, granite and marble laying.</p></div>
-  <div class="job"><h3>Windows and doors</h3><p>Aluminium and uPVC windows, doors and glass work.</p></div></div>
+ <div><h2 data-w="s-finish-1">Finish the inside</h2><p data-w="s-finish-2">The last stage, ready for you to move in.</p>
+  <div class="job" id="s-interior"><h3 data-w="s-finish-3">Interior design</h3><p data-w="s-finish-4">Modular kitchens, wardrobes, false ceilings, painting and furniture layouts for homes and offices.</p></div>
+  <div class="job"><h3 data-w="s-finish-5">Tiles and granite</h3><p data-w="s-finish-6">Floor and wall tiles, granite and marble laying.</p></div>
+  <div class="job"><h3 data-w="s-finish-7">Windows and doors</h3><p data-w="s-finish-8">Aluminium and uPVC windows, doors and glass work.</p></div></div>
 </div></section>
 <section class="stage band deep" id="s-outdoor"><div class="in">
  <div class="pic"><svg data-play="outdoor" viewBox="0 0 560 420" role="img" aria-label="Paved road beside a garden, with a borewell rig and an underground water sump below">
@@ -307,42 +307,42 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
   <g data-a="string"><path fill="#33302f" d="M466 50h8v336h-8z"/><path data-a="turn" stroke="#aab4b8" stroke-width="3" stroke-dasharray="8 14" d="M470 60v320"/><path data-a="tip" fill="#33302f" d="M460 382h20l-10 22z"/><path fill="#ffc21a" d="M455 66h30v18h-30z"/></g><path fill="#8e979b" opacity=".55" d="M462 230h16v110h-16z"/><g data-a="soil"></g><path fill="#4aa3c4" d="M392 392q78-18 168 0v28H392z"/>
   <use href="#man" data-man="borer" data-s="1.5" transform="translate(526 232) scale(-1.5 1.5)"/><path data-a="lever" stroke="#33302f" stroke-width="4" stroke-linecap="round" d="M488 212l12-22"/>
 </svg></div>
- <div><h2>Finish the outside</h2><p>The road, the water and the green space around the building.</p>
-  <div class="job"><h3>Roads and paving</h3><p>Cement roads, driveways, parking areas and paver blocks.</p></div>
-  <div class="job"><h3>Sumps and septic tanks</h3><p>Underground water sumps, septic tanks and their pipe connections.</p></div>
-  <div class="job"><h3>Borewells and gardens</h3><p>Borewell drilling, lawns, plants and garden layouts.</p></div></div>
+ <div><h2 data-w="s-outdoor-1">Finish the outside</h2><p data-w="s-outdoor-2">The road, the water and the green space around the building.</p>
+  <div class="job"><h3 data-w="s-outdoor-3">Roads and paving</h3><p data-w="s-outdoor-4">Cement roads, driveways, parking areas and paver blocks.</p></div>
+  <div class="job"><h3 data-w="s-outdoor-5">Sumps and septic tanks</h3><p data-w="s-outdoor-6">Underground water sumps, septic tanks and their pipe connections.</p></div>
+  <div class="job"><h3 data-w="s-outdoor-7">Borewells and gardens</h3><p data-w="s-outdoor-8">Borewell drilling, lawns, plants and garden layouts.</p></div></div>
 </div></section>
 
 </div>
 
 <section class="band" id="about"><div class="in">
- <div><h2>About us</h2>
-  <p class="lead">You bring the plot and the dream. We bring the team that builds it.</p>
-  <p>MBSC Constructions builds homes, villas and commercial buildings in Hyderabad. We do the full work: house plans, earthwork, construction, electrical, plumbing and interiors. We also repair and strengthen old buildings.</p>
+ <div><h2 data-w="about-1">About us</h2>
+  <p class="lead" data-w="about-2">You bring the plot and the dream. We bring the team that builds it.</p>
+  <p data-w="about-3">MBSC Constructions builds homes, villas and commercial buildings in Hyderabad. We do the full work: house plans, earthwork, construction, electrical, plumbing and interiors. We also repair and strengthen old buildings.</p>
   <ul class="why">
-   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 40V20L24 8L40 20V40ZM19 40V27H29V40"/></svg><h3>One team for everything</h3><p>Drawing, digging, building, wiring, painting.</p></li>
-   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M12 6H30L38 14V42H12ZM30 6V14H38M18 22H32M18 29H32M18 36H26"/></svg><h3>Cost first, work next</h3><p>You see the estimate before we start.</p></li>
-   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M4 24Q24 4 44 24Q24 44 4 24ZM24 17A7 7 0 1 0 24.100 17"/></svg><h3>See every stage</h3><p>Photos from the first day to the finished work.</p></li>
-   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 40L26 22M22 12Q32 4 42 14L34 22L26 14M30 26L40 40"/></svg><h3>Big or small jobs</h3><p>A full villa, or just one wall to cut.</p></li>
+   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 40V20L24 8L40 20V40ZM19 40V27H29V40"/></svg><h3 data-w="about-4">One team for everything</h3><p data-w="about-5">Drawing, digging, building, wiring, painting.</p></li>
+   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M12 6H30L38 14V42H12ZM30 6V14H38M18 22H32M18 29H32M18 36H26"/></svg><h3 data-w="about-6">Cost first, work next</h3><p data-w="about-7">You see the estimate before we start.</p></li>
+   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M4 24Q24 4 44 24Q24 44 4 24ZM24 17A7 7 0 1 0 24.100 17"/></svg><h3 data-w="about-8">See every stage</h3><p data-w="about-9">Photos from the first day to the finished work.</p></li>
+   <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 40L26 22M22 12Q32 4 42 14L34 22L26 14M30 26L40 40"/></svg><h3 data-w="about-10">Big or small jobs</h3><p data-w="about-11">A full villa, or just one wall to cut.</p></li>
   </ul></div>
  <div class="pic"><svg viewBox="540 176 500 464" role="img" aria-label="Our team at work on every floor of a building"><use href="#scene"/></svg></div>
 </div></section>
 
 <div class="steps band" id="process"><div class="in">
- <h2>What happens after you contact us</h2>
+ <h2 data-w="step-1">What happens after you contact us</h2>
  <ol>
-  <li><h3>You tell us the work</h3><p>Send the type of work and where the site is.</p></li>
-  <li><h3>We visit the site</h3><p>We look at the site and take measurements.</p></li>
-  <li><h3>You get an estimate</h3><p>The cost and the work covered, for you to check.</p></li>
-  <li><h3>Work begins</h3><p>We start once you agree to the estimate.</p></li>
-  <li><h3>We hand it over</h3><p>You inspect the finished work with us.</p></li>
+  <li><h3 data-w="step-2">You tell us the work</h3><p data-w="step-3">Send the type of work and where the site is.</p></li>
+  <li><h3 data-w="step-4">We visit the site</h3><p data-w="step-5">We look at the site and take measurements.</p></li>
+  <li><h3 data-w="step-6">You get an estimate</h3><p data-w="step-7">The cost and the work covered, for you to check.</p></li>
+  <li><h3 data-w="step-8">Work begins</h3><p data-w="step-9">We start once you agree to the estimate.</p></li>
+  <li><h3 data-w="step-10">We hand it over</h3><p data-w="step-11">You inspect the finished work with us.</p></li>
  </ol>
 </div></div>
 
 <div class="ask band" id="contact"><div class="in">
- <div><h2>Tell us about your work</h2><p>Choose what you need and send it to our team.</p>
+ <div><h2 data-w="contact-1">Tell us about your work</h2><p data-w="contact-2">Choose what you need and send it to our team.</p>
   <dl id="info"></dl>
-  <p class="insta">Instagram</p><a class="btn chat" id="insta" href="https://www.instagram.com/mbscconstructionss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.300" cy="6.700" r="1.300" fill="currentColor"/></svg>Follow us on Instagram</a></div>
+  <p class="insta" id="insta-name">Instagram</p><a class="btn chat" id="insta" href="https://www.instagram.com/mbscconstructionss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.300" cy="6.700" r="1.300" fill="currentColor"/></svg>Follow us on Instagram</a></div>
  <form id="form">
   <fieldset class="wide"><legend>What do you need?</legend><div class="chips" id="chips"></div><button type="button" class="more" id="more">Show all services</button></fieldset>
   <label class="f">Your name<input id="name" autocomplete="name" required></label>
@@ -380,7 +380,7 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d
 <div id="quick" hidden></div>
 
 <footer><div class="in"><a class="logo" href="#top">MBSC <span>Constructions</span></a><nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact us</a><a class="ig" href="https://www.instagram.com/mbscconstructionss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.300" cy="6.700" r="1.300" fill="currentColor"/></svg>Instagram</a></nav><a class="login-link" href="#owner">Owner login</a></div></footer>
-<a id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.300 14.700l-.4-.2-2.700.7.7-2.600-.2-.4A8 8 0 0 1 12 4zM8.700 7.500c-.3 0-.7.1-1 .5-.4.4-1.100 1-1.100 2.400s1 2.700 1.200 2.900c.1.200 2 3.100 4.900 4.200 2.400 1 2.900.8 3.400.7.600 0 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400l-.6-.4-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.200-.3.200-.6.100a7 7 0 0 1-3.500-3.100c-.1-.3 0-.4.1-.6l.6-.8c.1-.2.1-.3 0-.5l-.9-2.100c-.2-.6-.5-.6-.7-.6z"/></svg></a>
+<div id="float"><a id="ig" href="https://www.instagram.com/mbscconstructionss/" target="_blank" rel="noopener" aria-label="Follow us on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.300" cy="6.700" r="1.300" fill="currentColor"/></svg></a><a id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.300 14.700l-.4-.2-2.700.7.7-2.600-.2-.4A8 8 0 0 1 12 4zM8.700 7.500c-.3 0-.7.1-1 .5-.4.4-1.100 1-1.100 2.400s1 2.700 1.200 2.900c.1.200 2 3.100 4.900 4.200 2.400 1 2.900.8 3.400.7.600 0 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400l-.6-.4-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.200-.3.200-.6.100a7 7 0 0 1-3.500-3.100c-.1-.3 0-.4.1-.6l.6-.8c.1-.2.1-.3 0-.5l-.9-2.100c-.2-.6-.5-.6-.7-.6z"/></svg></a></div>
 
 <script src="site.js"></script>
 <script src="lang.js"></script>

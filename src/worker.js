@@ -7,8 +7,39 @@ const DAYS = 30, MAX_PHOTO = 1.9e6, TRIES = 8, WAIT = 15 * 60e3;
 const MAIN = "mbscconstructions.com";
 const HOUR = 36e5, ASKS = 6, ASKS_DAY = 300; // enquiries allowed from one visitor in an hour, and from everyone in a day
 const enc = new TextEncoder();
+const INSTA = "https://www.instagram.com/mbscconstructionss/"; // as written in public/index.html
 const b64 = data => btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const PUSH = /^(fcm\.googleapis\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*notify\.windows\.com)$/; // the alert services of the browsers
+
+// The front page, with the words that the owner has changed already in it
+async function page(req, env, ctx, url) {
+  const own = { words: {} }, key = url.origin + "/own-words";
+  try {
+    let hit = await caches.default.match(key);
+    if (!hit) {
+      hit = await env.STORE.get(env.STORE.idFromName("main")).fetch(new Request(url.origin + "/api/words"));
+      if (hit.ok) { hit = new Response(hit.body, { headers: { "content-type": "application/json", "cache-control": "max-age=30" } }); ctx.waitUntil(caches.default.put(key, hit.clone())); }
+    }
+    Object.assign(own, await hit.json());
+  } catch {} // the page still opens, with its first words
+  const headers = new Headers(req.headers);
+  headers.delete("if-none-match"); headers.delete("if-modified-since");
+  const res = await env.ASSETS.fetch(new Request(req, { headers }));
+  if (!res.ok || !Object.keys(own.words).length && own.instagram == null) return res;
+  let html = await res.text();
+  if (own.instagram) html = html.replaceAll(INSTA, `https://www.instagram.com/${own.instagram}/`);
+  const out = new Headers(res.headers);
+  for (const h of ["etag", "content-length", "last-modified"]) out.delete(h);
+  return new HTMLRewriter()
+    .on("[data-w]", { element(e) {
+      const w = own.words[e.getAttribute("data-w")];
+      if (!w) return;
+      e.setInnerContent(w.en);
+      if (e.hasAttribute("data-n")) e.setAttribute("data-n", w.en);
+    } })
+    .on("head", { element(e) { e.append(`<script>window.WORDS=${JSON.stringify(own.words).replace(/</g, "\\u003c")}</script>`, { html: true }); } })
+    .transform(new Response(html, { status: res.status, headers: out }));
+}
 
 export default {
   async fetch(req, env, ctx) {
@@ -18,6 +49,8 @@ export default {
     // Tells search engines which page to read, using whatever address the site is on
     if (url.pathname === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/login\nDisallow: /api/wa\nSitemap: ${url.origin}/sitemap.xml\n`);
     if (url.pathname === "/sitemap.xml") return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url></urlset>`, { headers: { "content-type": "application/xml" } });
+    if (url.pathname === "/owner") return Response.redirect(url.origin + "/#owner", 302);
+    if (url.pathname === "/" && req.method === "GET") return page(req, env, ctx, url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     const photo = req.method === "GET" && url.pathname.startsWith("/api/photo/");
     const hd = url.search === "?hd", key = url.origin + url.pathname + (hd ? "?hd" : "");
@@ -50,7 +83,13 @@ export class Store extends DurableObject {
     const key = await crypto.subtle.importKey("raw", enc.encode(this.env.ADMIN_PASSWORD), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     return new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(text)));
   }
-  async token(until) { return until + "." + [...await this.mac("owner:" + until)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+  // The owner can choose an own password. It is kept only as a code that cannot be turned back. A new ADMIN_PASSWORD secret puts it out of use.
+  async ownPass() {
+    const row = this.sql.exec("SELECT v FROM settings WHERE k = 'pass'").toArray()[0], p = row && JSON.parse(row.v);
+    return p && p.under === b64(await this.mac("under")) ? p.code : null;
+  }
+  async passCode(password) { return b64(await this.mac("own:" + password)); }
+  async token(until) { return until + "." + [...await this.mac("owner:" + until + (await this.ownPass() || ""))].map(b => b.toString(16).padStart(2, "0")).join(""); }
   async isOwner(req) {
     if (!this.env.ADMIN_PASSWORD) return false;
     const got = /(?:^|;\s*)owner=([^;]+)/.exec(req.headers.get("cookie") || "")?.[1] || "";
@@ -58,6 +97,11 @@ export class Store extends DurableObject {
     if (!(until > Date.now())) return false;
     const a = enc.encode(got), b = enc.encode(await this.token(until));
     return a.length === b.length && crypto.subtle.timingSafeEqual(a, b);
+  }
+
+  async rightPass(password) {
+    const own = await this.ownPass();
+    return own ? crypto.subtle.timingSafeEqual(enc.encode(await this.passCode(password)), enc.encode(own)) : crypto.subtle.timingSafeEqual(await this.mac("p:" + password), await this.mac("p:" + this.env.ADMIN_PASSWORD));
   }
 
   async login(req) {
@@ -70,7 +114,7 @@ export class Store extends DurableObject {
     // Counted before checking, so many tries at once cannot slip past the limit
     this.sql.exec("INSERT INTO tries VALUES(?, 1, ?) ON CONFLICT(ip) DO UPDATE SET n = n + 1", ip, now);
     const { password } = await req.json().catch(() => ({}));
-    if (!crypto.subtle.timingSafeEqual(await this.mac("p:" + password), await this.mac("p:" + real))) return no(401, "That password is not right.");
+    if (!await this.rightPass(password)) return no(401, "That password is not right.");
     this.sql.exec("DELETE FROM tries WHERE ip = ?", ip);
     return json({ ok: true }, 200, { "set-cookie": `owner=${await this.token(now + DAYS * 864e5)}; Path=/api; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Strict` });
   }
@@ -151,6 +195,10 @@ export class Store extends DurableObject {
       const row = this.sql.exec("SELECT data FROM photos WHERE id = ?", id || "").toArray()[0];
       return row ? new Response(row.data, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } }) : no(404, "Photo not found.");
     }
+    if (go === "GET words") {
+      const words = this.sql.exec("SELECT v FROM settings WHERE k = 'words'").toArray()[0], contact = this.sql.exec("SELECT v FROM settings WHERE k = 'contact'").toArray()[0];
+      return json({ words: words ? JSON.parse(words.v) : {}, instagram: contact && JSON.parse(contact.v).instagram });
+    }
     if (go === "GET wa") { // opens a chat with the owner, with the visitor's text already written
       const contact = this.sql.exec("SELECT v FROM settings WHERE k = 'contact'").toArray()[0], n = contact && this.waNumber(JSON.parse(contact.v));
       return new Response(null, { status: 302, headers: { location: n ? `https://wa.me/${n}?text=${encodeURIComponent((url.searchParams.get("text") || "").slice(0, 3000))}` : "/#contact", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
@@ -227,9 +275,30 @@ export class Store extends DurableObject {
     if (go === "PUT contact") {
       const by = Array.isArray(body.by) ? ["whatsapp", "email"].filter(w => body.by.includes(w)) : ["whatsapp"];
       if (!by.length) return no(400, "Choose WhatsApp, email or both.");
-      const c = JSON.stringify({ by, phone: text("phone", 20), whatsapp: text("whatsapp", 20), email: text("email", 200), address: text("address", 200) });
+      const insta = /^(?:(?:https?:\/\/)?(?:www\.)?instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/.exec(text("instagram", 300));
+      if (!insta && text("instagram", 300)) return no(400, "Please write your Instagram ID, or paste the link of your Instagram page.");
+      const c = JSON.stringify({ by, instagram: body.instagram === undefined ? undefined : insta ? insta[1] : "", phone: text("phone", 20), whatsapp: text("whatsapp", 20), email: text("email", 200), address: text("address", 200) });
       this.sql.exec("INSERT INTO settings VALUES('contact', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", c);
       return json({ ok: true });
+    }
+    if (go === "PUT words") {
+      const old = this.sql.exec("SELECT v FROM settings WHERE k = 'words'").toArray()[0], words = old ? JSON.parse(old.v) : {};
+      for (const [k, w] of Object.entries(body.words || {})) {
+        const en = String(w?.en ?? "").replace(/\s+/g, " ").trim().slice(0, 600), te = String(w?.te ?? "").replace(/\s+/g, " ").trim().slice(0, 900);
+        if (!/^[a-z0-9-]{1,40}$/.test(k) || !en) return no(400, "Please do not leave the English words empty.");
+        if (/^num-\d$/.test(k) && !/^\d{1,6}$/.test(en)) return no(400, "Please write only digits in the numbers.");
+        words[k] = { en, te };
+      }
+      if (Object.keys(words).length > 300) return no(400, "Too many words.");
+      this.sql.exec("INSERT INTO settings VALUES('words', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", JSON.stringify(words));
+      return json({ ok: true });
+    }
+    if (go === "PUT password") {
+      if (!await this.rightPass(String(body.old ?? ""))) return no(400, "Your present password is not right.");
+      const next = String(body.next ?? "");
+      if (next.length < 10 || next.length > 100) return no(400, "The new password needs at least 10 characters.");
+      this.sql.exec("INSERT INTO settings VALUES('pass', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", JSON.stringify({ under: b64(await this.mac("under")), code: await this.passCode(next) }));
+      return json({ ok: true }, 200, { "set-cookie": `owner=${await this.token(Date.now() + DAYS * 864e5)}; Path=/api; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Strict` });
     }
     if (go === "PUT enquiries") { this.sql.exec("UPDATE enquiries SET done = ? WHERE id = ?", body.done ? 1 : 0, id || ""); return json({ ok: true }); }
     if (go === "POST works" || go === "PUT works") {

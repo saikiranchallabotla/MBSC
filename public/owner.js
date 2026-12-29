@@ -73,6 +73,57 @@ function drawEnquiries() {
   return box;
 }
 
+// Every heading, line and number of the website, in English and in Telugu
+const PARTS = [["top", "Top of the website"], ["num", "Numbers"], ["s-plan", "Services: Plan"], ["s-clear", "Services: Clear the site"], ["s-cutting", "Services: Cut and chip"], ["s-repair", "Services: Repair"], ["s-build", "Services: Build"], ["s-services", "Services: Wiring and plumbing"], ["s-finish", "Services: Interiors"], ["s-outdoor", "Services: Outdoor"], ["about", "About us"], ["step", "What happens after you contact us"], ["contact", "Contact"]];
+function drawWords() {
+  const say = status(), list = el("div", { className: "wide" }, "Loading"), rows = [];
+  const save = el("button", { className: "btn" }, "Save words");
+  const box = el("form", { className: "box full", id: "words", async onsubmit(e) {
+    e.preventDefault();
+    const changed = rows.filter(r => r.en.value.trim() !== r.was[0] || r.te && r.te.value.trim() !== r.was[1]);
+    if (!changed.length) return tell(say, "Nothing was changed.");
+    const empty = changed.find(r => !r.en.value.trim());
+    if (empty) { empty.en.closest("details").open = true; empty.en.focus(); return tell(say, "Please do not leave the English words empty.", true); }
+    save.disabled = true;
+    try {
+      const words = {};
+      for (const r of changed) words[r.id] = { en: r.en.value.trim(), te: r.te ? r.te.value.trim() : "" };
+      await api("PUT", "words", { words });
+      for (const r of changed) {
+        const { en, te } = words[r.id], place = document.querySelector(`[data-w="${r.id}"]`);
+        r.was = [en, te];
+        newWord(en, te);
+        if (place.dataset.n) place.dataset.n = en;
+        (place.querySelector("button") || place).textContent = document.documentElement.lang === "te" && te ? te : en;
+      }
+      tell(say, "Saved. Everyone sees the new words within a minute.");
+    } catch (err) { failed(say, err); }
+    save.disabled = false;
+  } }, el("h3", { className: "wide" }, "Words and numbers on the website"), el("p", { className: "wide" }, "Open a part, change the words, then save. If you change the English, please change the Telugu too."), list, say, el("div", { className: "wide" }, save));
+  fetch("./", { cache: "no-store" }).then(r => r.text()).then(html => {
+    const page = new DOMParser().parseFromString(html, "text/html");
+    list.replaceChildren(...PARTS.map(([part, name]) => el("details", {}, el("summary", {}, name), ...[...page.querySelectorAll(`[data-w^="${part}-"]`)].map(x => {
+      const id = x.dataset.w, en = x.textContent.replace(/\s+/g, " ").trim(), digits = !!x.dataset.n, te = digits ? "" : toTelugu(en) || "";
+      const put = (value, maxLength) => digits ? el("input", { value, inputMode: "numeric", maxLength: 6 }) : el("textarea", { value, rows: value.length > 60 ? 3 : 1, maxLength });
+      const row = { id, was: [en, te], en: put(en, 600), te: digits ? null : put(te, 900) };
+      rows.push(row);
+      return el("div", { className: "pair" }, field(digits ? "Number" : "English", row.en), row.te ? field("Telugu", row.te) : null);
+    }))));
+  }).catch(() => { list.textContent = "The words could not be loaded. Please open this page again."; });
+  return box;
+}
+
+function drawPassword() {
+  const say = status(), inp = (id, auto) => el("input", { id, type: "password", required: true, autocomplete: auto, maxLength: 100 }), old = inp("oldpass", "current-password"), next = inp("nextpass", "new-password"), again = inp("againpass", "new-password");
+  return el("form", { className: "box full", id: "newpass", async onsubmit(e) {
+    e.preventDefault();
+    if (next.value.length < 10) { next.focus(); return tell(say, "The new password needs at least 10 characters.", true); }
+    if (next.value !== again.value) { again.focus(); return tell(say, "The two new passwords are not the same.", true); }
+    try { await api("PUT", "password", { old: old.value, next: next.value }); e.target.reset(); tell(say, "Saved. Use the new password from now on. Other phones have to sign in again."); }
+    catch (err) { failed(say, err); }
+  } }, el("h3", { className: "wide" }, "Change your password"), field("Present password", old), field("New password", next), field("New password again", again), say, el("div", { className: "wide" }, el("button", { className: "btn" }, "Change password")));
+}
+
 // Alerts on this phone or computer when a customer sends an enquiry
 function drawAlerts() {
   const say = status(), text = el("p", {}), row = el("div", { className: "row" }), box = el("div", { className: "box full", id: "alerts" }, el("h3", {}, "Alerts on this phone"), text, row, say);
@@ -198,7 +249,7 @@ function drawDesk(editing) {
   // Contact details
   const c = site.contact, csay = status();
   const inp = (id, value, type = "text") => el("input", { id: "c" + id, type, maxLength: 200, value: value || "" });
-  const cp = inp("phone", c.phone, "tel"), cw = inp("whatsapp", "", "tel"), ce = inp("email", c.email, "email"), ca = inp("address", c.address);
+  const cp = inp("phone", c.phone, "tel"), cw = inp("whatsapp", "", "tel"), ce = inp("email", c.email, "email"), ca = inp("address", c.address), ci = inp("instagram", c.instagram == null ? "mbscconstructionss" : c.instagram);
   // The number is kept private, so it is asked from the server only here
   const known = window.previewApi ? Promise.resolve({ contact: c }) : api("GET", "contact");
   cw.disabled = true;
@@ -213,11 +264,11 @@ function drawDesk(editing) {
     if (by.includes("whatsapp") && !cw.value && !cp.value) { cw.focus(); return tell(csay, "Write your WhatsApp number, or untick WhatsApp.", true); }
     if (by.includes("email") && !ce.value) { ce.focus(); return tell(csay, "Write your email, or untick Email.", true); }
     for (const n of [cp, cw]) if (n.value && tenDigits(n.value).length !== 10) return tell(csay, "Phone numbers need 10 digits.", true);
-    try { await api("PUT", "contact", { by, phone: cp.value, whatsapp: cw.value, email: ce.value, address: ca.value }); await loadSite(); tell(csay, "Saved. Customers now see this on the website."); }
+    try { await api("PUT", "contact", { by, phone: cp.value, whatsapp: cw.value, email: ce.value, address: ca.value, instagram: ci.value }); await loadSite(); tell(csay, "Saved. Customers now see this on the website."); }
     catch (err) { failed(csay, err); }
   } }, el("h3", { className: "wide" }, "How customers contact you"),
     el("fieldset", { className: "wide" }, el("legend", {}, "Receive enquiries by"), el("div", { className: "chips" }, byWa, byMail)),
-    field("Your WhatsApp number (not shown on the website)", cw), field("Your email", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), csay,
+    field("Your WhatsApp number (not shown on the website)", cw), field("Your email", ce), field("Phone number to show on the website, if you like", cp), field("Office address", ca), field("Instagram ID or link", ci), csay,
     el("div", { className: "wide" }, el("button", { className: "btn" }, "Save details")));
 
   $("owner").replaceChildren(el("div", { className: "in" },
@@ -225,6 +276,8 @@ function drawDesk(editing) {
       el("a", { className: "btn line", href: "#top" }, "View website"),
       window.previewApi ? null : el("button", { className: "btn", type: "button", async onclick() { await api("POST", "logout").catch(() => {}); drawLogin(); } }, "Sign out")),
     window.previewApi ? el("p", { className: "note" }, "This is a trial copy. What you add here is kept only in this browser, and no password is asked. The live website will ask for your password.") : null,
+    el("div", { className: "row goto" }, ...[["Enquiries", "#enquiries"], ["Contact details", "#reach"], ["Projects and photos", ".cols"], ["Words and numbers", "#words"], ["Password", "#newpass"]].map(([name, to]) =>
+      el("button", { type: "button", className: "btn line", onclick() { $("owner").querySelector(to).scrollIntoView({ behavior: "smooth" }); } }, name))),
     drawAlerts(), drawEnquiries(), contact,
-    el("div", { className: "cols" }, form, el("div", { className: "side" }, list))));
+    el("div", { className: "cols" }, form, el("div", { className: "side" }, list)), drawWords(), window.previewApi ? null : drawPassword()));
 }
